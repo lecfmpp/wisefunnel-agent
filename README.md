@@ -70,7 +70,7 @@ Node 18 or newer is the only requirement. No Docker, no database, no account. Fu
 
 [![A one-minute walkthrough in split screen: on the left you ask Claude, on the right the WiseFunnel dashboard follows along. Find businesses, build their sites, email, text and AI calls, replies and meetings, cost vs price, more services per client, and the open-source version](docs/assets/demo.gif)](docs/assets/walkthrough.mp4)
 
-**[▶ Watch the full walkthrough (65 s, with sound)](docs/assets/walkthrough.mp4)**
+**[▶ Watch the full walkthrough (66 s, with sound)](docs/assets/walkthrough.mp4)**
 
 </div>
 

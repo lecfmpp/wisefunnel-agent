@@ -80,6 +80,25 @@
       .crow { display: flex; align-items: center; gap: 18px; margin-top: 10px; color: #7a7a74; font-size: 26px; }
       .cplus { font-size: 38px; } .cmodel { margin-left: auto; }
       .csend { width: 54px; height: 54px; border-radius: 14px; background: #d97757; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 700; }
+      .site { position: absolute; left: 64px; top: 140px; width: 1792px; height: 880px; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 30px 70px rgba(15,21,19,.18); overflow: hidden; transform-origin: 0 0; }
+      .sbar { position: absolute; left: 0; right: 0; top: 0; height: 44px; background: #f4f5f4; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; padding: 0 16px; z-index: 5; }
+      .sbar b { width: 12px; height: 12px; border-radius: 50%; background: #dce1de; }
+      .url { position: absolute; left: 50%; transform: translateX(-50%); top: 8px; height: 28px; min-width: 520px; border-radius: 8px; background: #fff; border: 1px solid var(--line); }
+      .url span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--ink-2); font-family: "Geist Mono", monospace; opacity: 0; }
+      .sbar .tag { margin-left: auto; font-size: 14px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #eef1ef; color: var(--muted); }
+      .svp { position: absolute; left: 0; top: 44px; width: 1792px; height: 836px; overflow: hidden; }
+      .svp img { position: absolute; left: 0; width: 1792px; }
+      .svp .hdr { top: 0; height: 85px; opacity: 0; z-index: 3; }
+      .svp .pg { top: 85px; opacity: 0; }
+      #strip { top: 85px; }
+      .ring { position: absolute; left: 782px; top: 6px; width: 236px; height: 72px; border: 4px solid var(--orange); border-radius: 14px; opacity: 0; z-index: 4; }
+      .chips { position: absolute; right: 30px; bottom: 30px; display: flex; gap: 10px; z-index: 6; }
+      .chips span { background: var(--ink); color: #fff; font-size: 22px; font-weight: 650; padding: 12px 18px; border-radius: 14px; opacity: 0; }
+      .chips span b { color: #4ad384; margin-right: 6px; }
+      .money3 { display: flex; gap: 30px; margin-top: 46px; }
+      .money3 .mc { min-width: 0; width: 520px; padding: 36px 40px; }
+      .money3 .v { font-size: 116px; }
+      .money3 .v small { font-size: 40px; }
       .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
       .logos { display: flex; align-items: center; gap: 30px; }
       .logos img { width: 96px; }
@@ -107,7 +126,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="65" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="66" data-width="1920" data-height="1080">
       <div class="bg"></div>
 
       <!-- 1 · hook -->
@@ -122,13 +141,13 @@
       </section>
 
       <!-- persistent frame for the split screen (4 → 45, 45 → 59 handled per scene) -->
-      <div id="frame" class="clip" data-start="3.7" data-duration="55.3" data-track-index="2">
+      <div id="frame" class="clip" data-start="3.7" data-duration="56.8" data-track-index="2">
         <div id="frame-in" style="position:absolute;inset:0">
           <div class="panel" id="pl"><div class="pbar"><b></b><b></b><b></b><span class="t"><img src="assets/claude-mark.svg" alt="" /> Claude</span></div></div>
           <div class="panel" id="pr"><div class="pbar"><b></b><b></b><b></b><span class="t"><img src="assets/wisefunnel-mark.png" alt="" /> WiseFunnel dashboard</span></div></div>
         </div>
       </div>
-      <div id="brand" class="clip" data-start="4" data-duration="55" data-track-index="3"><img src="assets/wisefunnel-mark.png" alt="" />WiseFunnel Agent</div>
+      <div id="brand" class="clip" data-start="4" data-duration="56.5" data-track-index="3"><img src="assets/wisefunnel-mark.png" alt="" />WiseFunnel Agent</div>
 
       <!-- 2 · find -->
       <section id="s2" class="clip" data-start="3.7" data-duration="9.3" data-track-index="4">
@@ -146,24 +165,51 @@
       </section>
 
       <!-- 3 · build -->
-      <section id="s3" class="clip" data-start="13" data-duration="8" data-track-index="4">
+      <section id="s3" class="clip" data-start="13" data-duration="3.2" data-track-index="4">
         <div id="s3-in" style="position:absolute;inset:0">
           <div class="cap"><span class="n">02</span><h2>Build the site <em>before you pitch.</em></h2></div>
           <span class="note real" style="left:640px">Real chat</span>
           <span class="note real" style="left:1640px">Real app · names blurred</span>
           <div class="vp vpl"><img class="crop" id="s3-chat" src="assets/app/chat-templates.png" alt="" /></div>
           <div class="vp vpr">
-            <img class="shot" id="s3-img" src="assets/app/prospect.png" style="width:1568px" alt="" />
-            <img class="shot" id="s3-img2" src="assets/app/templates-2.png" style="width:1568px;opacity:0" alt="" />
-            <div class="hl" id="s3-hl" style="left:14px;top:110px;width:964px;height:88px"></div>
+            <img class="shot" id="s3-img2" src="assets/app/templates-2.png" style="width:1568px" alt="" />
+            <div class="hl" id="s3-hl" style="left:336px;top:243px;width:310px;height:338px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3b · inside the template, then the same site for other clients -->
+      <section id="s3b" class="clip" data-start="15.6" data-duration="11.4" data-track-index="6">
+        <div id="s3b-in" style="position:absolute;inset:0">
+          <div class="cap" id="s3b-c1"><span class="n">02</span><h2>Open the template. <em>A real website.</em></h2></div>
+          <div class="cap" id="s3b-c2" style="opacity:0"><span class="n">03</span><h2>Same site. <em>A new client in seconds.</em></h2></div>
+          <div class="site" id="site">
+            <div class="sbar"><b></b><b></b><b></b>
+              <div class="url"><span id="u-a" style="opacity:1">wiseform.io/s/gloss-lab-detailing</span><span id="u-b">wiseform.io/s/northshine-auto-spa</span><span id="u-c">wiseform.io/s/apex-ceramic-co</span><span id="u-a2">wiseform.io/s/gloss-lab-detailing</span><span id="u-b2">wiseform.io/s/northshine-auto-spa</span></div>
+              <span class="tag">Car Detailing Film template · sample businesses</span></div>
+            <div class="svp">
+              <img id="strip" src="assets/tpl/strip.jpg" alt="" />
+              <img class="pg" id="hero-b" src="assets/tpl/hero-b.jpg" alt="" />
+              <img class="pg" id="hero-c" src="assets/tpl/hero-c.jpg" alt="" />
+              <img class="pg" id="rev-c" src="assets/tpl/rev-c.jpg" alt="" />
+              <img class="pg" id="rev-a" src="assets/tpl/rev-a.jpg" alt="" />
+              <img class="pg" id="rev-b" src="assets/tpl/rev-b.jpg" alt="" />
+              <img class="hdr" id="h-a" src="assets/tpl/hdr-a.png" style="opacity:1" alt="" />
+              <img class="hdr" id="h-b" src="assets/tpl/hdr-b.png" alt="" />
+              <img class="hdr" id="h-c" src="assets/tpl/hdr-c.png" alt="" />
+              <img class="hdr" id="h-a2" src="assets/tpl/hdr-a.png" alt="" />
+              <img class="hdr" id="h-b2" src="assets/tpl/hdr-b.png" alt="" />
+              <div class="ring" id="ring"></div>
+              <div class="chips"><span id="ch1"><b>✓</b>Logo</span><span id="ch2"><b>✓</b>Hero photo</span><span id="ch3"><b>✓</b>Reviews</span></div>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- 4 · reach out -->
-      <section id="s4" class="clip" data-start="21" data-duration="9" data-track-index="4">
+      <section id="s4" class="clip" data-start="33" data-duration="8" data-track-index="4">
         <div id="s4-in" style="position:absolute;inset:0">
-          <div class="cap"><span class="n">03</span><h2>Email, text and AI calls. <em>On autopilot.</em></h2></div>
+          <div class="cap"><span class="n">05</span><h2>Email, text and AI calls. <em>On autopilot.</em></h2></div>
           <span class="note" style="left:560px">Recreated · sample data</span>
           <span class="note real" style="left:1640px">Real app · names blurred</span>
           <div class="vp vpl"><div class="chat">
@@ -187,9 +233,9 @@
       </section>
 
       <!-- 5 · replies -->
-      <section id="s5" class="clip" data-start="30" data-duration="8" data-track-index="4">
+      <section id="s5" class="clip" data-start="41" data-duration="7" data-track-index="4">
         <div id="s5-in" style="position:absolute;inset:0">
-          <div class="cap"><span class="n">04</span><h2>They answer. <em>Meeting booked.</em></h2></div>
+          <div class="cap"><span class="n">06</span><h2>They answer. <em>Meeting booked.</em></h2></div>
           <span class="note" style="left:560px">Recreated · sample data</span>
           <span class="note real" style="left:1640px">Real app · names blurred</span>
           <div class="vp vpl"><div class="chat">
@@ -210,15 +256,15 @@
       </section>
 
       <!-- 6 · the math -->
-      <section id="s6" class="clip" data-start="38" data-duration="7" data-track-index="5">
+      <section id="s6" class="clip" data-start="27" data-duration="6" data-track-index="5">
         <div id="s6-in" style="position:absolute;inset:0;background:var(--ground)">
           <div class="bg"></div>
           <div class="center">
-            <div class="cap" style="position:static"><span class="n">05</span><h2>The math.</h2></div>
-            <div class="money">
-              <div class="mc" id="s6-a"><h4>Costs you, per business</h4><div class="v" id="s6-cost">$1.07</div><p>search, site, emails, text, AI calls</p></div>
-              <div class="vs" id="s6-vs">vs</div>
-              <div class="mc" id="s6-b"><h4>Sells for</h4><div class="v o">$1,500<small> + $99/mo</small></div><p>one website client</p></div>
+            <div class="cap" style="position:static"><span class="n">04</span><h2>The math <em>of one template.</em></h2></div>
+            <div class="money3">
+              <div class="mc" id="s6-a"><h4>Cost to make a site</h4><div class="v" id="s6-cost">$0.25</div><p>25 credits, ready in a minute</p></div>
+              <div class="mc" id="s6-b"><h4>Sold to</h4><div class="v"><span id="s6-n">10</span><small> clients</small></div><p>same site, one shop per town</p></div>
+              <div class="mc" id="s6-c"><h4>Monthly contracts</h4><div class="v o"><span id="s6-m">$990</span><small>/mo</small></div><p>10 × $99/mo, plus $15,000 in setup fees</p></div>
             </div>
             <p class="fine2" id="s6-f">Example prices. You set yours.</p>
           </div>
@@ -226,9 +272,9 @@
       </section>
 
       <!-- 7 · grow -->
-      <section id="s7" class="clip" data-start="45" data-duration="8" data-track-index="4">
+      <section id="s7" class="clip" data-start="48" data-duration="7.5" data-track-index="4">
         <div id="s7-in" style="position:absolute;inset:0">
-          <div class="cap"><span class="n">06</span><h2>One client. <em>Many services.</em></h2></div>
+          <div class="cap"><span class="n">07</span><h2>One client. <em>Many services.</em></h2></div>
           <span class="note" style="left:560px">Recreated · sample data</span>
           <span class="note real" style="left:1640px">Real app · names blurred</span>
           <div class="vp vpl"><div class="chat">
@@ -250,9 +296,9 @@
       </section>
 
       <!-- 8 · open source -->
-      <section id="s8" class="clip" data-start="53" data-duration="6" data-track-index="4">
+      <section id="s8" class="clip" data-start="55.5" data-duration="5" data-track-index="4">
         <div id="s8-in" style="position:absolute;inset:0">
-          <div class="cap"><span class="n">07</span><h2>Prefer your own setup? <em>Free and open source.</em></h2></div>
+          <div class="cap"><span class="n">08</span><h2>Prefer your own setup? <em>Free and open source.</em></h2></div>
           <span class="note" style="left:560px">Claude Code · sample data</span>
           <span class="note" style="left:1600px">wf dashboard · sample data</span>
           <div class="vp vpl"><div class="term">
@@ -272,7 +318,7 @@
       </section>
 
       <!-- 9 · cta -->
-      <section id="s9" class="clip" data-start="59" data-duration="6" data-track-index="1">
+      <section id="s9" class="clip" data-start="60.5" data-duration="5.5" data-track-index="1">
         <div class="center" id="s9-in">
           <div class="logos" id="s9-logo"><img src="assets/claude-mark.svg" style="width:84px" alt="Claude" /><span class="plus">+</span><img src="assets/wisefunnel-mark.png" style="width:84px" alt="" /></div>
           <h1 class="title-big" id="s9-t" style="font-size:96px;margin-top:26px">Your marketing agency,<br /><em>on autopilot.</em></h1>
@@ -281,44 +327,23 @@
         </div>
       </section>
 
-      <audio id="a-music" src="assets/audio/music-b.mp3" data-start="3.6" data-duration="61.4" data-track-index="10" data-volume="0.85"></audio>
+      <audio id="a-music" src="assets/audio/music-b.mp3" data-start="3.6" data-duration="62.4" data-track-index="10" data-volume="0.85"></audio>
       <audio id="a-w1" src="assets/audio/whoosh.mp3" data-start="3.7" data-duration="1.4" data-track-index="11" data-volume="0.22"></audio>
-      <audio id="a-k0" src="assets/audio/key.mp3" data-start="0.36" data-duration="0.1" data-track-index="13" data-volume="0.41"></audio>
-      <audio id="a-k1" src="assets/audio/key.mp3" data-start="0.47" data-duration="0.1" data-track-index="14" data-volume="0.43"></audio>
-      <audio id="a-k2" src="assets/audio/key.mp3" data-start="0.56" data-duration="0.1" data-track-index="13" data-volume="0.36"></audio>
-      <audio id="a-k3" src="assets/audio/key.mp3" data-start="0.66" data-duration="0.1" data-track-index="14" data-volume="0.37"></audio>
-      <audio id="a-k4" src="assets/audio/key.mp3" data-start="0.76" data-duration="0.1" data-track-index="13" data-volume="0.36"></audio>
-      <audio id="a-k5" src="assets/audio/key.mp3" data-start="0.86" data-duration="0.1" data-track-index="14" data-volume="0.39"></audio>
-      <audio id="a-k6" src="assets/audio/key.mp3" data-start="0.95" data-duration="0.1" data-track-index="13" data-volume="0.44"></audio>
-      <audio id="a-k7" src="assets/audio/key.mp3" data-start="1.04" data-duration="0.1" data-track-index="14" data-volume="0.40"></audio>
-      <audio id="a-k8" src="assets/audio/key.mp3" data-start="1.14" data-duration="0.1" data-track-index="13" data-volume="0.43"></audio>
-      <audio id="a-k9" src="assets/audio/key.mp3" data-start="1.24" data-duration="0.1" data-track-index="14" data-volume="0.37"></audio>
-      <audio id="a-k10" src="assets/audio/key.mp3" data-start="1.35" data-duration="0.1" data-track-index="13" data-volume="0.48"></audio>
-      <audio id="a-k11" src="assets/audio/key.mp3" data-start="1.45" data-duration="0.1" data-track-index="14" data-volume="0.54"></audio>
-      <audio id="a-k12" src="assets/audio/key.mp3" data-start="1.55" data-duration="0.1" data-track-index="13" data-volume="0.47"></audio>
-      <audio id="a-k13" src="assets/audio/key.mp3" data-start="1.64" data-duration="0.1" data-track-index="14" data-volume="0.55"></audio>
-      <audio id="a-k14" src="assets/audio/key.mp3" data-start="1.73" data-duration="0.1" data-track-index="13" data-volume="0.46"></audio>
-      <audio id="a-k15" src="assets/audio/key.mp3" data-start="1.84" data-duration="0.1" data-track-index="14" data-volume="0.41"></audio>
-      <audio id="a-k16" src="assets/audio/key.mp3" data-start="1.95" data-duration="0.1" data-track-index="13" data-volume="0.46"></audio>
-      <audio id="a-k17" src="assets/audio/key.mp3" data-start="2.05" data-duration="0.1" data-track-index="14" data-volume="0.41"></audio>
-      <audio id="a-k18" src="assets/audio/key.mp3" data-start="2.23" data-duration="0.1" data-track-index="13" data-volume="0.39"></audio>
-      <audio id="a-k19" src="assets/audio/key.mp3" data-start="2.33" data-duration="0.1" data-track-index="14" data-volume="0.46"></audio>
-      <audio id="a-k20" src="assets/audio/key.mp3" data-start="2.44" data-duration="0.1" data-track-index="13" data-volume="0.42"></audio>
-      <audio id="a-k21" src="assets/audio/key.mp3" data-start="2.54" data-duration="0.1" data-track-index="14" data-volume="0.49"></audio>
-      <audio id="a-k22" src="assets/audio/key.mp3" data-start="2.64" data-duration="0.1" data-track-index="13" data-volume="0.36"></audio>
-      <audio id="a-k23" src="assets/audio/key.mp3" data-start="2.75" data-duration="0.1" data-track-index="14" data-volume="0.45"></audio>
-      <audio id="a-k24" src="assets/audio/key.mp3" data-start="2.85" data-duration="0.1" data-track-index="13" data-volume="0.44"></audio>
-      <audio id="a-k25" src="assets/audio/key.mp3" data-start="2.97" data-duration="0.1" data-track-index="14" data-volume="0.44"></audio>
-      <audio id="a-k26" src="assets/audio/key.mp3" data-start="3.11" data-duration="0.1" data-track-index="13" data-volume="0.42"></audio>
-      <audio id="a-k27" src="assets/audio/key.mp3" data-start="3.22" data-duration="0.1" data-track-index="14" data-volume="0.51"></audio>
-      <audio id="a-enter" src="assets/audio/click.mp3" data-start="3.55" data-duration="0.3" data-track-index="15" data-volume="0.7"></audio>
-      <audio id="a-w2" src="assets/audio/whoosh.mp3" data-start="37.8" data-duration="1.4" data-track-index="11" data-volume="0.22"></audio>
-      <audio id="a-w3" src="assets/audio/whoosh.mp3" data-start="44.8" data-duration="1.4" data-track-index="11" data-volume="0.22"></audio>
-      <audio id="a-w4" src="assets/audio/whoosh.mp3" data-start="58.8" data-duration="1.4" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="a-typing" src="assets/audio/typing.mp3" data-start="0.3" data-duration="3.3" data-track-index="13" data-volume="0.75"></audio>
+      <audio id="a-w2" src="assets/audio/whoosh.mp3" data-start="15.6" data-duration="1.4" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="a-w3" src="assets/audio/whoosh.mp3" data-start="26.8" data-duration="1.4" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="a-w4" src="assets/audio/whoosh.mp3" data-start="32.8" data-duration="1.4" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="a-w5" src="assets/audio/whoosh.mp3" data-start="60.3" data-duration="1.4" data-track-index="11" data-volume="0.22"></audio>
       <audio id="a-c1" src="assets/audio/click.mp3" data-start="9.4" data-duration="0.3" data-track-index="12" data-volume="0.5"></audio>
-      <audio id="a-c2" src="assets/audio/click.mp3" data-start="21.4" data-duration="0.3" data-track-index="12" data-volume="0.5"></audio>
-      <audio id="a-c3" src="assets/audio/click.mp3" data-start="30.4" data-duration="0.3" data-track-index="12" data-volume="0.5"></audio>
-      <audio id="a-c4" src="assets/audio/click.mp3" data-start="45.4" data-duration="0.3" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="a-c2" src="assets/audio/click.mp3" data-start="15.4" data-duration="0.3" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="a-c3" src="assets/audio/click.mp3" data-start="33.3" data-duration="0.3" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="a-c4" src="assets/audio/click.mp3" data-start="41.3" data-duration="0.3" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="a-c5" src="assets/audio/click.mp3" data-start="48.3" data-duration="0.3" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="a-t1" src="assets/audio/click.mp3" data-start="22.0" data-duration="0.3" data-track-index="16" data-volume="0.3"></audio>
+      <audio id="a-t2" src="assets/audio/click.mp3" data-start="23.3" data-duration="0.3" data-track-index="16" data-volume="0.3"></audio>
+      <audio id="a-t3" src="assets/audio/click.mp3" data-start="25.3" data-duration="0.3" data-track-index="16" data-volume="0.3"></audio>
+      <audio id="a-t4" src="assets/audio/click.mp3" data-start="26.2" data-duration="0.3" data-track-index="16" data-volume="0.3"></audio>
+      <audio id="a-enter" src="assets/audio/click.mp3" data-start="3.55" data-duration="0.3" data-track-index="15" data-volume="0.7"></audio>
     </div>
 
     <script>
@@ -345,11 +370,6 @@
       tl.fromTo("#s1-in", { scale: 1, x: 0, y: 0, opacity: 1 }, { scale: 0.36, x: -528, y: -310, opacity: 0, duration: 0.9, ease: "power3.inOut" }, 3.7);
       tl.fromTo(["#frame-in", "#s2-in"], { scale: 2.4, transformOrigin: "432px 230px" }, { scale: 1, duration: 0.9, ease: "power3.inOut" }, 3.7);
 
-      // split frame
-      tl.to("#frame-in", { opacity: 0, duration: 0.3 }, 37.75);
-      tl.to("#frame-in", { opacity: 1, duration: 0.3 }, 45.0);
-      tl.to("#brand", { opacity: 0, duration: 0.3 }, 37.75);
-      tl.to("#brand", { opacity: 1, duration: 0.3 }, 45.0);
       fadeIn("#brand", 4.5);
 
       // 2 · find (4–13)
@@ -362,68 +382,84 @@
       tl.to("#s2-wait", { clipPath: "inset(100% 0 0 0)", duration: 0.7, ease: "power2.inOut" }, 9.7);
       pop("#s2-toast", 10.8);
 
-      // 3 · build (13–21)
-      scene("#s3-in", 13, 8); capIn("#s3-in", 13.1);
-      tl.fromTo("#s3-chat", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 2.6, ease: "power1.inOut" }, 13.3);
-      tl.fromTo("#s3-chat", { y: 0 }, { y: -120, duration: 3.0, ease: "power1.inOut" }, 16.2);
-      set("#s3-img", 13, [460, 90, 1.25]);
-      tl.fromTo("#s3-hl", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 14.2);
-      tl.to("#s3-hl", { opacity: 0, duration: 0.2 }, 16.4);
-      fadeIn("#s3-img2", 16.5, 0.35);
-      cam("#s3-img2", 16.5, 3.8, [200, 0, 1.0], [600, 170, 1.85]);
+      // 3 · build: the templates card and the gallery (13–16.2)
+      scene("#s3-in", 13, 3.2); capIn("#s3-in", 13.1);
+      tl.fromTo("#s3-chat", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1.6, ease: "power1.inOut" }, 13.2);
+      cam("#s3-img2", 13.2, 1.6, [200, 0, 1.0], [453, 269, 1.6]);
+      tl.fromTo("#s3-hl", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 14.9);
 
-      // 4 · reach out (21–30)
-      scene("#s4-in", 21, 9); capIn("#s4-in", 21.1);
-      pop("#s4-u", 21.3);
-      fadeIn("#s4-tool", 22.0, 0.2);
-      rise("#s4-card", 22.3, { y: 16 });
-      rise(".s4-i", 22.8, { y: 10, st: 0.45, d: 0.3 });
-      cam("#s4-img", 21.2, 4.2, [380, 60, 1.25], [400, 260, 1.45]);
-      fadeIn("#s4-img2", 25.8, 0.35);
-      set("#s4-img2", 25.8, [600, 0, 1.0]);
-      tl.fromTo("#s4-hl", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 26.6);
+      // 3b · open the template: the card grows into the site (15.6–27)
+      tl.fromTo("#site", { x: 1145, y: 295, scale: 0.173, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.8, ease: "power3.inOut" }, 15.6);
+      tl.to("#frame-in", { opacity: 0, duration: 0.3 }, 15.9);
+      fadeIn("#s3b-c1", 16.2, 0.3);
+      tl.fromTo("#strip", { y: 0 }, { y: -6632, duration: 4.2, ease: "power1.inOut" }, 16.5);
+      tl.to("#strip", { y: 0, duration: 0.5, ease: "power2.inOut" }, 20.8);
+      fadeOut("#s3b-c1", 21.0, 0.2); rise("#s3b-c2", 21.2, { y: 14, d: 0.35 });
+      const swap = (sel, at) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.out" }, at);
+      const ring = (at) => tl.fromTo("#ring", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.3, ease: E }, at).to("#ring", { opacity: 0, duration: 0.3 }, at + 0.8);
+      const url = (from, to, at) => { tl.to(from, { opacity: 0, duration: 0.2 }, at); tl.to(to, { opacity: 1, duration: 0.2 }, at); };
+      ring(21.6);
+      swap("#h-b", 22.0); swap("#hero-b", 22.0); url("#u-a", "#u-b", 22.0); pop("#ch1", 22.1); pop("#ch2", 22.3);
+      swap("#h-c", 23.3); swap("#hero-c", 23.3); url("#u-b", "#u-c", 23.3); ring(23.1);
+      tl.fromTo("#rev-c", { opacity: 0, y: 260 }, { opacity: 1, y: 0, duration: 0.6, ease: E }, 24.3);
+      swap("#h-a2", 25.3); swap("#rev-a", 25.3); url("#u-c", "#u-a2", 25.3); pop("#ch3", 25.4);
+      swap("#h-b2", 26.2); swap("#rev-b", 26.2); url("#u-a2", "#u-b2", 26.2);
+      fadeOut("#s3b-in", 26.75, 0.25);
 
-      // 5 · replies (30–38)
-      scene("#s5-in", 30, 8); capIn("#s5-in", 30.1);
-      pop("#s5-u", 30.3);
-      fadeIn("#s5-tool", 30.9, 0.2);
-      rise("#s5-card", 31.2, { y: 16 });
-      rise(".s5-i", 31.7, { y: 10, st: 0.7, d: 0.3 });
-      cam("#s5-img", 30.0, 3.4, [380, 150, 1.25], [390, 160, 1.4]);
-      cam("#s5-img", 34.0, 3.6, [390, 160, 1.4], [390, 330, 1.4]);
+      // 4 · the math of one template (27–33)
+      scene("#s6-in", 27, 6);
+      tl.to("#brand", { opacity: 0, duration: 0.25 }, 26.75);
+      const count = (sel, at, to, fmt) => { const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: to, duration: 0.8, ease: "power2.out", onUpdate: () => (document.querySelector(sel).textContent = fmt(o.v)) }, at); };
+      rise("#s6-a", 27.4); count("#s6-cost", 27.5, 0.25, (v) => "$" + v.toFixed(2));
+      rise("#s6-b", 28.3); count("#s6-n", 28.4, 10, (v) => String(Math.round(v)));
+      tl.fromTo("#s6-c", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 29.2); count("#s6-m", 29.3, 990, (v) => "$" + Math.round(v));
+      fadeIn("#s6-f", 30.4);
+      tl.to("#frame-in", { opacity: 1, duration: 0.3 }, 32.9);
+      tl.to("#brand", { opacity: 1, duration: 0.3 }, 32.9);
 
-      // 6 · the math (38–45)
-      scene("#s6-in", 38, 7);
-      rise("#s6-a", 38.5);
-      const c = { v: 0 };
-      tl.fromTo(c, { v: 0 }, { v: 1.07, duration: 0.8, ease: "power2.out", onUpdate: () => (document.querySelector("#s6-cost").textContent = "$" + c.v.toFixed(2)) }, 38.6);
-      fadeIn("#s6-vs", 39.6, 0.2);
-      tl.fromTo("#s6-b", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 39.9);
-      fadeIn("#s6-f", 40.8);
+      // 5 · reach out (33–41)
+      scene("#s4-in", 33, 8); capIn("#s4-in", 33.1);
+      pop("#s4-u", 33.3);
+      fadeIn("#s4-tool", 34.0, 0.2);
+      rise("#s4-card", 34.3, { y: 16 });
+      rise(".s4-i", 34.8, { y: 10, st: 0.45, d: 0.3 });
+      cam("#s4-img", 33.2, 4.2, [380, 60, 1.25], [400, 260, 1.45]);
+      fadeIn("#s4-img2", 37.8, 0.35);
+      set("#s4-img2", 37.8, [600, 0, 1.0]);
+      tl.fromTo("#s4-hl", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 38.6);
 
-      // 7 · grow (45–53)
-      scene("#s7-in", 45, 8); capIn("#s7-in", 45.1);
-      pop("#s7-u", 45.3);
-      fadeIn("#s7-tool", 46.0, 0.2);
-      rise("#s7-card", 46.3, { y: 16 });
-      rise(".s7-i", 46.9, { y: 10, st: 0.55, d: 0.3 });
-      rise("#s7-sum", 48.8, { y: 8, d: 0.3 });
-      cam("#s7-img", 45.0, 3.0, [180, 90, 1.25], [450, 140, 1.55]);
-      cam("#s7-img", 48.4, 4.2, [450, 140, 1.55], [935, 140, 1.55]);
+      // 6 · replies (41–48)
+      scene("#s5-in", 41, 7); capIn("#s5-in", 41.1);
+      pop("#s5-u", 41.3);
+      fadeIn("#s5-tool", 41.9, 0.2);
+      rise("#s5-card", 42.2, { y: 16 });
+      rise(".s5-i", 42.7, { y: 10, st: 0.6, d: 0.3 });
+      cam("#s5-img", 41.0, 3.0, [380, 150, 1.25], [390, 160, 1.4]);
+      cam("#s5-img", 44.2, 3.2, [390, 160, 1.4], [390, 330, 1.4]);
 
-      // 8 · open source (53–59)
-      scene("#s8-in", 53, 6); capIn("#s8-in", 53.1);
-      $$(".s8-l").forEach((l, i) => fadeIn(l, 53.3 + i * 0.45, 0.12));
-      cam("#s8-img", 53.0, 5.6, [0, 0, 0.55], [60, 40, 0.75]);
-      tl.to("#frame-in", { opacity: 0, duration: 0.25 }, 58.75);
-      tl.to("#brand", { opacity: 0, duration: 0.25 }, 58.75);
+      // 7 · grow (48–55.5)
+      scene("#s7-in", 48, 7.5); capIn("#s7-in", 48.1);
+      pop("#s7-u", 48.3);
+      fadeIn("#s7-tool", 49.0, 0.2);
+      rise("#s7-card", 49.3, { y: 16 });
+      rise(".s7-i", 49.9, { y: 10, st: 0.5, d: 0.3 });
+      rise("#s7-sum", 51.6, { y: 8, d: 0.3 });
+      cam("#s7-img", 48.0, 2.8, [180, 90, 1.25], [450, 140, 1.55]);
+      cam("#s7-img", 51.0, 3.8, [450, 140, 1.55], [935, 140, 1.55]);
 
-      // 9 · cta (59–65)
-      tl.fromTo("#s9-logo", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 59.1);
-      rise("#s9-t", 59.3, { y: 40 });
-      rise("#s9-repo", 60.0);
-      tl.fromTo("#s9-repo .star", { scale: 1 }, { scale: 1.12, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 61.2);
-      rise("#s9-f", 60.5);
+      // 8 · open source (55.5–60.5)
+      scene("#s8-in", 55.5, 5); capIn("#s8-in", 55.6);
+      $$(".s8-l").forEach((l, i) => fadeIn(l, 55.7 + i * 0.42, 0.12));
+      cam("#s8-img", 55.5, 4.8, [0, 0, 0.55], [60, 40, 0.75]);
+      tl.to("#frame-in", { opacity: 0, duration: 0.25 }, 60.25);
+      tl.to("#brand", { opacity: 0, duration: 0.25 }, 60.25);
+
+      // 9 · cta (60.5–66)
+      tl.fromTo("#s9-logo", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 60.6);
+      rise("#s9-t", 60.8, { y: 40 });
+      rise("#s9-repo", 61.5);
+      tl.fromTo("#s9-repo .star", { scale: 1 }, { scale: 1.12, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 62.7);
+      rise("#s9-f", 62.0);
 
       window.__timelines["main"] = tl;
       tl.seek(0);
