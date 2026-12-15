@@ -1,0 +1,16 @@
+{
+  "name": "wisefunnel-agent",
+  "version": "0.1.0",
+  "description": "Open-source AI web agency that runs inside Claude Code, Codex or any agent: finds local businesses, audits their websites, builds a demo site, writes the outreach, and waits for your yes.",
+  "type": "module",
+  "bin": { "wf": "bin/wf.mjs" },
+  "files": ["bin", "lib", "templates", "skills", "commands", ".claude-plugin", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test" },
+  "keywords": ["claude-code", "agent-skills", "codex", "web-design-agency", "local-business", "lead-generation", "website-audit", "cold-outreach", "human-in-the-loop", "local-first", "wisefunnel"],
+  "homepage": "https://github.com/lecfmpp/wisefunnel-agent#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/lecfmpp/wisefunnel-agent.git" },
+  "bugs": "https://github.com/lecfmpp/wisefunnel-agent/issues",
+  "license": "MIT",
+  "author": "WiseFunnel (https://wisefunnel.io)"
+}

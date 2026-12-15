@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and show-and-tell
+    url: https://github.com/lecfmpp/wisefunnel-agent/discussions
+    about: Ask how to do something, or share the first client you won.

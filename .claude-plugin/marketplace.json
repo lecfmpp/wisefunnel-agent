@@ -1,0 +1,12 @@
+{
+  "name": "wisefunnel-agent",
+  "description": "WiseFunnel Agent: an open-source web-design agency that runs inside your AI agent.",
+  "owner": { "name": "WiseFunnel", "url": "https://wisefunnel.io" },
+  "plugins": [
+    {
+      "name": "wisefunnel-agent",
+      "source": "./",
+      "description": "Find local businesses, audit their websites, build a demo site from a niche template, write email, text and call scripts, and track every deal. Every message waits for your yes."
+    }
+  ]
+}

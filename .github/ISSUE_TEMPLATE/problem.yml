@@ -1,0 +1,20 @@
+name: Something went wrong
+description: A command failed, a skill did the wrong thing, or a template looks broken
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command or what you asked your agent, and what you saw.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+  - type: input
+    id: env
+    attributes:
+      label: Agent, OS and Node version
+      placeholder: Claude Code 2.x · macOS 15 · Node 22

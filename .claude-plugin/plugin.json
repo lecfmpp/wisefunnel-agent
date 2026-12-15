@@ -1,0 +1,10 @@
+{
+  "name": "wisefunnel-agent",
+  "version": "0.1.0",
+  "description": "Your web-design agency, run by your AI. Find, audit, build, pitch and follow up with local businesses. Local-first, MIT, no API key.",
+  "author": { "name": "WiseFunnel", "url": "https://wisefunnel.io" },
+  "homepage": "https://github.com/lecfmpp/wisefunnel-agent",
+  "repository": "https://github.com/lecfmpp/wisefunnel-agent",
+  "license": "MIT",
+  "keywords": ["agency", "local-business", "websites", "outreach", "human-in-the-loop"]
+}

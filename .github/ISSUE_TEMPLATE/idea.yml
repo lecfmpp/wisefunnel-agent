@@ -1,0 +1,10 @@
+name: Idea or new template
+description: A niche template, a skill, an audit check or an agent you want supported
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+    validations:
+      required: true

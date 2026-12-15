@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+*.tmp
+.env*
+/WiseFunnel/
+video/node_modules/
+video/renders/
+video/.media/
+video/.hyperframes/

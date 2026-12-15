@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{name}}{{#city}} · {{niche}} in {{city}}{{/city}}</title>
+<meta name="description" content="{{name}}{{#city}}, {{niche}} in {{city}}{{/city}}. Book your visit online or call {{phone}}.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"{{name}}","telephone":"{{phone}}","address":"{{address}}"}</script>
+<style>
+:root{--ink:#1d1a18;--muted:#736a63;--line:#e9e2db;--bg:#f7f2ec;--accent:#7a5c48}
+*{box-sizing:border-box;margin:0}
+body{font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit}
+.serif{font-family:ui-serif,Georgia,"Times New Roman",serif;font-weight:400}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+.demo{background:var(--ink);color:#f7f2ec;font-size:13px;text-align:center;padding:8px 16px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.logo{font-size:24px;text-decoration:none;letter-spacing:.01em}
+nav{display:flex;gap:28px;font-size:15px}
+nav a{text-decoration:none;color:var(--muted)}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:15px 28px;border-radius:999px;font-size:15px;letter-spacing:.02em;border:0;cursor:pointer;font-family:inherit}
+.btn.light{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.hero{padding:90px 0 110px;text-align:center}
+.hero small{display:block;letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--accent);margin-bottom:22px}
+.hero h1{font-size:clamp(44px,7vw,92px);line-height:1;letter-spacing:-.02em;max-width:14ch;margin:0 auto}
+.hero p{max-width:46ch;margin:26px auto 36px;color:var(--muted);font-size:19px}
+.hero .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.rating{margin-top:30px;font-size:15px;color:var(--muted)}
+.rating b{color:var(--ink)}
+.arch{height:280px;max-width:820px;margin:-20px auto 0;border-radius:400px 400px 0 0;background:radial-gradient(120% 90% at 50% 100%,#d9c2ae 0,#ead9c9 45%,#f2e7dc 70%,transparent 71%)}
+section{padding:96px 0}
+.white{background:#fff}
+h2{font-size:clamp(34px,4.4vw,54px);line-height:1.05;letter-spacing:-.015em;margin-bottom:16px}
+.lead{color:var(--muted);max-width:52ch;margin-bottom:44px}
+.menu{border-top:1px solid var(--line)}
+.menu div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.menu span{font-size:22px}
+.menu a{font-size:14px;color:var(--accent);text-decoration:none;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.detail{border-top:1px solid var(--line);padding:18px 0}
+.detail small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+form{display:grid;gap:12px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff}
+footer{padding:36px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.bookbar{display:none}
+@media (max-width:820px){nav{display:none}.two{grid-template-columns:1fr;gap:40px}.hero{padding:56px 0 80px}
+.bookbar{display:block;position:fixed;left:14px;right:14px;bottom:14px;text-align:center;z-index:9;box-shadow:0 12px 30px rgba(0,0,0,.2)}body{padding-bottom:86px}}
+</style>
+</head>
+<body>
+{{#demo}}<div class="demo">Demo website made for {{name}}{{#agency}} by {{agency}}{{/agency}} — not live yet.</div>{{/demo}}
+<header><div class="wrap">
+  <a class="logo serif" href="#top">{{name}}</a>
+  <nav>{{#hasServices}}<a href="#services">Services</a>{{/hasServices}}<a href="#visit">Visit</a><a href="#book">Book</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <small>{{niche}}{{#city}} · {{city}}{{/city}}</small>
+  <h1 class="serif">{{#tagline}}{{tagline}}{{/tagline}}{{^tagline}}Time well spent on you.{{/tagline}}</h1>
+  <p>{{#about}}{{about}}{{/about}}{{^about}}A calm space, careful hands and results you will love. Book online in under a minute.{{/about}}</p>
+  <div class="actions"><a class="btn" href="#book">Book a visit</a>{{#phone}}<a class="btn light" href="{{phoneHref}}">Call {{phone}}</a>{{/phone}}</div>
+  {{#hasRating}}<p class="rating"><b>{{rating}} ★</b> from {{reviews}} Google reviews</p>{{/hasRating}}
+</div></section>
+<div class="arch" aria-hidden="true"></div>
+
+{{#hasServices}}
+<section class="white" id="services"><div class="wrap">
+  <h2 class="serif">Services</h2>
+  <p class="lead">Not sure what to choose? Book a consultation and we will plan it with you.</p>
+  <div class="menu">{{#services}}<div><span class="serif">{{title}}</span><a href="#book">Book →</a></div>{{/services}}</div>
+</div></section>
+{{/hasServices}}
+
+<section id="visit"><div class="wrap two">
+  <div>
+    <h2 class="serif">Visit us</h2>
+    {{#address}}<div class="detail"><small>Address</small><a href="{{mapsUrl}}" target="_blank" rel="noopener">{{address}}</a></div>{{/address}}
+    {{#hours}}<div class="detail"><small>Hours</small>{{hours}}</div>{{/hours}}
+    {{#phone}}<div class="detail"><small>Phone</small><a href="{{phoneHref}}">{{phone}}</a></div>{{/phone}}
+    {{#email}}<div class="detail"><small>Email</small><a href="mailto:{{email}}">{{email}}</a></div>{{/email}}
+  </div>
+  <div id="book">
+    <h2 class="serif">Book a visit</h2>
+    <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Thank you — we will confirm your time shortly.'">
+      <input placeholder="Your name" required autocomplete="name">
+      <input placeholder="Phone or email" required>
+      {{#hasServices}}<select>{{#services}}<option>{{title}}</option>{{/services}}</select>{{/hasServices}}
+      <textarea placeholder="Preferred day and time" rows="3"></textarea>
+      <button class="btn" type="submit">Request my booking</button>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© {{year}} {{name}}</span>{{#agency}}<span>Website by {{agency}}</span>{{/agency}}</div></footer>
+<a class="btn bookbar" href="#book">Book a visit</a>
+</body>
+</html>
