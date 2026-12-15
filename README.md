@@ -128,7 +128,7 @@ version 0.2.0. Everything is open source, so every line can be checked against t
 | **Human in the loop** | Autopilot is off by default: every message waits for your yes. On, it still checks each message, keeps working hours and daily limits, honours do-not-contact and stops on reply. Every AI call says it is an AI. | [Autopilot, with brakes](#autopilot-with-brakes) |
 | **Data and privacy** | Everything lives in `~/WiseFunnel` on your computer. No server, no telemetry. Keys stay in a local `.env` and are never pasted into a chat. | [Security](SECURITY.md) |
 | **Installation** | One prompt to your agent, one npm line or a Claude Code plugin. Node 18+, nothing else. | [Quick start](#quick-start) |
-| **Quality** | Tests on Node's built-in runner, CI on Linux, Windows and macOS with Node 18, 20 and 22. | [CI](.github/workflows/ci.yml) |
+| **Quality** | Tests on Node's built-in runner, CI on Linux and Windows with Node 18, 20 and 22. | [CI](.github/workflows/ci.yml) |
 | **Hosted option** | The WiseFunnel connector runs the same playbook from Claude chat, with built-in search, mailboxes, texts, four AI callers and hosted sites. | [The connector](#the-claude-connector-step-by-step) |
 
 ---
