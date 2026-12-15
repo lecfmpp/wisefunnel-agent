@@ -68,9 +68,9 @@ Node 18 or newer is the only requirement. No Docker, no database, no account. Fu
 
 <div align="center">
 
-[![A two-minute walkthrough: install, find the right businesses, outreach by email, text and AI call, book the meeting, build the site, cost vs price, more services per client, the pipeline, and the Claude connector](docs/assets/demo.gif)](docs/assets/walkthrough.mp4)
+[![A one-minute walkthrough in split screen: on the left you ask Claude, on the right the WiseFunnel dashboard follows along. Find businesses, build their sites, email, text and AI calls, replies and meetings, cost vs price, more services per client, and the open-source version](docs/assets/demo.gif)](docs/assets/walkthrough.mp4)
 
-**[▶ Watch the full walkthrough (with sound)](docs/assets/walkthrough.mp4)**
+**[▶ Watch the full walkthrough (65 s, with sound)](docs/assets/walkthrough.mp4)**
 
 </div>
 
