@@ -1,0 +1,21 @@
+name: Request a site template
+description: A niche that needs its own demo site template
+labels: [template]
+body:
+  - type: input
+    id: niche
+    attributes:
+      label: Niche
+      placeholder: Landscaping, dental, auto detailing…
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What should the site show?
+      description: The sections an owner in this niche would want, and what makes a visitor call.
+  - type: textarea
+    id: examples
+    attributes:
+      label: Good examples
+      description: Links to real sites in this niche you think work well.

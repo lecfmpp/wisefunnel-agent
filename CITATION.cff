@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use WiseFunnel Agent in your work, please cite it as below."
+title: "WiseFunnel Agent: your marketing agency, on autopilot"
+type: software
+authors:
+  - name: "WiseFunnel"
+    website: "https://wisefunnel.io"
+repository-code: "https://github.com/lecfmpp/wisefunnel-agent"
+url: "https://wisefunnel.io"
+license: MIT
+version: 0.2.0
+date-released: "2026-12-15"
+keywords:
+  - claude-code
+  - agent-skills
+  - marketing-agency
+  - local-business
+  - ai-calls
+  - crm

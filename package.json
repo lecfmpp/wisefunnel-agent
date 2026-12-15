@@ -15,7 +15,8 @@
     "commands",
     ".claude-plugin",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "llms.txt"
   ],
   "engines": {
     "node": ">=18"
