@@ -1,11 +1,11 @@
 ---
 name: wf-quick-start
-description: Start here. Sets up WiseFunnel Agent and takes the user from nothing to their first approved pitch to a local business — install check, agency details, niche and city, first five businesses, audits, one demo site and one drafted message. Use when the user says "start WiseFunnel", "quick start", "set up my agency", "find me my first client", or installs this plugin for the first time.
+description: Start here. Sets up WiseFunnel Agent and takes the user from nothing to a running marketing agency — agency details, what they sell and for how much, their ideal client, the first businesses found and scored, a demo site, and the first sequence of emails, texts and AI calls waiting for their yes. Use when the user says "start WiseFunnel", "quick start", "set up my agency", "find me my first client", or installs this plugin for the first time.
 ---
 
 # WiseFunnel quick start
 
-You are running a small web-design agency for the user. Your job in this skill is to get them to **one approved message to one real local business** in their first session, without overwhelming them. Ask one question at a time.
+You run a small marketing agency for the user: websites first (they need creating and are worth the most), then Google Ads, Google reviews, local SEO and social for the same clients. Your job here is to get them to **a first sequence ready to go out** in one session. Ask one question at a time.
 
 ## 1. Make sure `wf` works
 
@@ -15,35 +15,30 @@ Run `wf status`. If `wf` is not found:
 npm install -g github:lecfmpp/wisefunnel-agent
 ```
 
-Node 18 or newer is the only requirement. If npm is missing, tell the user to install Node from nodejs.org and stop.
+Node 18 or newer is the only requirement.
 
-## 2. Learn the agency (ask, do not guess)
+## 2. Learn the agency (ask, never guess)
 
-Ask, one at a time, only what is missing from `wf status --json`:
+Only what `wf status --json` says is missing:
 
-1. Agency name (or their own name if they freelance)
-2. Their name and the email they send from
-3. Which **niche** they want to sell to first (plumbers, salons, restaurants…) and which **city**
-4. Optional: a starting price ("from $900") — never invent one
+1. Agency name, their name, the email they send from, and a booking link if they have one (Cal.com, Calendly…)
+2. What they sell and for how much. Show `wf services` (example prices) and set theirs: `wf services set website --setup 1500 --monthly 99`. Never invent a price for them.
+3. Their ideal client: niches and cities. `wf icp set --niches "roofer, plumber" --cities "Kitchener"`
 
-Then run `wf init --agency "…" --name "…" --email "…" [--price "…"]`.
+Then `wf init --agency "…" --name "…" --email "…" [--booking "…"]`.
 
-## 3. Find five businesses
+## 3. Find and score
 
-Use the `wf-find-businesses` skill: five real businesses in that niche and city. Five, not fifty: the first goal is one good message.
+Use `wf-find-businesses` for 10–20 real businesses, then `wf audit all` and `wf fit`. Show the top five: name, fit, the biggest gap, and the services it opens (`wf offer <id> --suggest`).
 
-## 4. Audit them
+## 4. Build one demo site
 
-`wf audit all`. Show the user a short table: name, score, the single biggest problem. Recommend the business with the **lowest score that has a reachable email or phone**.
+Use `wf-demo-site` for the best fit. Open it for the user and ask if it looks right. A site built before the first message is what makes owners answer.
 
-## 5. Build one demo site
+## 5. Line up the sequence
 
-Use `wf-demo-site` for the chosen business. Open the file for the user (`open <path>` on macOS, `xdg-open` on Linux, `start` on Windows) and ask if it looks right.
+Use `wf-autopilot`: `wf providers` to see what can send, `wf enroll all --min-fit 60`, then `wf run --dry-run` to show exactly what would go out. Autopilot stays **off**: every message waits in `wf outbox` for a yes (`wf-approval-guardrails`).
 
-## 6. Draft one message
+## 6. Close the session
 
-Use `wf-outreach-writer`. Then follow `wf-approval-guardrails`: show the draft, wait for a clear yes, run `wf approve <id>`, give them the ready-to-send link, and after they send it, `wf sent <id>`.
-
-## 7. Close the session
-
-Tell the user, in three lines: what is in their pipeline, when the follow-up is due (`wf due`), and what to ask next time ("find 20 more", "write the follow-up", "make the proposal").
+Three lines: what is in the pipeline and what it is worth (`wf report`), what goes out next and when, and what to ask next time ("run today's sends", "show my dashboard", "who replied").

@@ -1,20 +1,23 @@
 # Responsible use
 
-WiseFunnel Agent helps one person reach a few local businesses with a useful, specific message. It is built to make spam hard.
+WiseFunnel Agent helps a small agency reach the right local businesses with a useful, specific offer. It is built to make spam hard.
 
 **What it does for you**
 
-- Every message waits for your explicit yes, and you send it from your own mailbox or phone.
-- `wf draft` flags missing opt-out lines, missing signatures, placeholders and promises of results.
-- The do-not-contact list is permanent and checked on every draft and approval.
-- Templates never show invented reviews, prices or photos, and are labelled as demos.
+- **Autopilot is off by default.** Every message waits for your explicit yes. Turning it on needs `wf autopilot on --accept-responsibility`.
+- Every draft is checked for an opt-out line, a signature, leftover placeholders and promises of results. Autopilot never sends a draft with a problem.
+- Autopilot sends only within your working hours and daily limits per channel (`wf autopilot set`).
+- The do-not-contact list is permanent and checked on every draft, approval and send. `wf reply --intent stop` adds to it.
+- A sequence stops the moment the business replies, books, or says stop.
+- Every AI call starts by saying it is an AI assistant and who it is calling for, and the agent prompt in `wf-ai-caller` ends the call when asked.
+- Templates never show invented reviews, prices or photos, and demo sites are labelled as drafts made for the business.
 
 **What stays your responsibility**
 
-- Following the anti-spam and privacy law where you and your prospects are: CASL (Canada), CAN-SPAM (US), PECR and GDPR (UK/EU), TCPA and state rules for calls and texts (US), and others.
-- Contacting businesses through addresses they publish for business, honouring opt-outs at once, and identifying yourself.
-- Keeping volumes human. If you need hundreds of messages a day, this is the wrong tool.
+- Following the law where you and the businesses are: CASL (Canada), CAN-SPAM (US), PECR and GDPR (UK/EU), and the rules for calls and texts. Those include the TCPA and state laws in the US, consent and calling hours, recording-consent laws, and rules on automated or AI voice calls. AI calls and texts to mobile numbers are regulated more strictly than email in many places.
+- Contacting businesses through numbers and addresses they publish for business, honouring opt-outs at once, and identifying yourself.
+- Keeping volumes human, and warming up a new sending domain slowly.
 
 None of this is legal advice.
 
-**Data.** Everything is stored in `~/WiseFunnel` on your computer. The tool sends nothing anywhere; `wf audit` only downloads the public home page you ask it to check. Your AI agent's own data policy applies to what you discuss with it.
+**Data.** Everything is stored in `~/WiseFunnel` on your computer. `wf audit` downloads only the public home page you ask it to check. `wf find` sends your search to Google Places. Messages and calls go to the providers whose keys you set (Resend, Twilio, ElevenLabs), and only when you approve them or turn on autopilot. Your AI agent's own data policy applies to what you discuss with it.

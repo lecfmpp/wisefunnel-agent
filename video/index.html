@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
-    <title>WiseFunnel Agent — walkthrough</title>
+    <title>WiseFunnel Agent: your marketing agency on autopilot</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; }
       @font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; }
       :root {
         --ground: #f1f3f2; --paper: #ffffff; --ink: #0f1513; --ink-2: #3a4541; --muted: #5e6a65; --line: #dce1de;
-        --orange: #ff6a13; --orange-soft: #ffe3d2; --green: #1f9d55; --red: #e0483e; --yellow: #c98a00;
+        --orange: #ff6a13; --orange-ink: #c2500c; --orange-soft: #ffe3d2; --green: #1f9d55; --green-soft: #def3e6; --red: #e0483e;
         --term: #0f1513; --term-ink: #e8ecea; --term-dim: #7d8a84;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -20,390 +20,462 @@
       .clip { position: absolute; inset: 0; }
       .scene { position: absolute; inset: 0; }
 
-      /* persistent chrome */
-      #brand { position: absolute; left: 96px; top: 56px; right: auto; bottom: auto; display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 26px; letter-spacing: -.02em; }
-      #brand img { width: 36px; height: 36px; }
-      #brand span { color: var(--muted); font-weight: 500; }
-      #progress { position: absolute; left: 96px; right: 96px; bottom: 52px; top: auto; height: 6px; border-radius: 6px; background: rgba(15,21,19,.08); overflow: hidden; }
+      #brand { position: absolute; left: 96px; top: 52px; right: auto; bottom: auto; display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 24px; letter-spacing: -.02em; }
+      #brand img { width: 34px; height: 34px; }
+      #progress { position: absolute; left: 96px; right: 96px; bottom: 40px; top: auto; height: 6px; border-radius: 6px; background: rgba(15,21,19,.08); overflow: hidden; }
       #progress i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: var(--orange); border-radius: 6px; transform-origin: 0 50%; }
-      #sample { position: absolute; right: 96px; top: 62px; left: auto; bottom: auto; font-size: 18px; color: var(--muted); font-weight: 500; }
 
-      /* step column */
+      .tagline { position: absolute; right: 96px; top: 56px; font-size: 18px; font-weight: 500; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+      .tagline i { width: 9px; height: 9px; border-radius: 50%; background: var(--orange); }
+      .tagline.real i { background: var(--green); }
+
+      .head { position: absolute; left: 96px; top: 118px; right: 96px; }
+      .kicker { font-family: "Geist Mono", monospace; font-size: 22px; font-weight: 600; color: var(--orange-ink); letter-spacing: .08em; }
+      .head h2 { font-size: 64px; line-height: 1.02; letter-spacing: -.045em; font-weight: 700; margin-top: 12px; }
+      .head h2 em { font-style: normal; color: var(--orange-ink); }
+
       .step { position: absolute; left: 96px; top: 250px; width: 600px; }
-      .num { font-family: "Geist Mono", monospace; font-size: 24px; font-weight: 600; color: #ba4d0e; letter-spacing: .08em; }
-      .step h2 { font-size: 76px; line-height: .98; letter-spacing: -.045em; font-weight: 700; margin: 22px 0 26px; }
+      .step h2 { font-size: 72px; line-height: .98; letter-spacing: -.045em; font-weight: 700; margin: 18px 0 24px; }
       .step p { font-size: 29px; line-height: 1.38; color: var(--ink-2); letter-spacing: -.01em; }
       .step p b { color: var(--ink); font-weight: 600; }
-      .pill { display: inline-flex; align-items: center; gap: 10px; margin-top: 34px; padding: 12px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; font-family: "Geist Mono", monospace; font-size: 18px; white-space: nowrap; color: var(--ink-2); }
+      .pill { display: inline-flex; align-items: center; gap: 10px; margin-top: 30px; padding: 12px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; font-family: "Geist Mono", monospace; font-size: 18px; white-space: nowrap; color: var(--ink-2); }
       .pill i { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); }
 
-      /* windows */
-      .win { position: absolute; left: 790px; top: 170px; width: 1034px; height: 760px; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 40px 90px rgba(15,21,19,.14), 0 6px 18px rgba(15,21,19,.06); overflow: hidden; }
-      .bar { height: 54px; display: flex; align-items: center; gap: 9px; padding: 0 22px; border-bottom: 1px solid var(--line); background: #fafbfa; font-size: 18px; color: var(--muted); font-weight: 500; }
-      .bar b { width: 13px; height: 13px; border-radius: 50%; background: #dce1de; }
-      .bar em { font-style: normal; margin-left: 14px; }
-      .chat { padding: 30px 34px; display: flex; flex-direction: column; gap: 18px; }
-      .msg { max-width: 82%; font-size: 24px; line-height: 1.42; padding: 18px 24px; border-radius: 18px; opacity: 0; }
+      .win { position: absolute; left: 790px; top: 160px; width: 1034px; height: 780px; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 40px 90px rgba(15,21,19,.14), 0 6px 18px rgba(15,21,19,.06); overflow: hidden; }
+      .bar { height: 50px; display: flex; align-items: center; gap: 9px; padding: 0 20px; border-bottom: 1px solid var(--line); background: #fafbfa; font-size: 17px; color: var(--muted); font-weight: 500; flex: none; }
+      .bar b { width: 12px; height: 12px; border-radius: 50%; background: #dce1de; }
+      .bar em { font-style: normal; margin-left: 12px; }
+      .chat { padding: 26px 32px 18px; display: flex; flex-direction: column; gap: 16px; }
+      .msg { max-width: 84%; font-size: 23px; line-height: 1.42; padding: 16px 22px; border-radius: 18px; opacity: 0; }
       .you { align-self: flex-end; background: var(--ink); color: #fff; border-bottom-right-radius: 6px; }
       .ai { align-self: flex-start; background: #f1f3f2; color: var(--ink); border-bottom-left-radius: 6px; }
-      .ai b { color: #ba4d0e; }
-      .term { background: var(--term); color: var(--term-ink); font-family: "Geist Mono", monospace; font-size: 22px; line-height: 1.55; padding: 26px 30px; border-radius: 14px; margin: 0 34px; }
-      .term .ln { white-space: pre; opacity: 0; }
+      .term { background: var(--term); color: var(--term-ink); font-family: "Geist Mono", monospace; font-size: 21px; line-height: 1.55; padding: 22px 28px; border-radius: 14px; margin: 0 32px; }
+      .term .ln { white-space: pre; opacity: 0; border-radius: 6px; }
       .term .cmd { color: #fff; }
       .term .cmd::before { content: "$ "; color: var(--orange); }
       .type { display: inline-block; overflow: hidden; white-space: pre; vertical-align: bottom; width: 0; }
-      .ok { color: #4ad384; } .no { color: #ff6b5e; } .dim { color: var(--term-dim); } .or { color: #ff9a5c; } .yl { color: #f2c14e; }
+      .ok { color: #4ad384; } .dim { color: var(--term-dim); } .or { color: #ff9a5c; } .yl { color: #f2c14e; }
 
-      /* scene 1 + 9 */
+      .frame { position: absolute; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 40px 90px rgba(15,21,19,.16), 0 6px 18px rgba(15,21,19,.06); overflow: hidden; opacity: 0; display: flex; flex-direction: column; }
+      .frame .vp { position: relative; flex: 1; overflow: hidden; }
+      .frame .vp img { position: absolute; left: 0; top: 0; width: 100%; display: block; transform-origin: 0 0; }
+      .url { flex: 1; margin-left: 16px; height: 30px; border-radius: 8px; background: #eef1ef; display: flex; align-items: center; padding: 0 14px; font-family: "Geist Mono", monospace; font-size: 15px; color: var(--muted); }
+
       .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-      .logo-big { width: 120px; height: 120px; }
-      .title-big { font-size: 132px; font-weight: 700; letter-spacing: -.055em; line-height: 1; margin-top: 34px; }
-      .tag { font-size: 44px; color: var(--ink-2); letter-spacing: -.02em; margin-top: 22px; }
-      .tag b { color: #d4580c; font-weight: 600; }
-      .chips { display: flex; gap: 16px; margin-top: 48px; }
-      .chip { padding: 14px 26px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 25px; font-weight: 500; color: var(--ink-2); }
-      .chip b { color: var(--ink); }
+      .logo-big { width: 104px; height: 104px; }
+      .title-big { font-size: 124px; font-weight: 700; letter-spacing: -.055em; line-height: 1; margin-top: 26px; }
+      .tag { font-size: 46px; color: var(--ink-2); letter-spacing: -.02em; margin-top: 18px; }
+      .tag b { color: var(--orange-ink); font-weight: 650; }
+      .doors { display: flex; gap: 28px; margin-top: 54px; }
+      .door { width: 560px; height: 210px; border-radius: 22px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 24px 50px rgba(15,21,19,.09); display: flex; align-items: center; gap: 26px; padding: 0 30px; text-align: left; opacity: 0; overflow: hidden; }
+      .door .ic { width: 210px; height: 140px; border-radius: 12px; flex: none; overflow: hidden; border: 1px solid var(--line); background: var(--term); }
+      .door .ic img { width: 100%; height: 100%; object-fit: cover; }
+      .door .ic pre { font-family: "Geist Mono", monospace; font-size: 15px; line-height: 1.6; color: var(--term-ink); padding: 14px 16px; }
+      .door .ic pre b { color: var(--orange); font-weight: 500; }
+      .door h3 { font-size: 30px; letter-spacing: -.02em; }
+      .door p { font-size: 21px; color: var(--muted); margin-top: 8px; line-height: 1.35; }
 
-      /* scene 2 flow */
-      .flow { position: absolute; left: 96px; right: 96px; top: 430px; display: flex; align-items: center; justify-content: space-between; }
-      .node { width: 214px; height: 214px; border-radius: 28px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 20px 40px rgba(15,21,19,.08); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; opacity: 0; }
-      .node .ic { font-size: 58px; line-height: 1; }
-      .node .lb { font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
-      .node.you-node { background: var(--orange); border-color: var(--orange); color: #fff; }
-      .arrow { flex: 1; height: 3px; margin: 0 10px; background: var(--line); position: relative; }
+      .flow { position: absolute; left: 96px; right: 96px; top: 400px; display: flex; align-items: center; justify-content: space-between; }
+      .node { width: 220px; height: 220px; border-radius: 28px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 20px 40px rgba(15,21,19,.08); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; opacity: 0; }
+      .node .ic { font-size: 54px; line-height: 1; }
+      .node .lb { font-size: 30px; font-weight: 650; letter-spacing: -.02em; }
+      .node .sb { font-size: 17px; color: var(--muted); text-align: center; line-height: 1.3; padding: 0 14px; }
+      .node.hot { background: var(--orange); border-color: var(--orange); color: #fff; }
+      .node.hot .sb { color: rgba(255,255,255,.88); }
+      .arrow { flex: 1; height: 3px; margin: 0 8px; background: var(--line); position: relative; }
       .arrow i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: var(--orange); transform-origin: 0 50%; }
-      .flow-h { position: absolute; left: 96px; top: 230px; font-size: 76px; font-weight: 700; letter-spacing: -.045em; }
-      .flow-sub { position: absolute; left: 96px; top: 760px; font-size: 32px; color: var(--ink-2); }
+      .flow-sub { position: absolute; left: 96px; right: 96px; top: 720px; font-size: 32px; color: var(--ink-2); text-align: center; }
+      .flow-sub b { color: var(--ink); }
 
-      /* audit */
-      .score { position: absolute; left: 1440px; top: 300px; width: 330px; height: 330px; border-radius: 50%; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(15,21,19,.16); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
-      .score svg { position: absolute; inset: 16px; width: 298px; height: 298px; }
-      .score .val { font-size: 112px; font-weight: 700; letter-spacing: -.05em; line-height: 1; color: #b07700; }
-      .score .of { font-size: 26px; color: var(--muted); margin-top: 6px; }
-      .callout { position: absolute; left: 1290px; top: 680px; width: 520px; padding: 22px 26px; background: var(--ink); color: #fff; border-radius: 16px; font-size: 25px; line-height: 1.38; opacity: 0; }
-      .callout b { color: #ff9a5c; }
+      .biz { position: absolute; left: 96px; top: 330px; width: 560px; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 30px 32px; box-shadow: 0 24px 50px rgba(15,21,19,.08); opacity: 0; }
+      .biz h3 { font-size: 38px; letter-spacing: -.03em; }
+      .biz .meta { font-size: 22px; color: var(--muted); margin-top: 8px; }
+      .biz .stars { color: #d99400; }
+      .biz .site { margin-top: 22px; display: flex; align-items: baseline; gap: 12px; font-size: 22px; color: var(--ink-2); }
+      .biz .site b { font-size: 46px; color: #b07700; letter-spacing: -.04em; }
+      .biz .cmdl { margin-top: 18px; font-family: "Geist Mono", monospace; font-size: 18px; color: var(--muted); }
+      .gaps { position: absolute; left: 720px; top: 330px; width: 1104px; display: flex; flex-direction: column; gap: 18px; }
+      .gap { display: flex; align-items: center; gap: 22px; }
+      .gap .g { flex: 1; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; font-size: 25px; display: flex; align-items: center; gap: 14px; opacity: 0; }
+      .gap .g i { width: 12px; height: 12px; border-radius: 50%; background: var(--red); flex: none; }
+      .gap .to { font-size: 30px; color: var(--orange); font-weight: 700; opacity: 0; }
+      .gap .s { width: 420px; background: var(--ink); color: #fff; border-radius: 16px; padding: 20px 24px; font-size: 25px; font-weight: 600; display: flex; justify-content: space-between; opacity: 0; }
+      .gap .s span { color: #ff9a5c; font-weight: 600; }
 
-      /* build */
-      .browser { position: absolute; left: 790px; top: 170px; width: 1034px; height: 760px; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 40px 90px rgba(15,21,19,.14); overflow: hidden; opacity: 0; }
-      .url { flex: 1; margin-left: 18px; height: 32px; border-radius: 8px; background: #eef1ef; display: flex; align-items: center; padding: 0 14px; font-family: "Geist Mono", monospace; font-size: 16px; color: var(--muted); }
-      .viewport { position: absolute; top: 54px; left: 0; right: 0; bottom: 0; overflow: hidden; }
-      .viewport img { width: 100%; display: block; }
-      .phone { position: absolute; left: 1560px; top: 360px; width: 300px; height: 620px; border-radius: 42px; background: #0f1513; padding: 12px; box-shadow: 0 40px 80px rgba(15,21,19,.3); opacity: 0; }
-      .phone div { width: 100%; height: 100%; border-radius: 32px; overflow: hidden; background: #fff; }
-      .phone img { width: 100%; display: block; }
-      .thumbs { position: absolute; left: 96px; top: 720px; display: flex; gap: 18px; }
-      .thumb { width: 190px; height: 150px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 10px 24px rgba(15,21,19,.08); opacity: 0; position: relative; }
-      .thumb img { width: 100%; display: block; }
-      .thumb span { position: absolute; left: 8px; bottom: 8px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+      .side { position: absolute; left: 1330px; top: 300px; width: 494px; display: flex; flex-direction: column; gap: 18px; }
+      .card { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 24px 26px; box-shadow: 0 24px 50px rgba(15,21,19,.1); opacity: 0; }
+      .card h4 { font-size: 26px; letter-spacing: -.02em; display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+      .toggle { width: 74px; height: 40px; border-radius: 999px; background: #cfd6d2; position: relative; }
+      .toggle i { position: absolute; left: 4px; top: 4px; width: 32px; height: 32px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+      .toggle-bg { position: absolute; inset: 0; border-radius: 999px; background: var(--orange); opacity: 0; }
+      .card ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+      .card li { font-size: 21px; color: var(--ink-2); display: flex; gap: 10px; align-items: baseline; }
+      .card li::before { content: "✓"; color: var(--green); font-weight: 700; }
+      .days { display: flex; gap: 10px; flex-wrap: wrap; }
+      .day { font-size: 18px; font-weight: 600; padding: 8px 12px; border-radius: 10px; background: #f1f3f2; color: var(--ink-2); opacity: 0; }
+      .day b { color: var(--orange-ink); font-family: "Geist Mono", monospace; font-weight: 600; margin-right: 6px; }
 
-      /* email */
-      .mail { margin: 24px 34px 0; border: 1px solid var(--line); border-radius: 16px; padding: 24px 28px; font-size: 22px; line-height: 1.5; opacity: 0; background: #fff; }
-      .mail .hd { color: var(--muted); font-size: 19px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 14px; }
-      .mail .hd b { color: var(--ink); font-weight: 600; }
-      .mail p { margin-bottom: 10px; }
-      .mail .opt { color: var(--muted); font-size: 19px; }
-      .stamp { position: absolute; left: 1130px; top: 470px; padding: 18px 30px; border: 4px solid var(--green); color: var(--green); border-radius: 14px; font-size: 40px; font-weight: 700; letter-spacing: -.02em; background: rgba(255,255,255,.94); opacity: 0; }
-      .waiting { position: absolute; left: 1220px; top: 196px; padding: 10px 18px; background: var(--orange-soft); color: #9c3f07; border-radius: 999px; font-size: 20px; font-weight: 600; opacity: 0; }
+      .reply { position: absolute; left: 1330px; top: 300px; width: 494px; display: flex; flex-direction: column; gap: 18px; }
+      .mailcard { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 22px 26px; box-shadow: 0 24px 50px rgba(15,21,19,.1); opacity: 0; }
+      .mailcard .from { font-size: 18px; color: var(--muted); }
+      .mailcard .from b { color: var(--ink); }
+      .mailcard p { font-size: 23px; line-height: 1.42; margin-top: 10px; }
+      .miniterm { background: var(--term); color: var(--term-ink); font-family: "Geist Mono", monospace; font-size: 17px; line-height: 1.65; padding: 18px 22px; border-radius: 16px; opacity: 0; }
+      .miniterm .cmd { color: #fff; } .miniterm .cmd::before { content: "$ "; color: var(--orange); }
+      .badge { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 14px; background: var(--green); color: #fff; font-size: 26px; font-weight: 700; opacity: 0; align-self: flex-start; }
 
-      /* pipeline */
-      .stages { margin: 26px 34px 0; display: grid; grid-template-columns: repeat(9, 1fr); gap: 10px; align-items: end; height: 300px; }
-      .stg { display: flex; flex-direction: column; align-items: center; gap: 10px; height: 100%; justify-content: flex-end; }
-      .stg i { width: 70%; background: var(--line); border-radius: 8px 8px 4px 4px; display: block; transform-origin: 50% 100%; }
-      .stg.hot i { background: var(--orange); }
-      .stg span { font-size: 15px; color: var(--muted); font-weight: 500; text-align: center; line-height: 1.15; height: 36px; }
+      .money { position: absolute; left: 96px; right: 96px; top: 320px; display: flex; gap: 40px; align-items: stretch; }
+      .mcol { flex: 1; background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: 34px 40px; box-shadow: 0 24px 50px rgba(15,21,19,.08); opacity: 0; }
+      .mcol h4 { font-size: 22px; color: var(--muted); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; }
+      .mrow { display: flex; justify-content: space-between; font-size: 25px; padding: 10px 0; border-bottom: 1px dashed var(--line); color: var(--ink-2); opacity: 0; }
+      .mrow b { font-family: "Geist Mono", monospace; font-weight: 600; color: var(--ink); }
+      .big { font-size: 112px; font-weight: 750; letter-spacing: -.05em; line-height: 1; margin-top: 26px; opacity: 0; }
+      .big.sell { color: var(--orange); }
+      .big small { font-size: 44px; color: var(--ink-2); letter-spacing: -.03em; font-weight: 600; }
+      .vs { align-self: center; font-size: 34px; font-weight: 700; color: var(--muted); opacity: 0; }
 
-      /* cta */
-      .repo { margin-top: 44px; display: inline-flex; align-items: center; gap: 22px; padding: 22px 34px; background: var(--ink); color: #fff; border-radius: 18px; font-family: "Geist Mono", monospace; font-size: 36px; }
+      .client { position: absolute; left: 96px; top: 320px; width: 540px; height: 540px; border-radius: 30px; background: var(--ink); color: #fff; display: flex; flex-direction: column; justify-content: center; padding: 44px; opacity: 0; }
+      .client .lbl { font-family: "Geist Mono", monospace; font-size: 19px; color: #4ad384; letter-spacing: .04em; }
+      .client h3 { font-size: 50px; letter-spacing: -.035em; margin-top: 14px; line-height: 1.05; }
+      .client .tot { margin-top: 40px; font-size: 22px; color: #b9c4bf; }
+      .client .tot b { display: block; font-size: 82px; color: #ff9a5c; letter-spacing: -.045em; margin-top: 6px; }
+      .client .yr { font-size: 26px; color: #e8ecea; margin-top: 8px; }
+      .svcs { position: absolute; left: 700px; right: 96px; top: 320px; display: flex; flex-direction: column; gap: 18px; }
+      .svc { display: flex; align-items: center; justify-content: space-between; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 24px 30px; font-size: 30px; font-weight: 600; letter-spacing: -.02em; opacity: 0; box-shadow: 0 14px 30px rgba(15,21,19,.06); }
+      .svc span { font-family: "Geist Mono", monospace; font-size: 26px; color: var(--orange-ink); font-weight: 600; }
+      .svc.won { background: var(--green-soft); border-color: #b5e2c6; }
+      .svc.won span { color: var(--green); }
+      .svc.hint { background: transparent; box-shadow: none; border-style: dashed; color: var(--muted); font-family: "Geist Mono", monospace; font-size: 24px; font-weight: 500; }
+
+      .chips { position: absolute; left: 96px; right: 96px; top: 980px; display: flex; gap: 14px; justify-content: center; }
+      .chip { padding: 8px 18px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 19px; font-weight: 600; opacity: 0; }
+
+      .repo { margin-top: 40px; display: inline-flex; align-items: center; gap: 22px; padding: 22px 34px; background: var(--ink); color: #fff; border-radius: 18px; font-family: "Geist Mono", monospace; font-size: 36px; }
       .star { display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; border-radius: 12px; background: var(--orange); color: var(--ink); font-family: "Geist", sans-serif; font-size: 28px; font-weight: 700; }
-      .fine { margin-top: 34px; font-size: 27px; color: var(--muted); }
+      .fine { margin-top: 30px; font-size: 27px; color: var(--muted); }
+      .fine b { color: var(--ink); }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="96" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="128" data-width="1920" data-height="1080">
       <div class="bg"></div>
 
-      <!-- 1 · Title -->
-      <section id="s1" class="clip" data-start="0" data-duration="6" data-track-index="1">
+      <!-- 1 · Hook: two ways in -->
+      <section id="s1" class="clip" data-start="0" data-duration="8" data-track-index="1">
         <div class="scene" id="s1-in">
           <div class="center">
             <img id="s1-logo" class="logo-big" src="assets/wisefunnel-mark.png" alt="" />
             <h1 id="s1-title" class="title-big">WiseFunnel Agent</h1>
-            <p id="s1-tag" class="tag">Your web-design agency, <b>run by your AI.</b></p>
-            <div class="chips">
-              <span class="chip s1-chip"><b>Free</b> · MIT</span>
-              <span class="chip s1-chip">Runs in <b>Claude Code · Codex · Cursor</b></span>
-              <span class="chip s1-chip"><b>No</b> API key</span>
+            <p id="s1-tag" class="tag">Your marketing agency, <b>on autopilot.</b></p>
+            <div class="doors">
+              <div class="door s1-door">
+                <div class="ic"><pre><b>$</b> wf run
+✓ 6 emails sent
+✓ 3 AI calls placed
+✓ 1 meeting booked</pre></div>
+                <div><h3>Open source</h3><p>Free, in Claude Code,<br>Codex or Cursor</p></div>
+              </div>
+              <div class="door s1-door">
+                <div class="ic" style="background:#fff"><img src="assets/app/claude-thumb.png" alt="" style="object-position: 0 0" /></div>
+                <div><h3>Claude connector</h3><p>The same playbook,<br>right in a Claude chat</p></div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 2 · The line -->
-      <section id="s2" class="clip" data-start="6" data-duration="7" data-track-index="1">
+      <!-- 2 · The loop -->
+      <section id="s2" class="clip" data-start="8" data-duration="8" data-track-index="1">
         <div class="scene" id="s2-in">
-          <h2 class="flow-h" id="s2-h">Every business travels one line.</h2>
+          <div class="head"><div class="kicker">THE LOOP</div><h2>It runs the whole agency, <em>not just one step.</em></h2></div>
           <div class="flow">
-            <div class="node s2-n"><span class="ic">🔎</span><span class="lb">Find</span></div>
+            <div class="node s2-n"><span class="ic">🎯</span><span class="lb">Find</span><span class="sb">the right businesses</span></div>
             <div class="arrow"><i class="s2-a"></i></div>
-            <div class="node s2-n"><span class="ic">📊</span><span class="lb">Audit</span></div>
+            <div class="node s2-n"><span class="ic">📨</span><span class="lb">Reach out</span><span class="sb">email · text · AI call</span></div>
             <div class="arrow"><i class="s2-a"></i></div>
-            <div class="node s2-n"><span class="ic">🎨</span><span class="lb">Build demo</span></div>
+            <div class="node s2-n"><span class="ic">📅</span><span class="lb">Book</span><span class="sb">the meeting</span></div>
             <div class="arrow"><i class="s2-a"></i></div>
-            <div class="node s2-n"><span class="ic">✍️</span><span class="lb">Draft</span></div>
+            <div class="node s2-n"><span class="ic">🎨</span><span class="lb">Build</span><span class="sb">the site that wins them</span></div>
             <div class="arrow"><i class="s2-a"></i></div>
-            <div class="node s2-n you-node"><span class="ic">✋</span><span class="lb">You approve</span></div>
+            <div class="node s2-n"><span class="ic">🤝</span><span class="lb">Close</span><span class="sb">setup + monthly</span></div>
             <div class="arrow"><i class="s2-a"></i></div>
-            <div class="node s2-n"><span class="ic">🔁</span><span class="lb">Follow up</span></div>
+            <div class="node s2-n hot"><span class="ic">📈</span><span class="lb">Grow</span><span class="sb">more services, same client</span></div>
           </div>
-          <p class="flow-sub" id="s2-sub">Your AI does the work. <b>Nothing reaches a real person without your yes.</b></p>
+          <p class="flow-sub" id="s2-sub">Websites open the door. <b>Ads, reviews and SEO keep paying every month.</b></p>
         </div>
       </section>
 
       <!-- 3 · Install -->
-      <section id="s3" class="clip" data-start="13" data-duration="13" data-track-index="1">
+      <section id="s3" class="clip" data-start="16" data-duration="11" data-track-index="1">
         <div class="scene" id="s3-in">
+          <div class="tagline"><i></i>Open source</div>
           <div class="step s3-step">
-            <div class="num">STEP 1 OF 6</div>
-            <h2>Install with one prompt.</h2>
-            <p>Paste one prompt into <b>Claude Code, Codex or Cursor</b>. It installs the <b>wf</b> command and <b>9 skills</b>. Node 18 is all you need.</p>
+            <div class="kicker">STEP 1 · INSTALL</div>
+            <h2>One prompt. Ready.</h2>
+            <p>Paste it into <b>Claude Code, Codex or Cursor</b>. It installs <b>wf</b> and <b>12 skills</b>: prospector, writer, AI caller, booker, builder, closer.</p>
             <div class="pill"><i></i>npm install -g github:lecfmpp/wisefunnel-agent</div>
           </div>
           <div class="win s3-win">
             <div class="bar"><b></b><b></b><b></b><em>Claude Code — ~/agency</em></div>
             <div class="chat">
-              <div class="msg you" id="s3-m1">Install WiseFunnel Agent with npm install -g github:lecfmpp/wisefunnel-agent, then start its quick start.</div>
-              <div class="msg ai" id="s3-m2">Installing. Then I'll copy the skills where I can read them and check everything works.</div>
+              <div class="msg you" id="s3-m1">Install WiseFunnel Agent and set up my agency. Ask me one question at a time.</div>
+              <div class="msg ai" id="s3-m2">Done. What do you sell, and for how much? I'll start with example prices you can change.</div>
             </div>
             <div class="term">
               <div class="ln" id="s3-c1"><span class="cmd"><span class="type">wf skills install</span></span></div>
-              <div class="ln s3-o1"><span class="ok">✓</span> 9 skills copied to ~/.claude/skills</div>
-              <div class="ln" id="s3-c2"><span class="cmd"><span class="type">wf status</span></span></div>
-              <div class="ln s3-o2"><span class="ok">✓</span> Node 18 or newer</div>
-              <div class="ln s3-o2"><span class="ok">✓</span> Workspace</div>
-              <div class="ln s3-o2"><span class="ok">✓</span> Your agency name and email</div>
-              <div class="ln s3-o2"><span class="ok">✓</span> Site templates</div>
-              <div class="ln s3-o2"><span class="ok">Ready.</span></div>
+              <div class="ln s3-o1"><span class="ok">✓</span> 12 skills copied to ~/.claude/skills</div>
+              <div class="ln" id="s3-c2"><span class="cmd"><span class="type">wf services set website --setup 1500 --monthly 99</span></span></div>
+              <div class="ln s3-o2"><span class="ok">✓</span> Website  $1,500 setup + $99/mo</div>
+              <div class="ln" id="s3-c3"><span class="cmd"><span class="type">wf providers</span></span></div>
+              <div class="ln s3-o3"><span class="ok">✓</span> email Resend  <span class="ok">✓</span> text Twilio  <span class="ok">✓</span> calls ElevenLabs</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 4 · Find -->
-      <section id="s4" class="clip" data-start="26" data-duration="12" data-track-index="1">
+      <!-- 4 · Ideal client -->
+      <section id="s4" class="clip" data-start="27" data-duration="12" data-track-index="1">
         <div class="scene" id="s4-in">
+          <div class="tagline"><i></i>Sample data</div>
           <div class="step s4-step">
-            <div class="num">STEP 2 OF 6</div>
-            <h2>Say who you sell to.</h2>
-            <p>It finds <b>real local businesses</b> through search, a maps tool or your CSV, and records where each one came from. <b>Never an invented one.</b></p>
+            <div class="kicker">STEP 2 · FIND</div>
+            <h2>Say who your ideal client is.</h2>
+            <p>It finds <b>real businesses on Google</b>, checks their websites and ranks who to approach first. <b>Never an invented one.</b></p>
           </div>
           <div class="win s4-win">
             <div class="bar"><b></b><b></b><b></b><em>Claude Code — ~/agency</em></div>
             <div class="chat">
-              <div class="msg ai" id="s4-m1">What do you sell, and where?</div>
-              <div class="msg you" id="s4-m2">Websites for plumbers in Kitchener.</div>
-              <div class="msg ai" id="s4-m3">Found 3 with weak or missing websites. Adding them now.</div>
+              <div class="msg you" id="s4-m1">Roofers in Kitchener with a weak website. Who should I call first?</div>
             </div>
             <div class="term">
-              <div class="ln" id="s4-c1"><span class="cmd"><span class="type">wf add --name "Sample Plumbing Co" --city Kitchener …</span></span></div>
-              <div class="ln s4-o"><span class="or">+</span> Sample Plumbing Co    <span class="dim">example.com</span></div>
-              <div class="ln s4-o"><span class="or">+</span> Sample Drain Pros     <span class="yl">no website</span></div>
-              <div class="ln s4-o"><span class="or">+</span> Sample Heating &amp; Air  <span class="dim">old site</span></div>
+              <div class="ln" id="s4-c1"><span class="cmd"><span class="type">wf icp set --niches roofer --cities Kitchener</span></span></div>
+              <div class="ln" id="s4-c2"><span class="cmd"><span class="type">wf find --niche roofer --city "Kitchener, ON"</span></span></div>
+              <div class="ln s4-o1"><span class="ok">✓</span> 18 businesses found on Google · 18 added</div>
+              <div class="ln" id="s4-c3"><span class="cmd"><span class="type">wf fit</span></span></div>
+              <div class="ln s4-o2"><span class="dim"> FIT  BUSINESS             WHY</span></div>
+              <div class="ln s4-o2" id="s4-top"><span class="ok">  92</span>  Sample Roof Pros     site 41/100 · 4.8★ · 14 reviews</div>
+              <div class="ln s4-o2"><span class="ok">  88</span>  Sample Roofing Co    no website · 4.6★ · 63 reviews</div>
+              <div class="ln s4-o2"><span class="yl">  71</span>  Sample Eaves Bros    site 58/100 · no tap-to-call</div>
+              <div class="ln s4-o2"><span class="dim">  24</span>  Sample Home Group    site 91/100 · skip</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 5 · Audit -->
-      <section id="s5" class="clip" data-start="38" data-duration="13" data-track-index="1">
+      <!-- 5 · Diagnosis -->
+      <section id="s5" class="clip" data-start="39" data-duration="10" data-track-index="1">
         <div class="scene" id="s5-in">
-          <div class="step s5-step">
-            <div class="num">STEP 3 OF 6</div>
-            <h2>Score every website.</h2>
-            <p>Ten checks an owner understands: secure, fast, built for phones, <b>tap-to-call</b>, a <b>quote form</b>, Google basics. Scored 0–100.</p>
+          <div class="tagline"><i></i>Sample data · example prices</div>
+          <div class="head"><div class="kicker">STEP 3 · DIAGNOSE</div><h2>Every gap is a <em>service you can sell.</em></h2></div>
+          <div class="biz" id="s5-biz">
+            <h3>Sample Roof Pros</h3>
+            <div class="meta">Roofer · Kitchener, ON · <span class="stars">★ 4.8</span> (14)</div>
+            <div class="site">Website score <b id="s5-val">0</b>/100</div>
+            <div class="cmdl">wf audit · wf offer --suggest</div>
           </div>
-          <div class="win s5-win" style="width: 640px">
-            <div class="bar"><b></b><b></b><b></b><em>Terminal</em></div>
-            <div class="term" style="margin: 24px 24px 0; font-size: 21px">
-              <div class="ln" id="s5-c1"><span class="cmd"><span class="type">wf audit sample-plumbing</span></span></div>
-              <div class="ln s5-o"><b>Sample Plumbing Co</b>  <span class="yl">60/100</span></div>
-              <div class="ln s5-o">  <span class="ok">✓</span> Secure (HTTPS)</div>
-              <div class="ln s5-o">  <span class="ok">✓</span> Loads fast</div>
-              <div class="ln s5-o">  <span class="ok">✓</span> Built for phones</div>
-              <div class="ln s5-o">  <span class="ok">✓</span> Clear page title</div>
-              <div class="ln s5-o">  <span class="no">✗</span> No Google description</div>
-              <div class="ln s5-o">  <span class="no">✗</span> No tap-to-call button</div>
-              <div class="ln s5-o">  <span class="no">✗</span> No form or booking</div>
-              <div class="ln s5-o">  <span class="no">✗</span> No main headline</div>
-              <div class="ln s5-o">  <span class="no">✗</span> No local business data</div>
-              <div class="ln s5-o">  <span class="ok">✓</span> Looks maintained</div>
-            </div>
+          <div class="gaps">
+            <div class="gap"><div class="g"><i></i>Slow site, no tap-to-call, no quote form</div><span class="to">→</span><div class="s">Website<span>$1,500 + $99/mo</span></div></div>
+            <div class="gap"><div class="g"><i></i>14 reviews. The top 3 roofers have 150+</div><span class="to">→</span><div class="s">Review growth<span>$199/mo</span></div></div>
+            <div class="gap"><div class="g"><i></i>Google can't read their services or area</div><span class="to">→</span><div class="s">Local SEO<span>$300/mo</span></div></div>
+            <div class="gap"><div class="g"><i></i>No ads while rivals buy "roofer near me"</div><span class="to">→</span><div class="s">Google Ads<span>$500/mo</span></div></div>
           </div>
-          <div class="score" id="s5-score">
-            <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#eef1ef" stroke-width="5" /><circle id="s5-ring" cx="50" cy="50" r="46" fill="none" stroke="#ff6a13" stroke-width="5" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" transform="rotate(-90 50 50)" /></svg>
-            <div class="val" id="s5-val">0</div>
-            <div class="of">out of 100</div>
-          </div>
-          <div class="callout" id="s5-call">In plain words: <b>“On a phone, people can't tap to call you.”</b> That's the opening line.</div>
         </div>
       </section>
 
-      <!-- 6 · Build -->
-      <section id="s6" class="clip" data-start="51" data-duration="13" data-track-index="1">
+      <!-- 6 · Sequence -->
+      <section id="s6" class="clip" data-start="49" data-duration="13" data-track-index="1">
         <div class="scene" id="s6-in">
-          <div class="step s6-step">
-            <div class="num">STEP 4 OF 6</div>
-            <h2>Build them a demo site.</h2>
-            <p>One HTML file from their <b>real details</b>. No fake reviews, no stock promises — empty sections simply disappear.</p>
-            <div class="pill"><i></i>wf build sample-plumbing</div>
+          <div class="tagline real"><i></i>Real app · names blurred</div>
+          <div class="head"><div class="kicker">STEP 4 · REACH OUT</div><h2>Email, text and AI calls. <em>On autopilot.</em></h2></div>
+          <div class="frame" id="s6-fr" style="left:96px; top:300px; width:1200px; height:631px">
+            <div class="bar"><b></b><b></b><b></b><span class="url">wisefunnel.io/app/sequences</span></div>
+            <div class="vp"><img id="s6-img" src="assets/app/sequence-editor.png" alt="" /></div>
           </div>
-          <div class="thumbs" data-layout-ignore>
-            <div class="thumb s6-t"><img src="assets/shot-sample-plumbing-co-kitchener.png" alt="" /><span>trades</span></div>
-            <div class="thumb s6-t"><img src="assets/shot-sample-beauty-waterloo.png" alt="" /><span>beauty</span></div>
-            <div class="thumb s6-t"><img src="assets/shot-sample-food-waterloo.png" alt="" /><span>food</span></div>
+          <div class="side">
+            <div class="card" id="s6-c1">
+              <h4>Autopilot <span class="toggle"><span class="toggle-bg" id="s6-tbg"></span><i id="s6-knob"></i></span></h4>
+              <div class="days">
+                <span class="day"><b>D0</b>Email</span><span class="day"><b>D1</b>AI call</span><span class="day"><b>D2</b>Text</span>
+                <span class="day"><b>D5</b>Email</span><span class="day"><b>D8</b>AI call</span><span class="day"><b>D12</b>Email</span>
+              </div>
+            </div>
+            <div class="card" id="s6-c2">
+              <h4>With brakes</h4>
+              <ul>
+                <li>Off until you turn it on</li>
+                <li>Working hours and daily limits</li>
+                <li>Stops the moment they reply</li>
+                <li>The caller says it's an AI</li>
+                <li>Do-not-contact, forever</li>
+              </ul>
+            </div>
           </div>
-          <div class="browser" id="s6-br">
-            <div class="bar"><b></b><b></b><b></b><div class="url">~/WiseFunnel/sites/sample-plumbing-co-kitchener/index.html</div></div>
-            <div class="viewport"><img id="s6-shot" src="assets/shot-sample-plumbing-co-kitchener.png" alt="" /></div>
-          </div>
-          <div class="phone" id="s6-phone"><div><img src="assets/shot-plumbing-mobile.png" alt="" /></div></div>
         </div>
       </section>
 
-      <!-- 7 · Draft + approve -->
-      <section id="s7" class="clip" data-start="64" data-duration="15" data-track-index="1">
+      <!-- 7 · Reply + meeting -->
+      <section id="s7" class="clip" data-start="62" data-duration="10" data-track-index="1">
         <div class="scene" id="s7-in">
-          <div class="step s7-step">
-            <div class="num">STEP 5 OF 6</div>
-            <h2>Approve the first message.</h2>
-            <p>One specific problem, the demo, a tiny ask. It checks length, opt-out and signature, then <b>waits for your yes</b>. You send it from your own mailbox.</p>
+          <div class="tagline real"><i></i>Real app · names blurred</div>
+          <div class="head"><div class="kicker">STEP 5 · BOOK</div><h2>They answer. <em>The meeting is booked.</em></h2></div>
+          <div class="frame" id="s7-fr" style="left:96px; top:300px; width:1200px; height:631px">
+            <div class="bar"><b></b><b></b><b></b><span class="url">wisefunnel.io/app/calls</span></div>
+            <div class="vp"><img id="s7-img" src="assets/app/calls.png" alt="" /></div>
           </div>
-          <div class="win s7-win">
-            <div class="bar"><b></b><b></b><b></b><em>Claude Code — ~/agency</em></div>
-            <div class="mail" id="s7-mail">
-              <div class="hd">To <b>owner@example.com</b> · Subject <b>Your site on phones</b></div>
-              <p>Hi,</p>
-              <p>I checked your website: phone visitors can't tap to call you, and there's no quote form.</p>
-              <p>I built a free demo of a fixed version for Sample Plumbing Co. Want the link?</p>
-              <p>Sam, Northlight Web</p>
-              <p class="opt">Reply stop and I won't write again.</p>
+          <div class="reply">
+            <div class="mailcard" id="s7-mail">
+              <div class="from">Reply from <b>Sample Roof Pros</b></div>
+              <p>"Your assistant called this morning. The draft site looks great. Tuesday at 10 works."</p>
             </div>
-            <div class="chat" style="padding-top: 22px">
-              <div class="msg ai" id="s7-m1">Draft d2 is ready. <b>Send this one?</b></div>
-              <div class="msg you" id="s7-m2">Yes, send it.</div>
+            <div class="miniterm" id="s7-term">
+              <div class="cmd">wf reply srp --intent interested</div>
+              <div><span class="ok">✓</span> Sequence stopped</div>
+              <div class="cmd">wf meeting srp --at "Tue 10:00"</div>
+              <div><span class="ok">✓</span> Stage Meeting · calendar file saved</div>
             </div>
+            <div class="badge" id="s7-badge">📅 Meeting · Tue 10:00</div>
           </div>
-          <div class="waiting" id="s7-wait">✋ Waiting for your yes</div>
-          <div class="stamp" id="s7-stamp">✓ Approved · opened in your mailbox</div>
         </div>
       </section>
 
-      <!-- 8 · Follow up -->
-      <section id="s8" class="clip" data-start="79" data-duration="9" data-track-index="1">
+      <!-- 8 · Cost vs price, then templates -->
+      <section id="s8" class="clip" data-start="72" data-duration="14" data-track-index="1">
         <div class="scene" id="s8-in">
-          <div class="step s8-step">
-            <div class="num">STEP 6 OF 6</div>
-            <h2>It remembers what's next.</h2>
-            <p>Follow-ups on <b>day 3, 7 and 14</b>, replies logged, deals moved to Won. Everything stays in <b>~/WiseFunnel</b> on your computer.</p>
+          <div id="s8-a">
+            <div class="tagline"><i></i>Example prices · you set yours</div>
+            <div class="head"><div class="kicker">STEP 6 · THE MATH</div><h2>Costs you about $1. <em>Sells for $1,500.</em></h2></div>
+            <div class="money">
+              <div class="mcol" id="s8-c1">
+                <h4>To reach one business</h4>
+                <div class="mrow s8-r"><span>Website check · owner contact</span><b>$0.27</b></div>
+                <div class="mrow s8-r"><span>Draft site built for them</span><b>$0.25</b></div>
+                <div class="mrow s8-r"><span>3 emails · 1 text · 2 AI calls</span><b>$0.55</b></div>
+                <div class="big" id="s8-cost">$1.07</div>
+              </div>
+              <div class="vs" id="s8-vs">vs</div>
+              <div class="mcol" id="s8-c2">
+                <h4>What one client pays you</h4>
+                <div class="mrow s8-r2"><span>Website setup</span><b>$1,500</b></div>
+                <div class="mrow s8-r2"><span>Hosting and care</span><b>$99/mo</b></div>
+                <div class="mrow s8-r2"><span>First year</span><b>$2,688</b></div>
+                <div class="big sell" id="s8-sell">$1,500<small> + $99/mo</small></div>
+              </div>
+            </div>
           </div>
-          <div class="win s8-win">
-            <div class="bar"><b></b><b></b><b></b><em>Claude Code — ~/agency</em></div>
-            <div class="chat">
-              <div class="msg you" id="s8-m1">What should I do today?</div>
-            </div>
-            <div class="term">
-              <div class="ln" id="s8-c1"><span class="cmd"><span class="type">wf due</span></span></div>
-              <div class="ln s8-o"><span class="yl">●</span> Sample Plumbing Co   touch 2 of 4  <span class="dim">Contacted</span></div>
-            </div>
-            <div class="stages">
-              <div class="stg"><i style="height: 60px"></i><span>New</span></div>
-              <div class="stg"><i style="height: 120px"></i><span>Audited</span></div>
-              <div class="stg"><i style="height: 90px"></i><span>Demo built</span></div>
-              <div class="stg hot"><i style="height: 200px"></i><span>Contacted</span></div>
-              <div class="stg"><i style="height: 70px"></i><span>Replied</span></div>
-              <div class="stg"><i style="height: 44px"></i><span>Meeting</span></div>
-              <div class="stg"><i style="height: 30px"></i><span>Proposal</span></div>
-              <div class="stg hot"><i style="height: 22px"></i><span>Won</span></div>
-              <div class="stg"><i style="height: 12px"></i><span>Lost</span></div>
+          <div id="s8-b" style="opacity:0">
+            <div class="tagline real"><i></i>Real app · WiseFunnel templates</div>
+            <div class="head"><div class="kicker">STEP 7 · BUILD</div><h2>Show up with their site <em>already built.</em></h2></div>
+            <div class="frame" id="s8-fr" style="left:96px; top:300px; width:1728px; height:631px">
+              <div class="bar"><b></b><b></b><b></b><span class="url">wisefunnel.io/app/templates</span></div>
+              <div class="vp"><img id="s8-img" src="assets/app/templates.png" alt="" /></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 9 · CTA -->
-      <section id="s9" class="clip" data-start="88" data-duration="8" data-track-index="1">
+      <!-- 9 · One client, many services -->
+      <section id="s9" class="clip" data-start="86" data-duration="9" data-track-index="1">
         <div class="scene" id="s9-in">
-          <div class="center">
-            <img id="s9-logo" class="logo-big" src="assets/wisefunnel-mark.png" alt="" />
-            <h1 id="s9-title" class="title-big" style="font-size: 104px">Free on GitHub.</h1>
-            <div class="repo" id="s9-repo">github.com/lecfmpp/wisefunnel-agent <span class="star">★ Star</span></div>
-            <p class="fine" id="s9-fine">MIT · local-first · no API key · made by the team at wisefunnel.io</p>
+          <div class="tagline"><i></i>Sample data · example prices</div>
+          <div class="head"><div class="kicker">STEP 8 · GROW</div><h2>One client. <em>Many services.</em></h2></div>
+          <div class="client" id="s9-client">
+            <div class="lbl">★ WON · wf won srp website</div>
+            <h3>Sample Roof Pros</h3>
+            <div class="tot">Recurring<b id="s9-mrr">$99/mo</b></div>
+            <div class="yr" id="s9-yr">First year: $2,688</div>
+          </div>
+          <div class="svcs">
+            <div class="svc won s9-s">Website<span>$1,500 + $99/mo</span></div>
+            <div class="svc s9-s">+ Google Ads management<span>$500/mo</span></div>
+            <div class="svc s9-s">+ Google review growth<span>$199/mo</span></div>
+            <div class="svc s9-s">+ Local SEO<span>$300/mo</span></div>
+            <div class="svc hint s9-s">wf offer srp --suggest<span style="font-family:Geist;color:var(--muted);font-weight:500;font-size:22px">lines up the next one</span></div>
           </div>
         </div>
       </section>
 
-      <div id="brand" class="clip" data-start="6" data-duration="82" data-track-index="2"><img src="assets/wisefunnel-mark.png" alt="" />WiseFunnel Agent <span>· walkthrough</span></div>
-      <div id="sample" class="clip" data-start="26" data-duration="53" data-track-index="2">Sample data for this demo</div>
-      <audio id="a-pad" src="assets/audio/pad.mp3" data-start="0" data-duration="96" data-track-index="10" data-volume="0.9"></audio>
-      <audio id="a-wh0" src="assets/audio/whoosh.mp3" data-start="5.8" data-duration="1.4" data-track-index="11" data-volume="0.35"></audio>
-      <audio id="a-wh1" src="assets/audio/whoosh.mp3" data-start="12.8" data-duration="1.4" data-track-index="11" data-volume="0.35"></audio>
-      <audio id="a-wh2" src="assets/audio/whoosh.mp3" data-start="25.8" data-duration="1.4" data-track-index="11" data-volume="0.35"></audio>
-      <audio id="a-wh3" src="assets/audio/whoosh.mp3" data-start="37.8" data-duration="1.4" data-track-index="11" data-volume="0.35"></audio>
-      <audio id="a-wh4" src="assets/audio/whoosh.mp3" data-start="50.8" data-duration="1.4" data-track-index="11" data-volume="0.35"></audio>
-      <audio id="a-wh5" src="assets/audio/whoosh.mp3" data-start="63.8" data-duration="1.4" data-track-index="11" data-volume="0.35"></audio>
-      <audio id="a-wh6" src="assets/audio/whoosh.mp3" data-start="78.8" data-duration="1.4" data-track-index="11" data-volume="0.35"></audio>
-      <audio id="a-wh7" src="assets/audio/whoosh.mp3" data-start="87.8" data-duration="1.4" data-track-index="11" data-volume="0.35"></audio>
-      <audio id="a-k0" src="assets/audio/key.mp3" data-start="16.6" data-duration="0.11" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="a-k1" src="assets/audio/key.mp3" data-start="16.73" data-duration="0.11" data-track-index="13" data-volume="0.35"></audio>
-      <audio id="a-k2" src="assets/audio/key.mp3" data-start="16.86" data-duration="0.11" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="a-k3" src="assets/audio/key.mp3" data-start="16.99" data-duration="0.11" data-track-index="13" data-volume="0.35"></audio>
-      <audio id="a-k4" src="assets/audio/key.mp3" data-start="17.11" data-duration="0.11" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="a-k5" src="assets/audio/key.mp3" data-start="17.24" data-duration="0.11" data-track-index="13" data-volume="0.35"></audio>
-      <audio id="a-k6" src="assets/audio/key.mp3" data-start="17.37" data-duration="0.11" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="a-k7" src="assets/audio/key.mp3" data-start="18.8" data-duration="0.11" data-track-index="13" data-volume="0.35"></audio>
-      <audio id="a-k8" src="assets/audio/key.mp3" data-start="18.92" data-duration="0.11" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="a-k9" src="assets/audio/key.mp3" data-start="19.04" data-duration="0.11" data-track-index="13" data-volume="0.35"></audio>
-      <audio id="a-k10" src="assets/audio/key.mp3" data-start="19.16" data-duration="0.11" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="a-k11" src="assets/audio/key.mp3" data-start="19.28" data-duration="0.11" data-track-index="13" data-volume="0.35"></audio>
-      <audio id="a-k12" src="assets/audio/key.mp3" data-start="30.8" data-duration="0.11" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="a-k13" src="assets/audio/key.mp3" data-start="30.92" data-duration="0.11" data-track-index="13" data-volume="0.35"></audio>
-      <audio id="a-k14" src="assets/audio/key.mp3" data-start="31.05" data-duration="0.11" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="a-k15" src="assets/audio/key.mp3" data-start="31.17" data-duration="0.11" data-track-index="13" data-volume="0.35"></audio>
-      <audio id="a-k16" src="assets/audio/key.mp3" data-start="31.29" data-duration="0.11" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="a-k17" src="assets/audio/key.mp3" data-start="31.42" data-duration="0.11" data-track-index="13" data-volume="0.35"></audio>
-      <audio id="a-k18" src="assets/audio/key.mp3" data-start="31.54" data-duration="0.11" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="a-k19" src="assets/audio/key.mp3" data-start="31.66" data-duration="0.11" data-track-index="13" data-volume="0.35"></audio>
-      <audio id="a-k20" src="assets/audio/key.mp3" data-start="31.78" data-duration="0.11" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="a-k21" src="assets/audio/key.mp3" data-start="31.91" data-duration="0.11" data-track-index="13" data-volume="0.35"></audio>
-      <audio id="a-k22" src="assets/audio/key.mp3" data-start="32.03" data-duration="0.11" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="a-k23" src="assets/audio/key.mp3" data-start="32.15" data-duration="0.11" data-track-index="13" data-volume="0.35"></audio>
-      <audio id="a-k24" src="assets/audio/key.mp3" data-start="32.28" data-duration="0.11" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="a-k25" src="assets/audio/key.mp3" data-start="39.0" data-duration="0.11" data-track-index="13" data-volume="0.35"></audio>
-      <audio id="a-k26" src="assets/audio/key.mp3" data-start="39.12" data-duration="0.11" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="a-k27" src="assets/audio/key.mp3" data-start="39.25" data-duration="0.11" data-track-index="13" data-volume="0.35"></audio>
-      <audio id="a-k28" src="assets/audio/key.mp3" data-start="39.38" data-duration="0.11" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="a-k29" src="assets/audio/key.mp3" data-start="39.5" data-duration="0.11" data-track-index="13" data-volume="0.35"></audio>
-      <audio id="a-k30" src="assets/audio/key.mp3" data-start="39.62" data-duration="0.11" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="a-k31" src="assets/audio/key.mp3" data-start="39.75" data-duration="0.11" data-track-index="13" data-volume="0.35"></audio>
-      <audio id="a-k32" src="assets/audio/key.mp3" data-start="39.88" data-duration="0.11" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="a-k33" src="assets/audio/key.mp3" data-start="80.8" data-duration="0.11" data-track-index="13" data-volume="0.35"></audio>
-      <audio id="a-k34" src="assets/audio/key.mp3" data-start="80.93" data-duration="0.11" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="a-k35" src="assets/audio/key.mp3" data-start="81.07" data-duration="0.11" data-track-index="13" data-volume="0.35"></audio>
-      <audio id="a-c0" src="assets/audio/click.mp3" data-start="14.0" data-duration="0.3" data-track-index="14" data-volume="0.6"></audio>
-      <audio id="a-c1" src="assets/audio/click.mp3" data-start="15.6" data-duration="0.3" data-track-index="14" data-volume="0.6"></audio>
-      <audio id="a-c2" src="assets/audio/click.mp3" data-start="27.0" data-duration="0.3" data-track-index="14" data-volume="0.6"></audio>
-      <audio id="a-c3" src="assets/audio/click.mp3" data-start="28.3" data-duration="0.3" data-track-index="14" data-volume="0.6"></audio>
-      <audio id="a-c4" src="assets/audio/click.mp3" data-start="29.6" data-duration="0.3" data-track-index="14" data-volume="0.6"></audio>
-      <audio id="a-c5" src="assets/audio/click.mp3" data-start="41.0" data-duration="0.3" data-track-index="14" data-volume="0.6"></audio>
-      <audio id="a-c6" src="assets/audio/click.mp3" data-start="52.0" data-duration="0.3" data-track-index="14" data-volume="0.6"></audio>
-      <audio id="a-c7" src="assets/audio/click.mp3" data-start="56.5" data-duration="0.3" data-track-index="14" data-volume="0.6"></audio>
-      <audio id="a-c8" src="assets/audio/click.mp3" data-start="65.2" data-duration="0.3" data-track-index="14" data-volume="0.6"></audio>
-      <audio id="a-c9" src="assets/audio/click.mp3" data-start="67.4" data-duration="0.3" data-track-index="14" data-volume="0.6"></audio>
-      <audio id="a-c10" src="assets/audio/click.mp3" data-start="69.0" data-duration="0.3" data-track-index="14" data-volume="0.6"></audio>
-      <audio id="a-c11" src="assets/audio/click.mp3" data-start="71.2" data-duration="0.3" data-track-index="14" data-volume="0.6"></audio>
-      <audio id="a-c12" src="assets/audio/click.mp3" data-start="79.9" data-duration="0.3" data-track-index="14" data-volume="0.6"></audio>
-      <audio id="a-c13" src="assets/audio/click.mp3" data-start="89.3" data-duration="0.3" data-track-index="14" data-volume="0.6"></audio>
-      <audio id="a-stamp" src="assets/audio/click.mp3" data-start="72.4" data-duration="0.3" data-track-index="15" data-volume="1"></audio>
-      <div id="progress" class="clip" data-start="0" data-duration="96" data-track-index="3"><i id="bar"></i></div>
+      <!-- 10 · Pipeline -->
+      <section id="s10" class="clip" data-start="95" data-duration="12" data-track-index="1">
+        <div class="scene" id="s10-in">
+          <div id="s10-a">
+            <div class="tagline real"><i></i>Real app · names blurred</div>
+            <div class="head"><div class="kicker">THE PIPELINE</div><h2>See what every client <em>is worth.</em></h2></div>
+            <div class="frame" id="s10-fr" style="left:96px; top:300px; width:1728px; height:631px">
+              <div class="bar"><b></b><b></b><b></b><span class="url">wisefunnel.io/app/pipeline</span></div>
+              <div class="vp"><img id="s10-img" src="assets/app/pipeline.png" alt="" /></div>
+            </div>
+          </div>
+          <div id="s10-b" style="opacity:0">
+            <div class="tagline"><i></i>Open source · sample data</div>
+            <div class="head"><div class="kicker">WF DASHBOARD</div><h2>The same board, <em>from your own files.</em></h2></div>
+            <div class="frame" id="s10-fr2" style="left:96px; top:300px; width:1728px; height:631px">
+              <div class="bar"><b></b><b></b><b></b><span class="url">~/WiseFunnel/dashboard.html</span></div>
+              <div class="vp"><img id="s10-img2" src="assets/app/dashboard-local.png" alt="" /></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11 · Claude connector -->
+      <section id="s11" class="clip" data-start="107" data-duration="13" data-track-index="1">
+        <div class="scene" id="s11-in">
+          <div class="tagline real"><i></i>Real Claude chat</div>
+          <div class="head"><div class="kicker">IN CLAUDE</div><h2>Or run it all <em>from a Claude chat.</em></h2></div>
+          <div class="frame" id="s11-fr" style="left:96px; top:300px; width:1728px; height:660px">
+            <div class="bar"><b></b><b></b><b></b><span class="url">claude.ai · WiseFunnel connector</span></div>
+            <div class="vp">
+              <img id="s11-img" src="assets/app/claude-estimate.png" alt="" />
+              <img id="s11-img2" src="assets/app/claude-templates.png" alt="" style="opacity:0" />
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip s11-chip">Every step shown as a card</span>
+            <span class="chip s11-chip">Paid steps wait for your OK</span>
+            <span class="chip s11-chip">Same pipeline, same templates</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 · CTA -->
+      <section id="s12" class="clip" data-start="120" data-duration="8" data-track-index="1">
+        <div class="scene" id="s12-in">
+          <div class="center">
+            <img id="s12-logo" class="logo-big" src="assets/wisefunnel-mark.png" alt="" />
+            <h1 id="s12-title" class="title-big" style="font-size:100px">Run your agency on autopilot.</h1>
+            <div class="repo" id="s12-repo">github.com/lecfmpp/wisefunnel-agent <span class="star">★ Star</span></div>
+            <p class="fine" id="s12-fine"><b>Free and open source</b> · MIT · Claude Code, Codex, Cursor · <b>Claude connector</b> at wisefunnel.io</p>
+          </div>
+        </div>
+      </section>
+
+      <div id="brand" class="clip" data-start="8" data-duration="112" data-track-index="2"><img src="assets/wisefunnel-mark.png" alt="" />WiseFunnel Agent</div>
+      <div id="progress" class="clip" data-start="0" data-duration="128" data-track-index="3"><i id="bar"></i></div>
+
+      <audio id="a-pad" src="assets/audio/pad128.mp3" data-start="0" data-duration="128" data-track-index="10" data-volume="0.9"></audio>
+      <audio id="a-wh0" src="assets/audio/whoosh.mp3" data-start="7.8" data-duration="1.4" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="a-wh1" src="assets/audio/whoosh.mp3" data-start="15.8" data-duration="1.4" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="a-wh2" src="assets/audio/whoosh.mp3" data-start="26.8" data-duration="1.4" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="a-wh3" src="assets/audio/whoosh.mp3" data-start="38.8" data-duration="1.4" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="a-wh4" src="assets/audio/whoosh.mp3" data-start="48.8" data-duration="1.4" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="a-wh5" src="assets/audio/whoosh.mp3" data-start="61.8" data-duration="1.4" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="a-wh6" src="assets/audio/whoosh.mp3" data-start="71.8" data-duration="1.4" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="a-wh7" src="assets/audio/whoosh.mp3" data-start="79.3" data-duration="1.4" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="a-wh8" src="assets/audio/whoosh.mp3" data-start="85.8" data-duration="1.4" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="a-wh9" src="assets/audio/whoosh.mp3" data-start="94.8" data-duration="1.4" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="a-wh10" src="assets/audio/whoosh.mp3" data-start="101.3" data-duration="1.4" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="a-wh11" src="assets/audio/whoosh.mp3" data-start="106.8" data-duration="1.4" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="a-wh12" src="assets/audio/whoosh.mp3" data-start="119.8" data-duration="1.4" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="a-c0" src="assets/audio/click.mp3" data-start="17.0" data-duration="0.3" data-track-index="12" data-volume="0.6"></audio>
+      <audio id="a-c1" src="assets/audio/click.mp3" data-start="28.0" data-duration="0.3" data-track-index="12" data-volume="0.6"></audio>
+      <audio id="a-c2" src="assets/audio/click.mp3" data-start="53.6" data-duration="0.3" data-track-index="12" data-volume="0.6"></audio>
+      <audio id="a-c3" src="assets/audio/click.mp3" data-start="64.4" data-duration="0.3" data-track-index="12" data-volume="0.6"></audio>
+      <audio id="a-c4" src="assets/audio/click.mp3" data-start="69.6" data-duration="0.3" data-track-index="12" data-volume="0.6"></audio>
+      <audio id="a-c5" src="assets/audio/click.mp3" data-start="113.4" data-duration="0.3" data-track-index="12" data-volume="0.6"></audio>
+      <audio id="a-k0" src="assets/audio/key.mp3" data-start="18.6" data-duration="0.55" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="a-k1" src="assets/audio/key.mp3" data-start="20.4" data-duration="0.55" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="a-k2" src="assets/audio/key.mp3" data-start="29.0" data-duration="0.55" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="a-k3" src="assets/audio/key.mp3" data-start="30.8" data-duration="0.55" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="a-k4" src="assets/audio/key.mp3" data-start="33.6" data-duration="0.55" data-track-index="13" data-volume="0.3"></audio>
     </div>
 
     <script>
@@ -411,14 +483,12 @@
       const $ = (s) => document.querySelector(s);
       const $$ = (s) => [...document.querySelectorAll(s)];
 
-      // progress bar across the whole film
-      tl.fromTo("#bar", { scaleX: 0 }, { scaleX: 1, duration: 96, ease: "none" }, 0);
+      tl.fromTo("#bar", { scaleX: 0 }, { scaleX: 1, duration: 128, ease: "none" }, 0);
 
-      // scene fades (inner wrappers, never the .clip itself)
-      const scenes = [["#s1-in", 0, 6], ["#s2-in", 6, 7], ["#s3-in", 13, 13], ["#s4-in", 26, 12], ["#s5-in", 38, 13], ["#s6-in", 51, 13], ["#s7-in", 64, 15], ["#s8-in", 79, 9], ["#s9-in", 88, 8]];
+      const scenes = [["#s1-in", 0, 8], ["#s2-in", 8, 8], ["#s3-in", 16, 11], ["#s4-in", 27, 12], ["#s5-in", 39, 10], ["#s6-in", 49, 13], ["#s7-in", 62, 10], ["#s8-in", 72, 14], ["#s9-in", 86, 9], ["#s10-in", 95, 12], ["#s11-in", 107, 13], ["#s12-in", 120, 8]];
       for (const [sel, at, dur] of scenes) {
         if (at > 0) tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, at);
-        if (sel !== "#s9-in") tl.to(sel, { opacity: 0, duration: 0.4, ease: "power2.in" }, at + dur - 0.4);
+        if (sel !== "#s12-in") tl.to(sel, { opacity: 0, duration: 0.4, ease: "power2.in" }, at + dur - 0.4);
       }
 
       const rise = (sel, at, opts = {}) =>
@@ -431,85 +501,141 @@
         tl.fromTo(t, { width: 0 }, { width: n + "ch", duration: dur, ease: `steps(${n})` }, at);
       };
       const lines = (sel, at, gap) => $$(sel).forEach((el, i) => tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.12 }, at + i * gap));
+      const head = (root, at) => { rise(`${root} .head .kicker`, at + 0.1); rise(`${root} .head h2`, at + 0.25, { y: 40 }); rise(`${root} .tagline`, at + 0.4, { y: 0 }); };
+      const frameIn = (sel, at) => tl.fromTo(sel, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, at);
+      // camera move on a real screenshot: [scale, xPercent, yPercent]
+      const cam = (sel, at, dur, from, to) => tl.fromTo(sel, { scale: from[0], xPercent: from[1], yPercent: from[2] }, { scale: to[0], xPercent: to[1], yPercent: to[2], duration: dur, ease: "power2.inOut" }, at);
       const stepIn = (n, at) => {
-        rise(`.s${n}-step .num`, at + 0.1);
+        rise(`.s${n}-step .kicker`, at + 0.1);
         rise(`.s${n}-step h2`, at + 0.25, { y: 40 });
         rise(`.s${n}-step p`, at + 0.5);
         if ($(`.s${n}-step .pill`)) rise(`.s${n}-step .pill`, at + 0.8);
-        if ($(`.s${n}-win`)) tl.fromTo(`.s${n}-win`, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.8, ease: "power3.out" }, at + 0.35);
+        rise(`#s${n}-in .tagline`, at + 0.4, { y: 0 });
+        tl.fromTo(`.s${n}-win`, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.8, ease: "power3.out" }, at + 0.35);
       };
 
-      // 1 · title
+      // 1 · hook
       tl.fromTo("#s1-logo", { rotation: -12, scale: 0.94 }, { rotation: 0, scale: 1, duration: 1.2, ease: "power3.out" }, 0);
-      rise("#s1-tag", 0.6);
-      rise(".s1-chip", 1.6, { stagger: 0.15 });
+      rise("#s1-title", 0.2, { y: 40 });
+      rise("#s1-tag", 0.7);
+      tl.fromTo(".s1-door", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.35 }, 1.8);
 
-      // 2 · the line
-      rise("#s2-h", 6.3, { y: 40 });
+      // 2 · loop
+      head("#s2-in", 8);
       $$(".s2-n").forEach((n, i) => {
-        tl.fromTo(n, { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.5)" }, 6.8 + i * 0.6);
+        tl.fromTo(n, { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.5)" }, 8.7 + i * 0.5);
         const a = $$(".s2-a")[i];
-        if (a) tl.fromTo(a, { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.inOut" }, 7.15 + i * 0.6);
+        if (a) tl.fromTo(a, { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.inOut" }, 9.0 + i * 0.5);
       });
-      tl.fromTo(".you-node", { scale: 1 }, { scale: 1.08, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, 10.3);
-      rise("#s2-sub", 8.2);
+      tl.fromTo(".s2-n.hot", { scale: 1 }, { scale: 1.07, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, 12.0);
+      rise("#s2-sub", 12.4);
 
       // 3 · install
-      stepIn(3, 13);
-      pop("#s3-m1", 14.0);
-      pop("#s3-m2", 15.6);
-      typeIn("#s3-c1", 16.6, 0.9);
-      lines(".s3-o1", 17.8, 0.2);
-      typeIn("#s3-c2", 18.8, 0.6);
-      lines(".s3-o2", 19.7, 0.32);
+      stepIn(3, 16);
+      pop("#s3-m1", 17.0);
+      pop("#s3-m2", 17.9);
+      typeIn("#s3-c1", 18.6, 0.8);
+      lines(".s3-o1", 19.6, 0.2);
+      typeIn("#s3-c2", 20.4, 1.6);
+      lines(".s3-o2", 22.2, 0.2);
+      typeIn("#s3-c3", 23.0, 0.6);
+      lines(".s3-o3", 23.9, 0.2);
 
-      // 4 · find
-      stepIn(4, 26);
-      pop("#s4-m1", 27.0);
-      pop("#s4-m2", 28.3);
-      pop("#s4-m3", 29.6);
-      typeIn("#s4-c1", 30.8, 1.6);
-      lines(".s4-o", 32.8, 0.55);
+      // 4 · ideal client
+      stepIn(4, 27);
+      pop("#s4-m1", 28.0);
+      typeIn("#s4-c1", 29.0, 1.4);
+      typeIn("#s4-c2", 30.8, 1.5);
+      lines(".s4-o1", 32.6, 0.2);
+      typeIn("#s4-c3", 33.6, 0.4);
+      lines(".s4-o2", 34.3, 0.45);
+      tl.fromTo("#s4-top", { backgroundColor: "rgba(255,106,19,0)" }, { backgroundColor: "rgba(255,106,19,.25)", duration: 0.4 }, 36.6);
 
-      // 5 · audit
-      stepIn(5, 38);
-      typeIn("#s5-c1", 39.0, 1.0);
-      lines(".s5-o", 40.3, 0.3);
-      tl.fromTo("#s5-score", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, 41.0);
-      tl.fromTo("#s5-ring", { attr: { "stroke-dashoffset": 289 } }, { attr: { "stroke-dashoffset": 289 * 0.4 }, duration: 2.2, ease: "power2.out" }, 41.3);
-      const score = { v: 0 };
-      tl.fromTo(score, { v: 0 }, { v: 60, duration: 2.2, ease: "power2.out", onUpdate: () => ($("#s5-val").textContent = Math.round(score.v)) }, 41.3);
-      rise("#s5-call", 45.4);
+      // 5 · diagnosis
+      head("#s5-in", 39);
+      tl.fromTo("#s5-biz", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 39.8);
+      const sc = { v: 0 };
+      tl.fromTo(sc, { v: 0 }, { v: 41, duration: 1.4, ease: "power2.out", onUpdate: () => ($("#s5-val").textContent = Math.round(sc.v)) }, 40.3);
+      $$(".gap").forEach((g, i) => {
+        tl.fromTo(g.querySelector(".g"), { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 41.2 + i * 1.3);
+        tl.fromTo(g.querySelectorAll(".to, .s"), { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.45, ease: "back.out(1.6)", stagger: 0.12 }, 41.7 + i * 1.3);
+      });
 
-      // 6 · build
-      stepIn(6, 51);
-      tl.fromTo("#s6-br", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 52.0);
-      tl.fromTo("#s6-shot", { y: 0 }, { y: -980, duration: 6.5, ease: "power1.inOut" }, 53.6);
-      tl.fromTo("#s6-phone", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 56.5);
-      rise(".s6-t", 58.6, { stagger: 0.2 });
+      // 6 · sequence (real app)
+      head("#s6-in", 49);
+      frameIn("#s6-fr", 49.6);
+      cam("#s6-img", 50.6, 3.8, [1, 0, 0], [1.75, -45, -14]);
+      cam("#s6-img", 55.2, 3.4, [1.75, -45, -14], [1.55, -10, -16]);
+      rise("#s6-c1", 51.0);
+      tl.fromTo(".day", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.18 }, 51.6);
+      tl.to("#s6-knob", { x: 34, duration: 0.3, ease: "power2.out" }, 53.6);
+      tl.to("#s6-tbg", { opacity: 1, duration: 0.3 }, 53.6);
+      rise("#s6-c2", 54.6);
+      tl.fromTo("#s6-c2 li", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.35 }, 55.2);
 
-      // 7 · draft + approve
-      stepIn(7, 64);
-      rise("#s7-mail", 65.2);
-      tl.fromTo("#s7-wait", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4 }, 67.4);
-      pop("#s7-m1", 69.0);
-      pop("#s7-m2", 71.2);
-      tl.to("#s7-wait", { opacity: 0, duration: 0.3 }, 72.0);
-      tl.fromTo("#s7-stamp", { opacity: 0, scale: 1.6, rotation: -8 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.45, ease: "back.out(2)" }, 72.4);
+      // 7 · reply (real app)
+      head("#s7-in", 62);
+      frameIn("#s7-fr", 62.6);
+      cam("#s7-img", 63.4, 4.5, [1, 0, 0], [1.6, -12, -14]);
+      rise("#s7-mail", 64.4);
+      rise("#s7-term", 66.2);
+      tl.fromTo("#s7-badge", { opacity: 0, scale: 1.4, rotation: -6 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.45, ease: "back.out(2)" }, 69.6);
 
-      // 8 · follow up
-      stepIn(8, 79);
-      pop("#s8-m1", 79.9);
-      typeIn("#s8-c1", 80.8, 0.4);
-      lines(".s8-o", 81.5, 0.2);
-      tl.fromTo(".stg i", { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: "power3.out", stagger: 0.12 }, 82.2);
+      // 8 · money, then templates
+      head("#s8-a", 72);
+      rise("#s8-c1", 72.8);
+      lines(".s8-r", 73.4, 0.4);
+      const cst = { v: 0 };
+      tl.fromTo("#s8-cost", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 74.6);
+      tl.fromTo(cst, { v: 0 }, { v: 1.07, duration: 1.0, ease: "power2.out", onUpdate: () => ($("#s8-cost").textContent = "$" + cst.v.toFixed(2)) }, 74.6);
+      tl.fromTo("#s8-vs", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 75.6);
+      rise("#s8-c2", 75.8);
+      lines(".s8-r2", 76.4, 0.4);
+      tl.fromTo("#s8-sell", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)", transformOrigin: "0% 50%" }, 77.7);
+      tl.to("#s8-a", { opacity: 0, duration: 0.4 }, 79.4);
+      tl.to("#s8-b", { opacity: 1, duration: 0.4 }, 79.6);
+      head("#s8-b", 79.5);
+      frameIn("#s8-fr", 80.1);
+      cam("#s8-img", 80.8, 4.6, [1, 0, 0], [1.2, -8, -22]);
 
-      // 9 · cta
-      tl.fromTo("#s9-logo", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.7)" }, 88.3);
-      rise("#s9-title", 88.6, { y: 40 });
-      rise("#s9-repo", 89.3);
-      tl.fromTo("#s9-repo .star", { scale: 1 }, { scale: 1.12, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, 91.0);
-      rise("#s9-fine", 90.2);
+      // 9 · grow
+      head("#s9-in", 86);
+      tl.fromTo("#s9-client", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.5)" }, 86.6);
+      const mrr = [[99, 2688], [599, 8688], [798, 11076], [1098, 14676]];
+      $$(".s9-s").forEach((s, i) => {
+        const at = 87.2 + i * 1.2;
+        tl.fromTo(s, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, at);
+        if (i > 0 && mrr[i]) {
+          tl.set("#s9-mrr", { textContent: "$" + mrr[i][0].toLocaleString("en-US") + "/mo" }, at + 0.3);
+          tl.set("#s9-yr", { textContent: "First year: $" + mrr[i][1].toLocaleString("en-US") }, at + 0.3);
+          tl.fromTo("#s9-mrr", { scale: 1.15 }, { scale: 1, duration: 0.4, ease: "power2.out", transformOrigin: "0% 50%" }, at + 0.3);
+        }
+      });
+
+      // 10 · pipeline (real app, then the local dashboard)
+      head("#s10-a", 95);
+      frameIn("#s10-fr", 95.6);
+      cam("#s10-img", 96.4, 4.6, [1, 0, -4], [1.45, -4, -4]);
+      tl.to("#s10-a", { opacity: 0, duration: 0.4 }, 101.4);
+      tl.to("#s10-b", { opacity: 1, duration: 0.4 }, 101.6);
+      head("#s10-b", 101.5);
+      frameIn("#s10-fr2", 102.0);
+      cam("#s10-img2", 102.6, 4.0, [1, 0, -4], [1.3, -2, -6]);
+
+      // 11 · connector (real Claude chat)
+      head("#s11-in", 107);
+      frameIn("#s11-fr", 107.6);
+      cam("#s11-img", 108.4, 4.2, [1, 0, 0], [1.7, -22, -16]);
+      tl.to("#s11-img2", { opacity: 1, duration: 0.5 }, 113.4);
+      cam("#s11-img2", 113.4, 5.6, [1.25, -10, -6], [1.7, -22, -16]);
+      tl.fromTo(".s11-chip", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", stagger: 0.6 }, 110.4);
+
+      // 12 · cta
+      tl.fromTo("#s12-logo", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.7)" }, 120.3);
+      rise("#s12-title", 120.6, { y: 40 });
+      rise("#s12-repo", 121.3);
+      tl.fromTo("#s12-repo .star", { scale: 1 }, { scale: 1.12, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, 123.0);
+      rise("#s12-fine", 122.2);
 
       window.__timelines["main"] = tl;
       tl.seek(0);

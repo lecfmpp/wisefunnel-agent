@@ -1,6 +1,6 @@
 # Getting started
 
-Ten minutes from nothing to your first approved pitch.
+Ten minutes from nothing to your first sequence ready to go out.
 
 ## 1. Install
 
@@ -9,7 +9,7 @@ Ten minutes from nothing to your first approved pitch.
 ```text
 Install WiseFunnel Agent by running: npm install -g github:lecfmpp/wisefunnel-agent
 Then run "wf skills install" (add "--host codex" if you are Codex),
-then start the wf-quick-start skill and take me to my first pitch.
+then start the wf-quick-start skill and set up my agency.
 Ask me one question at a time.
 ```
 
@@ -27,7 +27,7 @@ The plugin gives Claude the skills and the `/wf-start` and `/wf-today` commands.
 ```sh
 npm install -g github:lecfmpp/wisefunnel-agent
 wf skills install --host claude   # or codex, cursor, gemini, or --dir <folder>
-wf init --agency "Northlight Web" --name "Sam" --email "sam@example.com"
+wf init --agency "Northlight Marketing" --name "Sam" --email "sam@example.com"
 wf status
 ```
 
@@ -37,20 +37,37 @@ Requirements: Node 18 or newer. Nothing else.
 
 Ask your agent: **"start WiseFunnel quick start"** (or type `/wf-start` in Claude Code). It will:
 
-1. Ask your agency name, your name, your email, the niche and the city.
-2. Find five real businesses and add them (`wf add`).
-3. Score their websites (`wf audit all`).
-4. Build a demo site for the best prospect (`wf build`).
-5. Write one short email (`wf draft`) and wait for your yes.
-6. Give you a ready-to-send link for your own mailbox (`wf approve`), and log it when sent (`wf sent`).
+1. Ask your agency name, your name, your email and your booking link (`wf init`).
+2. Set what you sell and for how much (`wf services`) and who your ideal client is (`wf icp`).
+3. Find real businesses (`wf find`, web search or a CSV), check their websites (`wf audit all`) and rank them (`wf fit`).
+4. Build a demo site for the best fit (`wf build`).
+5. Put the best fits in a sequence (`wf enroll`) and show what would go out (`wf run --dry-run`). Every message waits for your yes.
 
-## 3. Every day after that
+## 3. Sending: your keys or your own mailbox
 
-Ask **"what should I do today?"** (`/wf-today`). It lists follow-ups due, drafts waiting for your yes, and demos not yet pitched.
+`wf providers` shows what is set up. Put keys in `~/WiseFunnel/.env`:
+
+```sh
+GOOGLE_PLACES_API_KEY=…          # wf find
+RESEND_API_KEY=…                 # email
+WF_FROM_EMAIL="Sam <sam@yourdomain.com>"
+TWILIO_ACCOUNT_SID=…             # texts
+TWILIO_AUTH_TOKEN=…
+TWILIO_FROM=+15195550100
+ELEVENLABS_API_KEY=…             # AI calls (see skills/wf-ai-caller)
+ELEVENLABS_AGENT_ID=…
+ELEVENLABS_PHONE_NUMBER_ID=…
+```
+
+Every key is optional. Without a sender, `wf approve` gives you a link that opens the message in your own mail app or phone.
+
+## 4. Every day after that
+
+Ask **"what should I do today?"** (`/wf-today`). It runs what is due (`wf run`), lists drafts waiting for your yes, replies to answer and meetings to prepare. `wf report` and `wf dashboard` show what the pipeline is worth.
 
 ## Where your data lives
 
-`~/WiseFunnel/` — `pipeline.json` (businesses, drafts, do-not-contact list, history), `sites/` (demo sites and proposals), `outbox/` (a text copy of every draft). Move it with `WF_HOME=/path`. Back it up like any folder.
+`~/WiseFunnel/` holds `pipeline.json` (businesses, sequences, drafts, deals, costs, do-not-contact list, history), `config.json` (your agency, services, ideal client, autopilot), `.env` (your keys), `sites/` (demo sites), `outbox/` (a copy of every draft and meeting files) and `dashboard.html`. Move it with `WF_HOME=/path`. Back it up like any folder.
 
 ## Uninstall
 

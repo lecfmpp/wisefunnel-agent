@@ -27,13 +27,13 @@ visitors have no way to reach you.
 
 I put together a free demo of a version that fixes both. Want the link?
 
-Sam, Northlight Web
+Sam, Northlight Marketing
 Reply "stop" and I won't write again.
 ```
 
 ## Text (SMS): under 300 characters
 
-`Hi, it's Sam from Northlight Web. Built a free demo website for Sample Plumbing that fixes tap-to-call on phones — want the link? Reply STOP to opt out.`
+`Hi, it's Sam from Northlight Marketing. Built a free demo website for Sample Plumbing that fixes tap-to-call on phones — want the link? Reply STOP to opt out.`
 
 Texting businesses has stricter rules in many places (consent, quiet hours). Only draft texts when the user confirms they may text that number.
 

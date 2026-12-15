@@ -4,29 +4,28 @@
 
 # WiseFunnel Agent
 
-### Your web-design agency, run by your AI.
+### Your marketing agency, on autopilot.
 
-**It works inside the Claude Code, Codex or Cursor plan you already pay for. No API key, no seats, no monthly fee.**
+**Open source and free. It runs inside Claude Code, Codex or Cursor, or you can run it all from a Claude chat with the WiseFunnel connector.**
 
-Tell it what you sell and where. It finds local businesses, scores their websites, builds each one a demo site,<br>
-writes the first message and the follow-ups, and tracks every deal. Nothing reaches a real person without your yes.
+It finds the local businesses that need you, reaches out by email, text and AI call, books the meeting,<br>
+builds the website that wins them, and shows what every client is worth. It sells more services to the same client later.
 
 [![CI](https://github.com/lecfmpp/wisefunnel-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/lecfmpp/wisefunnel-agent/actions/workflows/ci.yml)
-[![Runs on](https://img.shields.io/badge/runs%20on-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor-FF6A13)](#runs-on-the-plan-you-already-pay-for)
+[![Runs on](https://img.shields.io/badge/runs%20on-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor-FF6A13)](#two-ways-to-run-it)
+[![Claude connector](https://img.shields.io/badge/Claude-connector-0F1513)](#the-claude-connector-step-by-step)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-0F1513)](package.json)
 [![License](https://img.shields.io/badge/license-MIT-3DA639)](LICENSE)
 
-[Quick start](#quick-start) · [Walkthrough video](#watch-the-walkthrough) · [At a glance](#at-a-glance) · [How it works](#how-it-works) · [The skills](#the-skills) · [Cost](#what-it-costs) · [Compare](#how-it-compares) · [Docs](#documentation)
+[Quick start](#quick-start) · [Video](#watch-the-walkthrough) · [Two ways](#two-ways-to-run-it) · [Money](#costs-you-about-1-sells-for-1500) · [Connector](#the-claude-connector-step-by-step) · [Skills](#the-skills) · [Compare](#how-it-compares) · [Docs](#documentation)
 
 </div>
 
 ---
 
-**WiseFunnel Agent is an open-source toolkit for selling websites to local businesses, run by the AI agent you already use.** It is nine plain-Markdown skills that teach your agent the trade, plus `wf`, a small command line with zero dependencies that keeps your pipeline, audits websites, builds demo sites and holds every message until you approve it. MIT-licensed, local-first, made by the team behind [WiseFunnel](https://wisefunnel.io).
+**WiseFunnel Agent is an open-source AI marketing agency for selling to local businesses.** It has 12 plain-Markdown skills that teach your AI agent the trade, and `wf`, a command line with zero dependencies. `wf` keeps your pipeline, scores businesses, runs sequences of emails, texts and AI calls, builds demo sites and adds up what every deal is worth. It is MIT-licensed, local-first, and made by the team behind [WiseFunnel](https://wisefunnel.io).
 
-Selling websites to local businesses is a simple business with a lot of busywork: finding owners whose site is missing or broken, checking what is wrong, mocking up something better, writing a message that does not sound like spam, remembering who to follow up with. Your AI can already do each step. What it cannot do on its own is **remember** — when the chat closes, it forgets who it wrote to and what comes next.
-
-**WiseFunnel Agent is that memory, plus the trade.** Your agent does the thinking, `wf` keeps the records on your computer, and you keep the send button.
+A local business rarely needs only one thing. Their website is weak, they have 14 Google reviews, nobody can find them on Maps, and they have never run an ad. **The website is how you get in the door,** because it is the service that needs creating and the one worth the most. The same client can then buy Google Ads, review growth, local SEO and social media from you every month.
 
 ---
 
@@ -37,11 +36,11 @@ Selling websites to local businesses is a simple business with a lot of busywork
 ```text
 Install WiseFunnel Agent by running: npm install -g github:lecfmpp/wisefunnel-agent
 Then run "wf skills install" (add "--host codex" if you are Codex),
-then start the wf-quick-start skill and take me to my first pitch.
+then start the wf-quick-start skill and set up my agency.
 Ask me one question at a time.
 ```
 
-**Or as a Claude Code plugin:**
+**As a Claude Code plugin:**
 
 ```text
 /plugin marketplace add lecfmpp/wisefunnel-agent
@@ -49,13 +48,15 @@ Ask me one question at a time.
 /wf-start
 ```
 
+**In Claude chat (claude.ai or Claude Desktop):** add the WiseFunnel connector. Go to Settings → Connectors → Add custom connector and use the URL `https://wisefunnel.io/api/mcp`. [What that looks like ↓](#the-claude-connector-step-by-step)
+
 <details>
 <summary>Or install it yourself</summary>
 
 ```sh
 npm install -g github:lecfmpp/wisefunnel-agent
 wf skills install                 # --host codex | cursor | gemini, or --dir <folder>
-wf init --agency "Northlight Web" --name "Sam" --email "sam@example.com"
+wf init --agency "Northlight Marketing" --name "Sam" --email "sam@example.com" --booking "https://cal.com/sam"
 wf status
 ```
 
@@ -67,88 +68,120 @@ Node 18 or newer is the only requirement. No Docker, no database, no account. Fu
 
 <div align="center">
 
-[![A 96-second walkthrough: install with one prompt, find local businesses, audit their websites, build a demo site, approve the first email, track the follow-up](docs/assets/demo.gif)](docs/assets/walkthrough.mp4)
+[![A two-minute walkthrough: install, find the right businesses, outreach by email, text and AI call, book the meeting, build the site, cost vs price, more services per client, the pipeline, and the Claude connector](docs/assets/demo.gif)](docs/assets/walkthrough.mp4)
 
-**[▶ Watch the full walkthrough (96 s, with sound)](docs/assets/walkthrough.mp4)**
+**[▶ Watch the full walkthrough (with sound)](docs/assets/walkthrough.mp4)**
 
 </div>
 
 ---
 
-## Star us
+## Two ways to run it
 
-If WiseFunnel Agent helps you land a client, **star the repository** with the ★ button at the top of the page. Stars are how other freelancers and agency owners find it, and they tell us what to build next. To hear about new templates and skills, choose Watch → Custom → Releases.
+| | **Open source, on your computer** | **WiseFunnel connector, in Claude chat** |
+|---|---|---|
+| Where | Claude Code, Codex, Cursor, Gemini CLI or any agent with a shell | claude.ai and Claude Desktop |
+| What you install | `wf` + the skills in this repo | Nothing. Add one connector URL |
+| Finding businesses | Your Google Places key, web search, or your CSV | Google Maps search, website checks and owner emails in one step |
+| Email · text · AI calls | Your own Resend, Twilio and ElevenLabs keys, or your own mailbox and phone | Built in: mailboxes, texts, four AI callers |
+| Sites | One-file demo sites you host anywhere | Hosted sites from niche templates |
+| Pipeline | `~/WiseFunnel/pipeline.json` + a dashboard file | The WiseFunnel app, shared with your team |
+| Price | $0. You pay your own providers per use | Plan with credits; every paid step shows an estimate first |
+
+Both follow the same playbook: find → reach out → book → build → close → grow. You can start with the free version and move to the connector later.
 
 ---
 
-## At a glance
+## Costs you about $1. Sells for $1,500.
 
-| Area | What is true today | Read more |
-|---|---|---|
-| **What it is** | 9 agent skills (Markdown) + the `wf` command line (Node, zero dependencies) + 3 one-file site templates | [Skills](#the-skills) · [CLI](docs/cli.md) |
-| **AI** | Runs in your agent under your own login: Claude Code, Codex, Cursor, Gemini CLI, or anything that can run a command. Ships no model, needs no API key | [Runs on your plan](#runs-on-the-plan-you-already-pay-for) |
-| **Finding businesses** | Whatever your agent can reach: web search, a maps tool, your CSV or spreadsheet. Optional: the hosted WiseFunnel connector searches Google Maps and finds owner emails | [Find skill](skills/wf-find-businesses/SKILL.md) |
-| **Website audit** | 10 checks an owner understands (secure, fast, phone-friendly, tap-to-call, lead form, Google basics, maintained), scored 0–100 | [Audit](docs/cli.md#the-audit-checks) |
-| **Demo sites** | One-file HTML, built from real details only, hidden sections when data is missing, labelled as a demo, host anywhere free | [Templates](docs/templates.md) |
-| **Outreach** | Email, text and call-script drafts with length, opt-out, signature and no-promises checks. Follow-ups on day 3, 7 and 14 | [Outreach skill](skills/wf-outreach-writer/SKILL.md) |
-| **Human in the loop** | Every message waits for your explicit yes and is sent from your own mailbox or phone. A permanent do-not-contact list | [Guardrails](skills/wf-approval-guardrails/SKILL.md) |
-| **Data** | One JSON file in `~/WiseFunnel` on your computer. No telemetry, no server, no account | [Responsible use](docs/responsible-use.md) |
-| **Tested** | Node's built-in test runner on macOS, Linux and Windows, Node 18, 20 and 22 | [CI](.github/workflows/ci.yml) |
+`wf costs` adds up what each step costs you. `wf services` holds what you charge. The example below uses a full sequence for one business.
+
+| What it does for one business | Cost to you |
+|---|---|
+| Website check · owner contact · demo site | $0.15 · $0.12 · $0.25 |
+| 3 emails · 1 text · 2 AI calls | $0.03 · $0.02 · $0.50 |
+| **Total** | **≈ $1.07** |
+
+| What you sell (example prices, set yours) | Setup | Monthly |
+|---|---:|---:|
+| Website | $1,500 | $99 |
+| Google Ads management | | $500 |
+| Google review growth | | $199 |
+| Local SEO | | $300 |
+| Social media | | $400 |
+
+**One client, many services.** `wf offer <id> --suggest` reads each business's gaps (weak site, few reviews, Google can't read them) and lines up the services that fix them. `wf won` closes one and lists what else to offer. The cost numbers come from WiseFunnel's credit table; your own provider bills may differ, so set yours with `wf costs set`.
 
 ---
 
-## Runs on the plan you already pay for
+## The pipeline: what every client is worth
 
-Most "AI lead gen" tools resell you a model and charge per seat. WiseFunnel Agent ships no model at all: it runs inside **your** agent, under the login you already have.
+This is the real WiseFunnel app. Business names are blurred because they are real prospects.
 
-| Your agent | How | What you pay |
-|---|---|---|
-| **Claude Code** | Plugin or skills in `~/.claude/skills` | Your Claude plan |
-| **Codex** | `wf skills install --host codex` | Your ChatGPT/Codex plan |
-| **Cursor · Gemini CLI** | `wf skills install --host cursor` / `--host gemini` | That agent's plan |
-| **Any agent with a shell** | `wf skills install --dir <its skills folder>`, or point it at [AGENTS.md](AGENTS.md) | That agent's plan |
+<div align="center"><img src="docs/assets/app-pipeline.jpg" alt="The WiseFunnel app's My pipeline board: open deals, revenue from contracts, overdue follow-ups, won clients, and a board from New to Lost with setup + monthly prices on every card"></div>
 
-- **You don't pay for AI twice.** The thinking is covered by a plan you already have. The toolkit is free.
-- **Your context is already there.** The same agent that knows your files and connected tools does the selling.
-- **It improves when your agent does.** New model, better messages, same day.
+`wf dashboard` writes the same board for the open-source version: open deals, recurring revenue, setup fees won, a weighted forecast, what you spent to get there, and every client's services.
+
+<div align="center"><img src="docs/assets/dashboard.png" alt="wf dashboard with sample data: the same board layout, built from your local pipeline file" width="88%"><br><sub>Sample data</sub></div>
+
+---
+
+## The Claude connector, step by step
+
+Ask in plain words. WiseFunnel answers with a card that shows each step it will take or has taken. Anything that costs credits starts with an estimate and **waits for your OK**. These are real screenshots from Claude.
+
+<div align="center"><img src="docs/assets/app-claude-estimate.jpg" alt="Claude chat: 'Use WiseFunnel to find 20 roofers in Kitchener…' and the WiseFunnel card: cost estimate up to 710 credits ($7.10), steps for business search, website checks, owner emails, email and phone checks, then Waiting for your OK"></div>
+
+<div align="center"><img src="docs/assets/app-claude-templates.jpg" alt="Claude chat: 'Show me the WiseFunnel website templates' and the card listing the website templates with their cost"></div>
+
+| Ask Claude | What happens |
+|---|---|
+| "Find 20 roofers in Kitchener and their emails" | Estimate card, then search, website checks and owner emails saved to your Pipeline |
+| "Build them a site" | One hosted site per business from the right niche template |
+| "Show me the messages, then send" | The exact emails and texts, then the send |
+| "Have the AI caller ring the ones with no email" | Leo, Maya, Marcus or Claire call, qualify and log the outcome |
+| "Put them in a sequence starting Monday" | Email, text and call steps that stop on reply |
+| "Move Sample Barbershop to Won" | Pipeline updated, client created |
 
 ---
 
 ## How it works
 
-| Part | Like a new hire's… | What it does |
-|---|---|---|
-| 🧠 **Your agent** | Brain | Claude Code, Codex or Cursor plans, researches and writes with you |
-| 📘 **Skills** | Training | The trade: finding good prospects, reading a website like an owner, writing a message that gets a reply, staying legal |
-| 🗂 **`wf`** | Notebook | Keeps businesses, audits, demo sites, drafts, approvals and history in `~/WiseFunnel` |
-| 🎨 **Templates** | Portfolio | One-file demo sites for trades, beauty and food businesses |
-
-Every business travels the same line, and you sit in the middle of it:
-
 ```text
-find → audit → build demo → draft → ✋ you approve → you send → follow up → reply → proposal → won
+ find ──► score fit ──► reach out ──────────────► reply ──► meeting ──► build site ──► won ──► more services
+ wf find   wf fit       day 0 email · day 1 AI call   wf reply   wf meeting   wf build      wf won   wf offer
+ wf import wf audit     day 2 text · day 5 email      stops the  calendar     a demo made   MRR      Google Ads,
+                        day 8 AI call · day 12 email  sequence   file         for them               reviews, SEO
+                        └─ wf enroll · wf run ─┘
 ```
 
-Day to day:
+1. **Say who you sell to:** `wf icp set --niches "roofer, plumber" --cities "Kitchener"`. Each business gets a fit score from 0 to 100.
+2. **Find them** with `wf find` (Google Places), your agent's web search, or a CSV. It never invents a business.
+3. **Score them.** `wf audit` checks the website and `wf fit` ranks who to approach first.
+4. **Reach out on autopilot.** `wf enroll` puts them in a sequence and `wf run` handles what is due: an email, an AI call that says it is an AI, a text, more emails. It stops the moment they answer.
+5. **Book the meeting.** `wf reply` and `wf meeting` record the answer, stop the sequence and write a calendar file.
+6. **Build the site to impress them.** `wf build` makes a one-file site from their real details, and you show it in the meeting.
+7. **Close, then grow.** `wf won` records the client. `wf offer` lines up Google Ads, reviews and SEO for the same client. `wf dashboard` shows it all.
 
-1. **Install with one prompt.** Your agent installs `wf` and its skills and checks they work.
-2. **Say who you sell to:** "plumbers and roofers in Kitchener". It asks only what is missing, one question at a time.
-3. **It finds real businesses** and adds them with where it found them. Never an invented one.
-4. **It scores their websites** and tells you, in plain words, the one problem each owner will feel.
-5. **It builds a demo site** for the best prospects from their real details.
-6. **It writes the first message** around that one problem and the demo. You approve it, you send it.
-7. **It remembers.** "What should I do today?" lists follow-ups due, drafts waiting and demos to pitch.
+### Autopilot, with brakes
+
+Autopilot is **off** by default. `wf run` drafts every message and it waits in `wf outbox` for your yes. You turn it on with `wf autopilot on --accept-responsibility`. Even then, it:
+
+- Checks every message for an opt-out line, a signature, leftover placeholders and promises.
+- Sends only within working hours and daily limits per channel.
+- Never contacts anyone on the do-not-contact list.
+- Stops a sequence the moment the business replies.
+- Opens every AI call by saying it is an AI assistant and who it is calling for.
 
 ---
 
 ## Just ask
 
-- *"Find 10 roofers in Hamilton with no website or a bad one."*
-- *"Audit everyone I added this week and tell me who to pitch first."*
-- *"Build a demo for Sample Nail Studio and open it."*
-- *"Write the first email to the plumber with the slow site. Keep it under 90 words."*
-- *"They replied asking for a price. Draft an answer and a one-page proposal."*
-- *"What should I do today?"*
+- *"Find 20 roofers in Hamilton with no website or a weak one, and rank them."*
+- *"Put the top 10 in the default sequence and show me what goes out today."*
+- *"Sample Med Spa said Tuesday at 10 works. Book it and get the site ready."*
+- *"We closed Sample Barbershop for the website. What else should I offer them?"*
+- *"How much is my pipeline worth, and how much did I spend to build it?"*
 - *"Someone said stop. Make sure they never hear from us again."*
 
 ---
@@ -157,30 +190,32 @@ Day to day:
 
 | Skill | What it does |
 |---|---|
-| [`wf-quick-start`](skills/wf-quick-start/SKILL.md) | Setup to your first approved pitch in one session |
-| [`wf-find-businesses`](skills/wf-find-businesses/SKILL.md) | Real local businesses from search, maps tools or your CSV, with sources |
-| [`wf-website-audit`](skills/wf-website-audit/SKILL.md) | Runs the audit and turns findings into one sentence an owner cares about |
-| [`wf-demo-site`](skills/wf-demo-site/SKILL.md) | Builds, checks and (on request) hosts a demo site |
-| [`wf-outreach-writer`](skills/wf-outreach-writer/SKILL.md) | First emails, texts, call scripts and follow-ups that sound like a person |
-| [`wf-approval-guardrails`](skills/wf-approval-guardrails/SKILL.md) | Your yes before every send, do-not-contact, CASL / CAN-SPAM / GDPR basics |
-| [`wf-pipeline`](skills/wf-pipeline/SKILL.md) | Today's list, logging replies, moving deals, weekly report |
-| [`wf-proposal`](skills/wf-proposal/SKILL.md) | A one-page proposal with your own prices |
-| [`wf-wisefunnel-connector`](skills/wf-wisefunnel-connector/SKILL.md) | Optional: the hosted WiseFunnel tools when you want to scale |
+| [`wf-quick-start`](skills/wf-quick-start/SKILL.md) | Takes you from setup to your first sequence ready to go out |
+| [`wf-find-businesses`](skills/wf-find-businesses/SKILL.md) | Finds real businesses that match your ideal client and scores the fit |
+| [`wf-website-audit`](skills/wf-website-audit/SKILL.md) | Turns the audit into one sentence an owner cares about, and every gap into a service |
+| [`wf-demo-site`](skills/wf-demo-site/SKILL.md) | Builds, checks and hosts the site that wins the meeting |
+| [`wf-outreach-writer`](skills/wf-outreach-writer/SKILL.md) | Writes emails, texts and call scripts that sound like a person |
+| [`wf-autopilot`](skills/wf-autopilot/SKILL.md) | Handles sequences, `wf run`, working hours, limits and senders |
+| [`wf-ai-caller`](skills/wf-ai-caller/SKILL.md) | Sets up your ElevenLabs voice agent: honest AI disclosure, call briefs, results |
+| [`wf-inbox-booking`](skills/wf-inbox-booking/SKILL.md) | Handles replies, stops sequences and books meetings |
+| [`wf-pipeline`](skills/wf-pipeline/SKILL.md) | Runs the CRM: deals, services, revenue, upsells and the dashboard |
+| [`wf-proposal`](skills/wf-proposal/SKILL.md) | Writes a one-page proposal with your own prices |
+| [`wf-approval-guardrails`](skills/wf-approval-guardrails/SKILL.md) | Enforces your yes, the autopilot rules, do-not-contact, CASL / CAN-SPAM / TCPA basics |
+| [`wf-wisefunnel-connector`](skills/wf-wisefunnel-connector/SKILL.md) | Runs the whole playbook from Claude chat with step-by-step cards |
 
-Skills are plain Markdown. Want every email to mention your guarantee, or a check before anything goes to a dentist? Ask your agent to edit the skill.
+Skills are plain Markdown. Want every email to mention your guarantee, or a different sequence for dentists? Ask your agent to edit the skill or the sequence.
 
 ---
 
 ## What it costs
 
-| | |
-|---|---|
-| The thinking | Your existing Claude Code, Codex or Cursor plan |
-| **WiseFunnel Agent** | **$0.** MIT. No seats, no subscription |
-| A model API key | **None** |
-| Hosting a demo site | $0 on Netlify Drop, GitHub Pages or Cloudflare Pages |
-| Sending | Your own mailbox and phone |
-| Optional scale-up | The hosted [WiseFunnel](https://wisefunnel.io) connector (Maps search, owner emails, hosted sites, sending, AI calls) — pay only if you want it |
+| | Open source | Connector |
+|---|---|---|
+| The thinking | Your Claude Code, Codex or Cursor plan | Your Claude plan |
+| The toolkit | **$0**, MIT | WiseFunnel plan with credits |
+| Finding businesses | Google Places API, billed by Google | Credits, with an estimate first |
+| Email · text · AI call | Your Resend · Twilio · ElevenLabs bills, or your own mailbox and phone | Credits |
+| Sites | $0 on Netlify Drop, GitHub Pages or Cloudflare Pages | Hosted |
 
 ---
 
@@ -188,12 +223,13 @@ Skills are plain Markdown. Want every email to mention your guarantee, or a chec
 
 | | AI chat alone | Lead-gen SaaS | Agency platforms | **WiseFunnel Agent** |
 |---|:-:|:-:|:-:|:-:|
-| Remembers every business and message | ✗ | ✓ | ✓ | ✓ |
-| Audits the website and builds a demo | by hand | ✗ | partly | ✓ |
+| Remembers every business, message and deal | ✗ | ✓ | ✓ | ✓ |
+| Email, text **and** AI calls in one sequence | ✗ | partly | partly | ✓ |
+| Builds the site that wins the meeting | by hand | ✗ | partly | ✓ |
+| Tracks setup + monthly value and upsells per client | ✗ | ✗ | partly | ✓ |
 | Thinks with **your** AI | ✓ | ✗ | ✗ | ✓ |
-| Every message waits for your yes | you send by hand | ✗ | optional | ✓ |
-| You can rewrite how it works | prompts | settings | settings | every skill and line of code |
-| Data on your machine | ✗ | ✗ | ✗ | ✓ |
+| Autopilot you can switch off, with a yes per message by default | — | ✗ | optional | ✓ |
+| You can rewrite how it works | prompts | settings | settings | every skill and line |
 | Price | subscription | per seat | per month | free |
 
 ---
@@ -202,15 +238,14 @@ Skills are plain Markdown. Want every email to mention your guarantee, or a chec
 
 **Built for**
 
-- **Freelance web designers** who want five good conversations a week, not a spreadsheet of 2,000 leads.
-- **Small agencies** testing a new niche or city before spending on ads.
-- **People starting a web agency** who already use Claude Code or Codex and want the whole process laid out.
+- **Freelancers and small agencies** selling websites, ads, reviews and SEO to local businesses.
+- **People starting an agency** who already use Claude and want the whole process laid out.
+- **Agencies testing a new niche or city** before spending on ads.
 
 **Not built for**
 
-- Blasting hundreds of cold emails a day. It is designed to make that hard.
-- Anyone who wants messages sent with no person deciding.
-- A shared team CRM today: each person runs their own. (The hosted WiseFunnel product does teams.)
+- Blasting thousands of cold emails. The limits and checks are there to make that hard.
+- Anyone who will not follow the anti-spam and calling rules where they work.
 
 ---
 
@@ -221,48 +256,54 @@ Skills are plain Markdown. Want every email to mention your guarantee, or a chec
                               │
                               │  wf … --json
                               ▼
-   ┌──────────────── wf · your computer · zero dependencies ────────────────┐
-   │  pipeline.json: businesses · audits · drafts · approvals · do-not-     │
-   │  contact · history          sites/<id>/index.html · outbox/*.txt       │
-   └───────────────┬─────────────────────────────────────┬──────────────────┘
-                   │ wf audit: GET the public home page  │ wf approve: mailto: / sms: link
-                   ▼                                     ▼
-            the prospect's website                your own mailbox and phone
+   ┌──────────────────── wf · your computer · zero dependencies ────────────────────┐
+   │ pipeline.json: businesses · fit · audits · sequences · drafts · deals · costs   │
+   │ sites/<id>/index.html · outbox/ (drafts, .ics) · dashboard.html · .env (keys)   │
+   └──────┬────────────────┬───────────────────┬──────────────────┬─────────────────┘
+          │ wf find        │ wf audit          │ wf run / wf send │
+          ▼                ▼                   ▼                  ▼
+   Google Places    their website    Resend (email) · Twilio (text) · ElevenLabs (AI call)
 ```
 
-- `bin/wf.mjs` — the command line. `lib/` — storage, audit scoring, the template engine, draft checks.
-- `templates/` — one-file sites. `skills/` — the agent skills. `commands/` — Claude Code slash commands.
-- `.claude-plugin/` — makes the repository a Claude Code plugin marketplace.
-- `test/` — `npm test`, using Node's built-in runner. No install step.
+- `bin/wf.mjs` is the command line. `lib/` holds storage, audit, fit, sequences, autopilot, providers, money and the dashboard.
+- `sequences/` holds the outreach steps as JSON, and `templates/` holds the one-file sites.
+- `skills/` and `commands/` are what your agent reads. `.claude-plugin/` makes this a Claude Code plugin.
+- `test/` runs with `npm test` on Node's built-in runner, with no install step.
 
 ---
 
 ## Documentation
 
-- [Getting started](docs/getting-started.md) — install, first session, where data lives, uninstall
-- [Command reference](docs/cli.md) — every `wf` command and the audit checks
-- [Templates](docs/templates.md) — the three templates and how to add your own
-- [Responsible use](docs/responsible-use.md) — what the tool does to prevent spam, what stays your job
+- [Getting started](docs/getting-started.md): install, first session, keys, where data lives
+- [Command reference](docs/cli.md): every `wf` command
+- [Templates](docs/templates.md): the site templates and how to add your own
+- [Responsible use](docs/responsible-use.md): autopilot, AI calls, anti-spam law
 - [Instructions for agents](AGENTS.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ---
 
 ## FAQ
 
-**Does it send emails by itself?** No. It drafts, checks and waits. When you approve, it gives you a link that opens the message in your own mail app or phone, and you press send.
+**Does it send by itself?** Only if you turn autopilot on. By default every message waits for your yes, and you send it through your provider (`wf send`) or from your own mailbox and phone.
 
-**Where do the businesses come from?** From what your agent can reach: web search, a maps tool you have connected, or a CSV you give it. It records the source of every business and never invents one.
+**Is it only for websites?** No. The website opens the door, and you can sell any marketing service after that. Add your own with `wf services set <name> --monthly …`.
 
-**Is the demo site legal to show them?** It uses public facts about their business and is clearly labelled as a demo made for them. Never put it on their domain or present it as theirs.
+**Are the AI calls legal?** That depends on where you and the business are. The caller always says it is an AI, and it stops when asked. Before your first call, check the rules on automated calls, recording and consent where you work. [Responsible use](docs/responsible-use.md) has more.
 
-**Can I use it in another language?** Yes. Ask your agent to write in that language; the templates are plain HTML you can translate.
+**Where do the businesses come from?** From Google Places with your key, your agent's web search, a CSV, or the WiseFunnel connector. It records where each one came from and never invents one.
 
-**What does WiseFunnel get out of this?** Some people outgrow doing it by hand and use the hosted product. Most won't, and that is fine.
+**Why build the site before the meeting?** Because "here is a draft we made for you" gets answers that "we build websites" does not. The draft is labelled as a draft, and it is never put on their domain without a deal.
+
+---
+
+## Star us
+
+If WiseFunnel Agent helps you land a client, **star the repository** with the ★ at the top of the page. Stars help other agency owners find it and tell us what to build next.
 
 ---
 
 ## License
 
-MIT — see [LICENSE](LICENSE). "WiseFunnel" and the WiseFunnel logo are trademarks of WiseFunnel and are not covered by the licence; forks should use their own name.
+MIT. See [LICENSE](LICENSE). "WiseFunnel" and the WiseFunnel logo are trademarks of WiseFunnel and are not covered by the licence. Forks should use their own name.
 
 <div align="center"><sub>Made by the team at <a href="https://wisefunnel.io">WiseFunnel</a>.</sub></div>

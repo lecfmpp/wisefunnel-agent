@@ -22,6 +22,19 @@ Everything in this repository is free and runs on the user's computer. WiseFunne
 - **Claude (claude.ai or Claude Desktop):** Settings → Connectors → add a custom connector with the URL `https://wisefunnel.io/api/mcp`, then sign in.
 - **Claude Code:** `claude mcp add --transport http wisefunnel https://wisefunnel.io/api/mcp`
 
+## What the conversation looks like
+
+Every WiseFunnel tool answers with a card in the chat: the feature (Prospect, Templates, AI calls…), a title, and a step-by-step timeline of what it did or will do, with credits and links. Paid tools first answer with an estimate card ending in "Waiting for your OK", and nothing runs until the user says yes. Keep your own reply short: what happened and the next step.
+
+| Ask Claude | Tool | Card |
+|---|---|---|
+| "Find 20 roofers in Kitchener and their emails" | `wisefunnel_find_businesses` | Estimate: search, website checks, owner emails, checks |
+| "Show me the website templates" | `wisefunnel_list_site_templates` | Every template and its cost |
+| "Build them a site" | `wisefunnel_build_websites` | Estimate, then one hosted site per business |
+| "Write to them" | `wisefunnel_preview_messages` → `wisefunnel_send_emails` / `_send_texts` / `_start_ai_calls` | The exact messages, then the send |
+| "Put them in a sequence" | `wisefunnel_enroll_in_sequence` | Steps and start date |
+| "Move X to Won" | `wisefunnel_update_business` | Pipeline updated |
+
 ## Using it safely
 
 - Every paid WiseFunnel tool first returns a **credit estimate and a quote id** and does nothing. Show the user the estimate (credits, dollars, balance) and wait for an explicit yes before calling it again with `confirm: true`.

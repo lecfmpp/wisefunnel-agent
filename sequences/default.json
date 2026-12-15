@@ -1,0 +1,39 @@
+{
+  "name": "default",
+  "description": "Six touches over 12 days: email, AI call, text, email, AI call, last email. Stops the moment they reply.",
+  "steps": [
+    {
+      "day": 0,
+      "channel": "email",
+      "subject": "Quick idea for {{name}}",
+      "body": "Hi {{greeting}},\n\nI looked at {{name}} online. {{finding}}, which usually means calls going to competitors.\n\n{{#siteUrl}}So I built you a free draft of a new site: {{siteUrl}}\n\n{{/siteUrl}}{{^siteUrl}}I can show you a free draft of a new site built around your real services and reviews.\n\n{{/siteUrl}}Worth a 15-minute look?{{#booking}} Pick a time here: {{booking}}{{/booking}}\n\n{{yourName}}, {{agency}}\nReply stop and I will not write again."
+    },
+    {
+      "day": 1,
+      "channel": "call",
+      "body": "Hi, this is an AI assistant calling for {{yourName}} at {{agency}}. Is this the owner of {{name}}? {{yourName}} sent you an email yesterday: {{finding}}, and we made a free draft of a new site for you. Would you like to see it in a 15-minute call this week? If not, no problem, I will make sure we do not call again."
+    },
+    {
+      "day": 2,
+      "channel": "sms",
+      "body": "Hi, {{yourName}} from {{agency}} here. I made {{name}} a free draft of a new website{{#siteUrl}}: {{siteUrl}}{{/siteUrl}}. Want a quick look? Reply STOP to opt out."
+    },
+    {
+      "day": 5,
+      "channel": "email",
+      "subject": "Re: Quick idea for {{name}}",
+      "body": "Hi {{greeting}},\n\nFollowing up on the site draft for {{name}}. Besides the website, most businesses like yours also get more calls from {{upsell}}. Happy to show both in 15 minutes.{{#booking}}\n\n{{booking}}{{/booking}}\n\n{{yourName}}, {{agency}}\nReply stop and I will not write again."
+    },
+    {
+      "day": 8,
+      "channel": "call",
+      "body": "Hi, this is an AI assistant calling for {{yourName}} at {{agency}}. We built a free draft of a new website for {{name}} and wanted to know if you had a chance to look. Can I book you 15 minutes with {{yourName}}? If you would rather not hear from us, just say so and we will stop."
+    },
+    {
+      "day": 12,
+      "channel": "email",
+      "subject": "Closing the file on {{name}}",
+      "body": "Hi {{greeting}},\n\nI will stop writing after this one. The site draft for {{name}} stays yours if you ever want it. Just reply and I will send it over.\n\n{{yourName}}, {{agency}}\nReply stop and I will not write again."
+    }
+  ]
+}

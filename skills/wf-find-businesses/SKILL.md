@@ -1,6 +1,6 @@
 ---
 name: wf-find-businesses
-description: Finds real local businesses in a niche and city and adds them to the WiseFunnel pipeline with `wf add` or `wf import`. Uses whatever the agent can reach — web search, Google Maps pages, a maps MCP, the user's CSV or spreadsheet. Use when the user asks to find prospects, leads, businesses without websites, "20 roofers in Austin", or to import a list.
+description: Finds real local businesses that match the user's ideal client and adds them to the WiseFunnel pipeline with `wf find` (Google Places), `wf add` or `wf import`, then scores the fit with `wf fit`. Uses whatever the agent can reach — web search, Google Maps pages, a maps MCP, the user's CSV or spreadsheet. Use when the user asks to find prospects, leads, businesses without websites, "20 roofers in Austin", or to import a list.
 ---
 
 # Find local businesses
@@ -14,6 +14,7 @@ description: Finds real local businesses in a niche and city and adds them to th
 
 ## Where to look, best first
 
+0. **`wf find --niche roofer --city "Kitchener, ON"`** when `wf providers` shows Google Places ready (the user's own `GOOGLE_PLACES_API_KEY`). It adds name, address, website, phone, rating and reviews from Google in one step.
 1. **A list the user gives you** (CSV, Google Sheet export, CRM export): `wf import leads.csv`. Columns it understands: name, niche/category, city, address, website/url, phone, email, rating, reviews, services, hours, maps.
 2. **A maps or places tool** the agent has connected (an MCP server, an API the user already pays for). Use it if present.
 3. **Web search**: queries like `plumber Kitchener ON`, `"plumbing" "Kitchener" -yelp -homestars site:.ca`, then open the business's own page or Google Business Profile to read the real phone, address and website.
@@ -37,3 +38,7 @@ wf add --name "Exact Business Name" --city "Kitchener" --niche "plumber" \
 ```
 
 Leave out any flag you have no real value for. When done, run `wf list` and show the user what was added.
+
+## Then score the fit
+
+`wf audit all`, then `wf fit`. It scores every business 0–100 against `wf icp` (niche, city, rating, reviews, website score, a way to reach them). 60+ is worth a sequence. Show the user the top of the list and why.

@@ -29,3 +29,7 @@ Owners do not care about meta tags. Translate the **single biggest** finding:
 - `No website` → "When someone searches 'plumber Kitchener', you're not there."
 
 Never exaggerate, never say a site is "terrible", and never claim a score is a Google ranking. The audit checks the home page only; say so if asked.
+
+## Every gap is a service
+
+`wf offer <id> --suggest` turns what the audit and the Google profile show into offers, priced from `wf services`: no or weak website → Website; few reviews → Google review growth; Google cannot read the site → Local SEO; a site that can take calls → Google Ads. Pitch one thing first (usually the website), and keep the rest for after they are a client.
