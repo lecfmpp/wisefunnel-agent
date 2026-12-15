@@ -1,6 +1,6 @@
 # The walkthrough video
 
-The 66-second walkthrough in the main README is itself code: an HTML composition rendered to MP4 with [HyperFrames](https://hyperframes.heygen.com).
+The 70-second walkthrough in the main README is itself code: an HTML composition rendered to MP4 with [HyperFrames](https://hyperframes.heygen.com).
 
 ```sh
 cd video

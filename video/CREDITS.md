@@ -7,4 +7,4 @@
 
 - Claude mark: Anthropic's logo (via Simple Icons), shown only to name the Claude integration. Claude is a trademark of Anthropic.
 - Keyboard typing: "Keyboard typing" from the HeyGen sound-effects catalog.
-- Car Detailing Film template: WiseFunnel's own template, filled with three sample businesses (Gloss Lab Detailing, Northshine Auto Spa, Apex Ceramic Co.); the white SUV and red coupe hero pictures were generated with Higgsfield (GPT Image 2.6) from the template's first frame.
+- Car Detailing Film template: WiseFunnel's own template, filled with three sample businesses (Gloss Lab Detailing, Northshine Auto Spa, Apex Ceramic Co.); the white SUV and red coupe hero pictures were generated with Higgsfield (GPT Image 2.6) from the template's first frame. The scroll is a real recording of the page, frame by frame, in headless Chrome. The pipeline board in step 04 is recreated with sample data and example prices.

@@ -8,14 +8,13 @@
     <style>
       @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; }
       @font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; }
-      :root { --ground: #f1f3f2; --paper: #fff; --ink: #0f1513; --ink-2: #3a4541; --muted: #6b7570; --line: #dce1de; --orange: #ff6a13; --orange-ink: #c2500c; --green: #1f9d55; --term: #0f1513; }
+      :root { --ground: #f1f3f2; --ink: #0f1513; --ink-2: #3a4541; --muted: #6b7570; --line: #dce1de; --orange: #ff6a13; --orange-ink: #c2500c; --green: #1f9d55; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
       #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Geist", sans-serif; color: var(--ink); }
       .bg { position: absolute; inset: 0; background-image: radial-gradient(rgba(15,21,19,.07) 1.5px, transparent 1.5px); background-size: 36px 36px; }
       .clip { position: absolute; inset: 0; }
 
-      /* caption row */
       .cap { position: absolute; left: 64px; top: 44px; display: flex; align-items: baseline; gap: 22px; }
       .cap .n { font-family: "Geist Mono", monospace; font-size: 26px; font-weight: 600; color: var(--orange-ink); }
       .cap h2 { font-size: 56px; letter-spacing: -.045em; font-weight: 700; line-height: 1; }
@@ -23,55 +22,92 @@
       #brand { position: absolute; right: 64px; left: auto; top: 54px; bottom: auto; display: flex; align-items: center; gap: 12px; font-weight: 650; font-size: 24px; letter-spacing: -.02em; }
       #brand img { width: 32px; }
 
-      /* the two panels */
-      .panel { position: absolute; top: 140px; height: 880px; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 30px 70px rgba(15,21,19,.12); overflow: hidden; }
-      #pl { left: 64px; width: 780px; }
-      #pr { left: 872px; width: 984px; }
-      .pbar { position: absolute; left: 0; right: 0; top: 0; height: 52px; display: flex; align-items: center; gap: 9px; padding: 0 18px; border-bottom: 1px solid var(--line); background: #fafbfa; font-size: 17px; color: var(--muted); font-weight: 600; z-index: 5; }
-      .pbar b { width: 12px; height: 12px; border-radius: 50%; background: #dce1de; }
-      .pbar .t { margin-left: 10px; display: flex; align-items: center; gap: 8px; }
-      .pbar .t img { width: 20px; }
-      .note { position: absolute; top: 152px; font-size: 15px; font-weight: 600; padding: 5px 11px; border-radius: 999px; background: #eef1ef; color: var(--muted); z-index: 6; }
-      .note.real { background: #def3e6; color: #17703d; }
-      .vp { position: absolute; top: 192px; height: 827px; overflow: hidden; }
-      .vpl { left: 65px; width: 778px; border-radius: 0 0 20px 20px; }
-      .vpr { left: 873px; width: 982px; border-radius: 0 0 20px 20px; }
-      .vp img.shot { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+      /* one full-width window: either the Claude chat or the WiseFunnel dashboard */
+      .win { position: absolute; left: 64px; top: 140px; width: 1792px; height: 880px; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 30px 70px rgba(15,21,19,.14); overflow: hidden; transform-origin: 0 0; }
+      .wbar { position: absolute; left: 0; right: 0; top: 0; height: 52px; display: flex; align-items: center; gap: 9px; padding: 0 18px; border-bottom: 1px solid var(--line); background: #fafbfa; font-size: 18px; color: var(--muted); font-weight: 600; z-index: 5; }
+      .wbar b { width: 12px; height: 12px; border-radius: 50%; background: #dce1de; }
+      .wbar .t { margin-left: 10px; display: flex; align-items: center; gap: 9px; color: var(--ink-2); }
+      .wbar .t img { width: 22px; }
+      .wbar .tag { margin-left: auto; font-size: 15px; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: #eef1ef; color: var(--muted); }
+      .wbar .tag.real { background: #def3e6; color: #17703d; }
+      .wvp { position: absolute; left: 0; top: 52px; width: 1792px; height: 828px; overflow: hidden; }
+      .wvp img.shot { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+      .col { position: absolute; left: 446px; top: 0; width: 900px; }
+      .col img { width: 900px; display: block; }
+      .ubub { position: absolute; right: 446px; bottom: 34px; background: #f0efeb; border-radius: 18px; padding: 16px 22px; font-size: 26px; opacity: 0; }
 
       /* recreated Claude chat */
-      .chat { position: absolute; inset: 0; padding: 26px 34px; display: flex; flex-direction: column; gap: 18px; font-size: 21px; }
-      .u { align-self: flex-end; max-width: 86%; background: #f0efeb; border-radius: 16px; padding: 13px 18px; line-height: 1.4; opacity: 0; }
-      .a { font-family: Georgia, "Times New Roman", serif; font-size: 21px; line-height: 1.45; color: #2b2b2b; opacity: 0; }
-      .tool { font-size: 16px; color: var(--muted); display: flex; align-items: center; gap: 8px; opacity: 0; }
-      .tool img { width: 18px; }
-      .tool code { font-family: inherit; }
-      .wcard { border: 1px solid #e4e6e5; border-radius: 14px; padding: 18px 20px; position: relative; opacity: 0; background: #fff; }
-      .wcard::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 3px; border-radius: 14px 14px 0 0; background: linear-gradient(90deg, var(--orange), rgba(255,106,19,.15)); }
-      .wh { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--muted); }
-      .wh img { width: 18px; } .wh b { color: var(--orange); font-weight: 700; }
-      .done { margin-left: auto; background: #def3e6; color: #17703d; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
-      .wt { font-size: 22px; font-weight: 700; margin: 10px 0 12px; letter-spacing: -.01em; }
-      .it { display: flex; align-items: flex-start; gap: 12px; padding: 7px 0; opacity: 0; }
-      .it .ic { width: 26px; height: 26px; border-radius: 7px; background: var(--orange); color: #fff; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none; }
-      .it .tx { flex: 1; font-size: 18px; font-weight: 650; }
-      .it .tx small { display: block; font-size: 15px; color: var(--muted); font-weight: 500; margin-top: 2px; }
-      .it .ck { width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex: none; margin-top: 2px; }
-      .it .pr { font-family: "Geist Mono", monospace; font-size: 17px; color: var(--orange-ink); font-weight: 600; }
-      .sum { margin-top: 10px; padding: 12px 14px; border-radius: 10px; background: #f4f5f4; display: flex; justify-content: space-between; font-size: 18px; font-weight: 700; opacity: 0; }
+      .chat { position: absolute; left: 446px; width: 900px; top: 34px; display: flex; flex-direction: column; gap: 20px; font-size: 25px; }
+      .u { align-self: flex-end; max-width: 86%; background: #f0efeb; border-radius: 18px; padding: 15px 20px; line-height: 1.4; opacity: 0; }
+      .tool { font-size: 18px; color: var(--muted); display: flex; align-items: center; gap: 8px; opacity: 0; }
+      .tool img { width: 20px; }
+      .wcard { border: 1px solid #e4e6e5; border-radius: 16px; padding: 22px 24px; position: relative; opacity: 0; background: #fff; }
+      .wcard::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 3px; border-radius: 16px 16px 0 0; background: linear-gradient(90deg, var(--orange), rgba(255,106,19,.15)); }
+      .wh { display: flex; align-items: center; gap: 8px; font-size: 17px; color: var(--muted); }
+      .wh img { width: 20px; } .wh b { color: var(--orange); font-weight: 700; }
+      .done { margin-left: auto; background: #def3e6; color: #17703d; font-size: 14px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+      .wt { font-size: 27px; font-weight: 700; margin: 12px 0 14px; letter-spacing: -.01em; }
+      .it { display: flex; align-items: flex-start; gap: 14px; padding: 8px 0; opacity: 0; }
+      .it .ic { width: 30px; height: 30px; border-radius: 8px; background: var(--orange); color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex: none; }
+      .it .tx { flex: 1; font-size: 21px; font-weight: 650; }
+      .it .tx small { display: block; font-size: 17px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+      .it .ck { width: 24px; height: 24px; border-radius: 50%; background: var(--green); color: #fff; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none; margin-top: 3px; }
+      .it .pr { font-family: "Geist Mono", monospace; font-size: 20px; color: var(--orange-ink); font-weight: 600; }
+      .sum { margin-top: 12px; padding: 14px 16px; border-radius: 12px; background: #f4f5f4; display: flex; justify-content: space-between; font-size: 21px; font-weight: 700; opacity: 0; }
       .sum span { color: var(--orange-ink); }
 
-      /* real chat crops */
-      .crop { position: absolute; left: 0; top: 0; width: 778px; }
-
-      /* overlays on the dashboard */
       .hl { position: absolute; border: 4px solid var(--orange); border-radius: 14px; box-shadow: 0 0 0 9999px rgba(15,21,19,.28); opacity: 0; }
-      .wait { position: absolute; left: 0; right: 0; bottom: 0; top: 360px; background: rgba(255,255,255,.96); display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 24px; font-weight: 600; color: var(--muted); }
-      .wait i { width: 14px; height: 14px; border-radius: 50%; background: var(--orange); }
-      .yes { position: absolute; right: 30px; bottom: 30px; background: var(--ink); color: #fff; font-size: 22px; padding: 13px 20px; border-radius: 16px; opacity: 0; z-index: 7; }
-      .toast { position: absolute; left: 30px; bottom: 30px; background: var(--ink); color: #fff; font-size: 21px; font-weight: 600; padding: 14px 20px; border-radius: 14px; opacity: 0; display: flex; gap: 10px; align-items: center; }
+      .toast { position: absolute; left: 30px; bottom: 30px; background: var(--ink); color: #fff; font-size: 24px; font-weight: 600; padding: 16px 22px; border-radius: 14px; opacity: 0; display: flex; gap: 10px; align-items: center; }
       .toast b { color: #4ad384; }
 
-      /* full-screen moments */
+      /* the site in a browser */
+      .sbar { position: absolute; left: 0; right: 0; top: 0; height: 44px; background: #f4f5f4; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; padding: 0 16px; z-index: 5; }
+      .sbar b { width: 12px; height: 12px; border-radius: 50%; background: #dce1de; }
+      .url { position: absolute; left: 50%; transform: translateX(-50%); top: 8px; height: 28px; width: 560px; border-radius: 8px; background: #fff; border: 1px solid var(--line); }
+      .url span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--ink-2); font-family: "Geist Mono", monospace; opacity: 0; }
+      .sbar .tag { margin-left: auto; font-size: 14px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #eef1ef; color: var(--muted); }
+      .svp { position: absolute; left: 0; top: 44px; width: 1792px; height: 836px; overflow: hidden; }
+      .svp img { position: absolute; left: 0; top: 0; width: 1792px; height: 836px; opacity: 0; }
+      .ring { position: absolute; left: 776px; top: 4px; width: 240px; height: 70px; border: 4px solid var(--orange); border-radius: 14px; opacity: 0; z-index: 4; }
+      .chips { position: absolute; right: 30px; bottom: 30px; display: flex; gap: 10px; z-index: 6; }
+      .chips span { background: var(--ink); color: #fff; font-size: 22px; font-weight: 650; padding: 12px 18px; border-radius: 14px; opacity: 0; }
+      .chips span b { color: #4ad384; margin-right: 6px; }
+
+      /* recreated pipeline */
+      .ppcam { position: absolute; left: 0; top: 0; width: 1792px; height: 828px; transform-origin: 0 0; background: #f6f7f6; }
+      .pt { position: absolute; left: 28px; top: 20px; font-size: 34px; font-weight: 700; letter-spacing: -.02em; }
+      .pt small { display: block; font-size: 17px; color: var(--muted); font-weight: 500; letter-spacing: 0; margin-top: 2px; }
+      .ps { position: absolute; top: 86px; height: 140px; background: #fff; border: 1px solid #e3e6e4; border-radius: 14px; padding: 16px 20px; }
+      .ps h5 { font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 650; }
+      .ps .pv { font-size: 44px; font-weight: 700; letter-spacing: -.03em; margin-top: 6px; font-family: "Geist Mono", monospace; }
+      .ps .pv small { font-size: 18px; color: var(--muted); font-family: "Geist", sans-serif; letter-spacing: 0; }
+      .ps .pv.o { color: var(--orange); } .ps .pv.g { color: var(--green); } .ps .pv.w { color: #fff; }
+      .ps p { font-size: 15px; color: var(--muted); margin-top: 2px; }
+      .ps.dark { background: #0f1513; border-color: #0f1513; color: #fff; }
+      .ps.dark h5 { color: #aab3af; }
+      .prow { display: flex; gap: 46px; margin-top: 8px; }
+      .prow small { font-size: 14px; color: #aab3af; }
+      .prow .pv { margin-top: 0; }
+      .pcol { position: absolute; top: 236px; width: 279px; height: 584px; background: #eceeed; border-radius: 14px; }
+      .pcol:last-of-type { background: #e3f3e9; }
+      .ph { display: flex; align-items: center; gap: 9px; padding: 14px 14px; font-size: 18px; font-weight: 700; }
+      .ph i { width: 9px; height: 9px; border-radius: 50%; }
+      .ph em { margin-left: auto; font-style: normal; font-size: 14px; background: #fff; border-radius: 999px; padding: 2px 10px; font-family: "Geist Mono", monospace; }
+      .pc { position: absolute; width: 255px; height: 84px; background: #fff; border: 1px solid #e3e6e4; border-radius: 12px; padding: 10px 12px; }
+      .pc b { display: block; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .pc i { display: inline-block; font-style: normal; font-size: 12px; background: #eef1ef; border-radius: 999px; padding: 1px 8px; margin-top: 4px; color: var(--ink-2); }
+      .pc span { display: block; font-family: "Geist Mono", monospace; font-size: 14px; margin-top: 4px; }
+      #pp-extra { font-size: 15px; color: #cfd6d3; margin-top: 8px; opacity: 0; }
+      .ppchip { position: absolute; left: 30px; bottom: 30px; background: var(--ink); color: #fff; font-size: 24px; font-weight: 600; padding: 16px 22px; border-radius: 14px; opacity: 0; z-index: 30; }
+      .ppchip b { color: #4ad384; }
+
+      .term { position: absolute; inset: 0; background: #0f1513; color: #e8ecea; font-family: "Geist Mono", monospace; font-size: 30px; line-height: 1.75; padding: 44px 60px; }
+      .term .ln { opacity: 0; white-space: pre; }
+      .term .c { color: #fff; } .term .c::before { content: "$ "; color: var(--orange); }
+      .ok { color: #4ad384; } .dim { color: #7d8a84; }
+
+      /* opening composer */
+      .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
       .greet { display: flex; align-items: center; gap: 18px; font-family: Georgia, "Times New Roman", serif; font-size: 52px; color: #2b2b2b; margin-bottom: 40px; }
       .greet img { width: 56px; }
       .composer { width: 1360px; background: #fff; border: 1px solid #dcdcd6; border-radius: 30px; box-shadow: 0 24px 60px rgba(15,21,19,.10); padding: 34px 38px 24px; text-align: left; }
@@ -80,56 +116,21 @@
       .crow { display: flex; align-items: center; gap: 18px; margin-top: 10px; color: #7a7a74; font-size: 26px; }
       .cplus { font-size: 38px; } .cmodel { margin-left: auto; }
       .csend { width: 54px; height: 54px; border-radius: 14px; background: #d97757; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 700; }
-      .site { position: absolute; left: 64px; top: 140px; width: 1792px; height: 880px; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 30px 70px rgba(15,21,19,.18); overflow: hidden; transform-origin: 0 0; }
-      .sbar { position: absolute; left: 0; right: 0; top: 0; height: 44px; background: #f4f5f4; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; padding: 0 16px; z-index: 5; }
-      .sbar b { width: 12px; height: 12px; border-radius: 50%; background: #dce1de; }
-      .url { position: absolute; left: 50%; transform: translateX(-50%); top: 8px; height: 28px; min-width: 520px; border-radius: 8px; background: #fff; border: 1px solid var(--line); }
-      .url span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--ink-2); font-family: "Geist Mono", monospace; opacity: 0; }
-      .sbar .tag { margin-left: auto; font-size: 14px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #eef1ef; color: var(--muted); }
-      .svp { position: absolute; left: 0; top: 44px; width: 1792px; height: 836px; overflow: hidden; }
-      .svp img { position: absolute; left: 0; width: 1792px; }
-      .svp .hdr { top: 0; height: 85px; opacity: 0; z-index: 3; }
-      .svp .pg { top: 85px; opacity: 0; }
-      #strip { top: 85px; }
-      .ring { position: absolute; left: 782px; top: 6px; width: 236px; height: 72px; border: 4px solid var(--orange); border-radius: 14px; opacity: 0; z-index: 4; }
-      .chips { position: absolute; right: 30px; bottom: 30px; display: flex; gap: 10px; z-index: 6; }
-      .chips span { background: var(--ink); color: #fff; font-size: 22px; font-weight: 650; padding: 12px 18px; border-radius: 14px; opacity: 0; }
-      .chips span b { color: #4ad384; margin-right: 6px; }
-      .money3 { display: flex; gap: 30px; margin-top: 46px; }
-      .money3 .mc { min-width: 0; width: 520px; padding: 36px 40px; }
-      .money3 .v { font-size: 116px; }
-      .money3 .v small { font-size: 40px; }
-      .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+
       .logos { display: flex; align-items: center; gap: 30px; }
-      .logos img { width: 96px; }
       .logos .plus { font-size: 56px; color: var(--muted); font-weight: 300; }
-      .claude { width: 96px; height: 96px; border-radius: 22px; background: #d97757; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 64px; font-weight: 400; font-family: Georgia, serif; }
-      .title-big { font-size: 112px; font-weight: 750; letter-spacing: -.055em; line-height: 1; margin-top: 34px; }
+      .title-big { font-size: 96px; font-weight: 750; letter-spacing: -.055em; line-height: 1; margin-top: 26px; }
       .title-big em { font-style: normal; color: var(--orange); }
-      .sub { font-size: 36px; color: var(--ink-2); margin-top: 20px; letter-spacing: -.02em; }
-      .money { display: flex; gap: 40px; align-items: center; margin-top: 50px; }
-      .mc { background: #fff; border: 1px solid var(--line); border-radius: 28px; padding: 40px 54px; box-shadow: 0 30px 70px rgba(15,21,19,.12); min-width: 600px; opacity: 0; }
-      .mc h4 { font-size: 24px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
-      .mc .v { font-size: 150px; font-weight: 800; letter-spacing: -.06em; line-height: 1.05; margin-top: 10px; }
-      .mc .v.o { color: var(--orange); }
-      .mc .v small { font-size: 52px; color: var(--ink-2); letter-spacing: -.03em; font-weight: 650; }
-      .mc p { font-size: 22px; color: var(--muted); margin-top: 6px; }
-      .vs { font-size: 40px; font-weight: 700; color: var(--muted); opacity: 0; }
-      .fine2 { font-size: 20px; color: var(--muted); margin-top: 34px; opacity: 0; }
-      .term { position: absolute; inset: 0; background: var(--term); color: #e8ecea; font-family: "Geist Mono", monospace; font-size: 22px; line-height: 1.7; padding: 30px 34px; }
-      .term .ln { opacity: 0; white-space: pre; }
-      .term .c { color: #fff; } .term .c::before { content: "$ "; color: var(--orange); }
-      .ok { color: #4ad384; } .dim { color: #7d8a84; }
       .repo { margin-top: 44px; display: inline-flex; align-items: center; gap: 22px; padding: 22px 34px; background: var(--ink); color: #fff; border-radius: 18px; font-family: "Geist Mono", monospace; font-size: 36px; }
       .star { padding: 10px 20px; border-radius: 12px; background: var(--orange); color: var(--ink); font-family: "Geist", sans-serif; font-size: 28px; font-weight: 700; }
       .fine { margin-top: 30px; font-size: 26px; color: var(--muted); } .fine b { color: var(--ink); }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="66" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="69.5" data-width="1920" data-height="1080">
       <div class="bg"></div>
 
-      <!-- 1 · hook -->
+      <!-- 0 · the prompt, typed in Claude -->
       <section id="s1" class="clip" data-start="0" data-duration="4.6" data-track-index="1">
         <div class="center" id="s1-in">
           <div class="greet"><img src="assets/claude-mark.svg" alt="" />What should we work on?</div>
@@ -140,210 +141,237 @@
         </div>
       </section>
 
-      <!-- persistent frame for the split screen (4 → 45, 45 → 59 handled per scene) -->
-      <div id="frame" class="clip" data-start="3.7" data-duration="56.8" data-track-index="2">
-        <div id="frame-in" style="position:absolute;inset:0">
-          <div class="panel" id="pl"><div class="pbar"><b></b><b></b><b></b><span class="t"><img src="assets/claude-mark.svg" alt="" /> Claude</span></div></div>
-          <div class="panel" id="pr"><div class="pbar"><b></b><b></b><b></b><span class="t"><img src="assets/wisefunnel-mark.png" alt="" /> WiseFunnel dashboard</span></div></div>
-        </div>
-      </div>
-      <div id="brand" class="clip" data-start="4" data-duration="56.5" data-track-index="3"><img src="assets/wisefunnel-mark.png" alt="" />WiseFunnel Agent</div>
+      <div id="brand" class="clip" data-start="4" data-duration="60.2" data-track-index="3"><img src="assets/wisefunnel-mark.png" alt="" />WiseFunnel Agent</div>
 
-      <!-- 2 · find -->
-      <section id="s2" class="clip" data-start="3.7" data-duration="9.3" data-track-index="4">
-        <div id="s2-in" style="position:absolute;inset:0">
-          <div class="cap"><span class="n">01</span><h2>Find the <em>right businesses.</em></h2></div>
-          <span class="note real" style="left:640px">Real chat</span>
-          <span class="note real" style="left:1640px">Real app · names blurred</span>
-          <div class="vp vpl"><img class="crop" id="s2-chat" src="assets/app/chat-estimate.png" alt="" /><div class="yes" id="s2-yes">Yes, run it.</div></div>
-          <div class="vp vpr">
-            <img class="shot" id="s2-img" src="assets/app/prospect.png" style="width:1568px" alt="" />
-            <div class="wait" id="s2-wait"><i></i>Waiting for your OK</div>
-            <div class="toast" id="s2-toast"><b>✓</b> Saved to your Pipeline</div>
+      <!-- 1 · chat: the estimate -->
+      <section id="c1" class="clip" data-start="3.7" data-duration="6.3" data-track-index="4">
+        <div class="cap"><span class="n">01</span><h2>Ask Claude to <em>find the right businesses.</em></h2></div>
+        <div class="win">
+          <div class="wbar"><b></b><b></b><b></b><span class="t"><img src="assets/claude-mark.svg" alt="" />Claude</span><span class="tag real">Real chat</span></div>
+          <div class="wvp"><div class="col"><img id="c1-img" src="assets/app/chat-estimate.png" alt="" /></div><div class="ubub" id="c1-yes">Yes, run it.</div></div>
+        </div>
+      </section>
+
+      <!-- 1 · dashboard: the businesses it found -->
+      <section id="d1" class="clip" data-start="9.4" data-duration="5.2" data-track-index="5">
+        <div class="cap"><span class="n">01</span><h2>Found, scored, <em>saved.</em></h2></div>
+        <div class="win">
+          <div class="wbar"><b></b><b></b><b></b><span class="t"><img src="assets/wisefunnel-mark.png" alt="" />WiseFunnel dashboard · Prospect</span><span class="tag real">Real app · names blurred</span></div>
+          <div class="wvp">
+            <img class="shot" id="d1-img" src="assets/app/prospect.png" style="width:1568px" alt="" />
+            <div class="hl" id="d1-hl1" style="left:405px;top:0;width:240px;height:828px"></div>
+            <div class="hl" id="d1-hl2" style="left:600px;top:118px;width:590px;height:82px"></div>
+            <div class="toast" id="d1-toast"><b>✓</b> 20 businesses saved to your pipeline</div>
           </div>
         </div>
       </section>
 
-      <!-- 3 · build -->
-      <section id="s3" class="clip" data-start="13" data-duration="3.2" data-track-index="4">
-        <div id="s3-in" style="position:absolute;inset:0">
-          <div class="cap"><span class="n">02</span><h2>Build the site <em>before you pitch.</em></h2></div>
-          <span class="note real" style="left:640px">Real chat</span>
-          <span class="note real" style="left:1640px">Real app · names blurred</span>
-          <div class="vp vpl"><img class="crop" id="s3-chat" src="assets/app/chat-templates.png" alt="" /></div>
-          <div class="vp vpr">
-            <img class="shot" id="s3-img2" src="assets/app/templates-2.png" style="width:1568px" alt="" />
-            <div class="hl" id="s3-hl" style="left:336px;top:243px;width:310px;height:338px"></div>
+      <!-- 2 · chat: the templates -->
+      <section id="c2" class="clip" data-start="14.0" data-duration="3.6" data-track-index="4">
+        <div class="cap"><span class="n">02</span><h2>Build the site <em>before you pitch.</em></h2></div>
+        <div class="win">
+          <div class="wbar"><b></b><b></b><b></b><span class="t"><img src="assets/claude-mark.svg" alt="" />Claude</span><span class="tag real">Real chat</span></div>
+          <div class="wvp"><div class="col"><img id="c2-img" src="assets/app/chat-templates.png" alt="" /></div></div>
+        </div>
+      </section>
+
+      <!-- 2 · dashboard: the gallery, then into the Car Detailing template -->
+      <section id="d2" class="clip" data-start="17.0" data-duration="2.8" data-track-index="5">
+        <div class="cap"><span class="n">02</span><h2>Pick a template. <em>Car Detailing Film.</em></h2></div>
+        <div class="win">
+          <div class="wbar"><b></b><b></b><b></b><span class="t"><img src="assets/wisefunnel-mark.png" alt="" />WiseFunnel dashboard · Templates</span><span class="tag real">Real app</span></div>
+          <div class="wvp">
+            <img class="shot" id="d2-img" src="assets/app/templates-2.png" style="width:1568px" alt="" />
+            <div class="hl" id="d2-hl" style="left:662px;top:158px;width:466px;height:507px"></div>
           </div>
         </div>
       </section>
 
-      <!-- 3b · inside the template, then the same site for other clients -->
-      <section id="s3b" class="clip" data-start="15.6" data-duration="11.4" data-track-index="6">
-        <div id="s3b-in" style="position:absolute;inset:0">
-          <div class="cap" id="s3b-c1"><span class="n">02</span><h2>Open the template. <em>A real website.</em></h2></div>
-          <div class="cap" id="s3b-c2" style="opacity:0"><span class="n">03</span><h2>Same site. <em>A new client in seconds.</em></h2></div>
-          <div class="site" id="site">
-            <div class="sbar"><b></b><b></b><b></b>
-              <div class="url"><span id="u-a" style="opacity:1">wiseform.io/s/gloss-lab-detailing</span><span id="u-b">wiseform.io/s/northshine-auto-spa</span><span id="u-c">wiseform.io/s/apex-ceramic-co</span><span id="u-a2">wiseform.io/s/gloss-lab-detailing</span><span id="u-b2">wiseform.io/s/northshine-auto-spa</span></div>
-              <span class="tag">Car Detailing Film template · sample businesses</span></div>
-            <div class="svp">
-              <img id="strip" src="assets/tpl/strip.jpg" alt="" />
-              <img class="pg" id="hero-b" src="assets/tpl/hero-b.jpg" alt="" />
-              <img class="pg" id="hero-c" src="assets/tpl/hero-c.jpg" alt="" />
-              <img class="pg" id="rev-c" src="assets/tpl/rev-c.jpg" alt="" />
-              <img class="pg" id="rev-a" src="assets/tpl/rev-a.jpg" alt="" />
-              <img class="pg" id="rev-b" src="assets/tpl/rev-b.jpg" alt="" />
-              <img class="hdr" id="h-a" src="assets/tpl/hdr-a.png" style="opacity:1" alt="" />
-              <img class="hdr" id="h-b" src="assets/tpl/hdr-b.png" alt="" />
-              <img class="hdr" id="h-c" src="assets/tpl/hdr-c.png" alt="" />
-              <img class="hdr" id="h-a2" src="assets/tpl/hdr-a.png" alt="" />
-              <img class="hdr" id="h-b2" src="assets/tpl/hdr-b.png" alt="" />
-              <div class="ring" id="ring"></div>
-              <div class="chips"><span id="ch1"><b>✓</b>Logo</span><span id="ch2"><b>✓</b>Hero photo</span><span id="ch3"><b>✓</b>Reviews</span></div>
-            </div>
+      <!-- 2–3 · the site itself: real scroll, then the same site for other shops -->
+      <section id="st" class="clip" data-start="19.2" data-duration="12.4" data-track-index="6">
+        <div class="cap" id="st-c1"><span class="n">02</span><h2>Open it. <em>A real, moving website.</em></h2></div>
+        <div class="cap" id="st-c2" style="opacity:0"><span class="n">03</span><h2>Same site. <em>A new client in seconds.</em></h2></div>
+        <div class="win" id="st-win" style="border-radius:20px">
+          <div class="sbar"><b></b><b></b><b></b>
+            <div class="url"><span id="u-a" style="opacity:1">wiseform.io/s/gloss-lab-detailing</span><span id="u-b">wiseform.io/s/northshine-auto-spa</span><span id="u-c">wiseform.io/s/apex-ceramic-co</span><span id="u-b2">wiseform.io/s/northshine-auto-spa</span></div>
+            <span class="tag">Car Detailing Film template · sample businesses</span></div>
+          <div class="svp">
+            <img id="i-ahero" src="assets/tpl/a-hero.jpg" style="opacity:1" alt="" />
+            <img id="i-arev" src="assets/tpl/a-rev.jpg" alt="" />
+            <img id="i-brev" src="assets/tpl/b-rev.jpg" alt="" />
+            <img id="i-crev" src="assets/tpl/c-rev.jpg" alt="" />
+            <img id="i-chero" src="assets/tpl/c-hero.jpg" alt="" />
+            <img id="i-bhero" src="assets/tpl/b-hero.jpg" alt="" />
+            <div class="ring" id="ring"></div>
+            <div class="chips"><span id="ch1"><b>✓</b>Logo</span><span id="ch2"><b>✓</b>Reviews</span><span id="ch3"><b>✓</b>Hero photo</span></div>
+          </div>
+        </div>
+      </section>
+      <video id="v-scroll" class="clip" src="assets/tpl/scroll.mp4" data-start="19.8" data-duration="7" data-track-index="7" muted playsinline style="left:65px;top:185px;width:1792px;height:836px;right:auto;bottom:auto;border-radius:0 0 20px 20px"></video>
+
+      <!-- 4 · pipeline: every site sold goes to Won -->
+      <section id="pp" class="clip" data-start="31.0" data-duration="9.0" data-track-index="4">
+        <div class="cap"><span class="n">04</span><h2>Every site sold: <em>$1,500 up front.</em></h2></div>
+        <div class="win">
+          <div class="wbar"><b></b><b></b><b></b><span class="t"><img src="assets/wisefunnel-mark.png" alt="" />WiseFunnel dashboard · My pipeline</span><span class="tag">Recreated · sample data · example prices</span></div>
+          <div class="wvp">
+            <div id="pp-cam" class="ppcam">
+  <div class="pt">My pipeline<small>Every deal, from first email to signed.</small></div>
+  <div class="ps" style="left:28px;width:400px"><h5>Open deals</h5><div class="pv" id="pp-open">14</div><p>$21,000 + $1,386/mo in play</p></div>
+  <div class="ps dark" id="pp-revcard" style="left:444px;width:560px"><h5>Revenue from contracts</h5><div class="prow"><div><small>This month</small><div class="pv o" id="pp-rev">$0</div></div><div><small>Monthly</small><div class="pv w" id="pp-mo">$0/mo</div></div></div></div>
+  <div class="ps" style="left:1020px;width:360px"><h5 style="color:#c0392b">Overdue follow-ups</h5><div class="pv">0</div><p>Nothing late</p></div>
+  <div class="ps" style="left:1396px;width:368px"><h5>Won</h5><div class="pv g"><span id="pp-won">0</span><small> clients</small></div></div>
+  <div class="pcol" style="left:28px"><div class="ph"><i style="background:#9aa39f"></i>New<em id="pp-c0">3</em></div></div><div class="pcol" style="left:321px"><div class="ph"><i style="background:#ff6a13"></i>Contacted<em id="pp-c1">3</em></div></div><div class="pcol" style="left:614px"><div class="ph"><i style="background:#ff6a13"></i>Replied<em id="pp-c2">2</em></div></div><div class="pcol" style="left:907px"><div class="ph"><i style="background:#ff6a13"></i>Meeting<em id="pp-c3">3</em></div></div><div class="pcol" style="left:1200px"><div class="ph"><i style="background:#ff6a13"></i>Proposal<em id="pp-c4">3</em></div></div><div class="pcol" style="left:1493px"><div class="ph"><i style="background:#1f9d55"></i>Won<em id="pp-wc">0</em></div></div>
+  <div class="pc" style="left:40px;top:288px"><b>Bright Bay Detailing</b><i>Website</i><span>$1,500 + $99/mo</span></div><div class="pc" style="left:40px;top:382px"><b>Shine Society</b><i>Website</i><span>$1,500 + $99/mo</span></div><div class="pc" style="left:40px;top:476px"><b>Coastline Car Care</b><i>Website</i><span>$1,500 + $99/mo</span></div><div class="pc" style="left:333px;top:288px"><b>Summit Detail Co.</b><i>Website</i><span>$1,500 + $99/mo</span></div><div class="pc mv" id="pc0" style="left:333px;top:382px;z-index:10"><b>Gloss Lab Detailing</b><i>Website</i><span>$1,500 + $99/mo</span></div><div class="pc mv" id="pc1" style="left:626px;top:288px;z-index:11"><b>Northshine Auto Spa</b><i>Website</i><span>$1,500 + $99/mo</span></div><div class="pc mv" id="pc2" style="left:919px;top:288px;z-index:12"><b>Apex Ceramic Co.</b><i>Website</i><span>$1,500 + $99/mo</span></div><div class="pc mv" id="pc3" style="left:1212px;top:288px;z-index:13"><b>Mirror Finish Mobile</b><i>Website</i><span>$1,500 + $99/mo</span></div><div class="pc mv" id="pc4" style="left:333px;top:476px;z-index:14"><b>Torque & Shine</b><i>Website</i><span>$1,500 + $99/mo</span></div><div class="pc mv" id="pc5" style="left:919px;top:382px;z-index:15"><b>Clearcoat Studio</b><i>Website</i><span>$1,500 + $99/mo</span></div><div class="pc mv" id="pc6" style="left:1212px;top:382px;z-index:16"><b>Prime Gloss Detailing</b><i>Website</i><span>$1,500 + $99/mo</span></div><div class="pc mv" id="pc7" style="left:626px;top:382px;z-index:17"><b>Oak Ridge Auto Spa</b><i>Website</i><span>$1,500 + $99/mo</span></div><div class="pc mv" id="pc8" style="left:919px;top:476px;z-index:18"><b>Revive Auto Care</b><i>Website</i><span>$1,500 + $99/mo</span></div><div class="pc mv" id="pc9" style="left:1212px;top:476px;z-index:19"><b>Lakeshore Ceramic</b><i>Website</i><span>$1,500 + $99/mo</span></div>
+</div>
+            <div class="ppchip" id="pp-chip">10 sites sold: <b>$15,000</b> up front + <b>$990/mo</b> · they cost $2.50 to make</div>
           </div>
         </div>
       </section>
 
-      <!-- 4 · reach out -->
-      <section id="s4" class="clip" data-start="33" data-duration="8" data-track-index="4">
-        <div id="s4-in" style="position:absolute;inset:0">
-          <div class="cap"><span class="n">05</span><h2>Email, text and AI calls. <em>On autopilot.</em></h2></div>
-          <span class="note" style="left:560px">Recreated · sample data</span>
-          <span class="note real" style="left:1640px">Real app · names blurred</span>
-          <div class="vp vpl"><div class="chat">
-            <div class="u" id="s4-u">Put them in a sequence: email, text and an AI call. Start Monday.</div>
-            <div class="tool" id="s4-tool"><img src="assets/wisefunnel-mark.png" alt="" />Wisefunnel · <code>wisefunnel_enroll_in_sequence</code></div>
-            <div class="wcard" id="s4-card">
+      <!-- 5 · chat: the sequence -->
+      <section id="c3" class="clip" data-start="39.4" data-duration="4.0" data-track-index="5">
+        <div class="cap"><span class="n">05</span><h2>Email, text and AI calls. <em>On autopilot.</em></h2></div>
+        <div class="win">
+          <div class="wbar"><b></b><b></b><b></b><span class="t"><img src="assets/claude-mark.svg" alt="" />Claude</span><span class="tag">Recreated · sample data</span></div>
+          <div class="wvp"><div class="chat">
+            <div class="u" id="c3-u">Put them in a sequence: email, text and an AI call. Start Monday.</div>
+            <div class="tool" id="c3-tool"><img src="assets/wisefunnel-mark.png" alt="" />Wisefunnel · wisefunnel_enroll_in_sequence</div>
+            <div class="wcard" id="c3-card">
               <div class="wh"><img src="assets/wisefunnel-mark.png" alt="" /><b>WiseFunnel</b> · Sequences <span class="done">Done</span></div>
               <div class="wt">18 businesses enrolled in Cold outreach</div>
-              <div class="it s4-i"><span class="ic">✉</span><span class="tx">Day 0 · Email<small>"We already built your new site"</small></span><span class="ck">✓</span></div>
-              <div class="it s4-i"><span class="ic">☏</span><span class="tx">Day 1 · AI call<small>Leo calls, says he's an AI, books a time</small></span><span class="ck">✓</span></div>
-              <div class="it s4-i"><span class="ic">✆</span><span class="tx">Day 2 · Text<small>Short link to their site</small></span><span class="ck">✓</span></div>
-              <div class="it s4-i"><span class="ic">✉</span><span class="tx">Day 5 and 12 · Emails<small>Stops the moment they reply</small></span><span class="ck">✓</span></div>
+              <div class="it c3-i"><span class="ic">✉</span><span class="tx">Day 0 · Email<small>"We already built your new site"</small></span><span class="ck">✓</span></div>
+              <div class="it c3-i"><span class="ic">☏</span><span class="tx">Day 1 · AI call<small>Leo calls, says he's an AI, books a time</small></span><span class="ck">✓</span></div>
+              <div class="it c3-i"><span class="ic">✆</span><span class="tx">Day 2 · Text<small>Short link to their site</small></span><span class="ck">✓</span></div>
+              <div class="it c3-i"><span class="ic">✉</span><span class="tx">Day 5 and 12 · Emails<small>Stops the moment they reply</small></span><span class="ck">✓</span></div>
             </div>
           </div></div>
-          <div class="vp vpr">
-            <img class="shot" id="s4-img" src="assets/app/sequence-editor.png" style="width:1568px" alt="" />
-            <img class="shot" id="s4-img2" src="assets/app/sequences.png" style="width:1568px;opacity:0" alt="" />
-            <div class="hl" id="s4-hl" style="left:596px;top:44px;width:330px;height:38px"></div>
+        </div>
+      </section>
+
+      <!-- 5 · dashboard: the sequence running -->
+      <section id="d3" class="clip" data-start="42.8" data-duration="4.6" data-track-index="4">
+        <div class="cap"><span class="n">05</span><h2>The sequence <em>runs itself.</em></h2></div>
+        <div class="win">
+          <div class="wbar"><b></b><b></b><b></b><span class="t"><img src="assets/wisefunnel-mark.png" alt="" />WiseFunnel dashboard · Sequences</span><span class="tag real">Real app · names blurred</span></div>
+          <div class="wvp">
+            <img class="shot" id="d3-img" src="assets/app/sequence-editor.png" style="width:1568px" alt="" />
+            <img class="shot" id="d3-img2" src="assets/app/sequences.png" style="width:1568px;opacity:0" alt="" />
+            <div class="hl" id="d3-hl" style="left:1066px;top:88px;width:610px;height:76px"></div>
           </div>
         </div>
       </section>
 
-      <!-- 5 · replies -->
-      <section id="s5" class="clip" data-start="41" data-duration="7" data-track-index="4">
-        <div id="s5-in" style="position:absolute;inset:0">
-          <div class="cap"><span class="n">06</span><h2>They answer. <em>Meeting booked.</em></h2></div>
-          <span class="note" style="left:560px">Recreated · sample data</span>
-          <span class="note real" style="left:1640px">Real app · names blurred</span>
-          <div class="vp vpl"><div class="chat">
-            <div class="u" id="s5-u">Who answered?</div>
-            <div class="tool" id="s5-tool"><img src="assets/wisefunnel-mark.png" alt="" />Wisefunnel · <code>wisefunnel_list_ai_calls</code></div>
-            <div class="wcard" id="s5-card">
+      <!-- 6 · chat: replies -->
+      <section id="c4" class="clip" data-start="46.8" data-duration="3.6" data-track-index="5">
+        <div class="cap"><span class="n">06</span><h2>They answer. <em>Meeting booked.</em></h2></div>
+        <div class="win">
+          <div class="wbar"><b></b><b></b><b></b><span class="t"><img src="assets/claude-mark.svg" alt="" />Claude</span><span class="tag">Recreated · sample data</span></div>
+          <div class="wvp"><div class="chat">
+            <div class="u" id="c4-u">Who answered?</div>
+            <div class="tool" id="c4-tool"><img src="assets/wisefunnel-mark.png" alt="" />Wisefunnel · wisefunnel_list_ai_calls</div>
+            <div class="wcard" id="c4-card">
               <div class="wh"><img src="assets/wisefunnel-mark.png" alt="" /><b>WiseFunnel</b> · Inbox and AI calls <span class="done">Done</span></div>
               <div class="wt">3 replies · 1 meeting booked</div>
-              <div class="it s5-i"><span class="ic">📅</span><span class="tx">Sample Roof Pros<small>"Tuesday at 10 works." Meeting booked</small></span><span class="ck">✓</span></div>
-              <div class="it s5-i"><span class="ic">✉</span><span class="tx">Sample Eaves Bros<small>"What would this cost?" Moved to Replied</small></span><span class="ck">✓</span></div>
-              <div class="it s5-i"><span class="ic">☏</span><span class="tx">Sample Roofing Co<small>Leo: "Call back Thursday." Follow-up set</small></span><span class="ck">✓</span></div>
+              <div class="it c4-i"><span class="ic">📅</span><span class="tx">Gloss Lab Detailing<small>"Tuesday at 10 works." Meeting booked</small></span><span class="ck">✓</span></div>
+              <div class="it c4-i"><span class="ic">✉</span><span class="tx">Northshine Auto Spa<small>"What would this cost?" Moved to Replied</small></span><span class="ck">✓</span></div>
+              <div class="it c4-i"><span class="ic">☏</span><span class="tx">Apex Ceramic Co.<small>Leo: "Call back Thursday." Follow-up set</small></span><span class="ck">✓</span></div>
             </div>
           </div></div>
-          <div class="vp vpr">
-            <img class="shot" id="s5-img" src="assets/app/calls.png" style="width:1568px" alt="" />
-          </div>
         </div>
       </section>
 
-      <!-- 6 · the math -->
-      <section id="s6" class="clip" data-start="27" data-duration="6" data-track-index="5">
-        <div id="s6-in" style="position:absolute;inset:0;background:var(--ground)">
-          <div class="bg"></div>
-          <div class="center">
-            <div class="cap" style="position:static"><span class="n">04</span><h2>The math <em>of one template.</em></h2></div>
-            <div class="money3">
-              <div class="mc" id="s6-a"><h4>Cost to make a site</h4><div class="v" id="s6-cost">$0.25</div><p>25 credits, ready in a minute</p></div>
-              <div class="mc" id="s6-b"><h4>Sold to</h4><div class="v"><span id="s6-n">10</span><small> clients</small></div><p>same site, one shop per town</p></div>
-              <div class="mc" id="s6-c"><h4>Monthly contracts</h4><div class="v o"><span id="s6-m">$990</span><small>/mo</small></div><p>10 × $99/mo, plus $15,000 in setup fees</p></div>
-            </div>
-            <p class="fine2" id="s6-f">Example prices. You set yours.</p>
-          </div>
+      <!-- 6 · dashboard: the AI callers -->
+      <section id="d4" class="clip" data-start="49.8" data-duration="4.2" data-track-index="4">
+        <div class="cap"><span class="n">06</span><h2>AI callers <em>on the phone for you.</em></h2></div>
+        <div class="win">
+          <div class="wbar"><b></b><b></b><b></b><span class="t"><img src="assets/wisefunnel-mark.png" alt="" />WiseFunnel dashboard · AI calls</span><span class="tag real">Real app · names blurred</span></div>
+          <div class="wvp"><img class="shot" id="d4-img" src="assets/app/calls.png" style="width:1568px" alt="" /></div>
         </div>
       </section>
 
-      <!-- 7 · grow -->
-      <section id="s7" class="clip" data-start="48" data-duration="7.5" data-track-index="4">
-        <div id="s7-in" style="position:absolute;inset:0">
-          <div class="cap"><span class="n">07</span><h2>One client. <em>Many services.</em></h2></div>
-          <span class="note" style="left:560px">Recreated · sample data</span>
-          <span class="note real" style="left:1640px">Real app · names blurred</span>
-          <div class="vp vpl"><div class="chat">
-            <div class="u" id="s7-u">Sample Roof Pros said yes to the website. What else can I sell them?</div>
-            <div class="tool" id="s7-tool"><img src="assets/wisefunnel-mark.png" alt="" />Wisefunnel · <code>wisefunnel_update_business</code></div>
-            <div class="wcard" id="s7-card">
+      <!-- 7 · chat: more services for the same client -->
+      <section id="c5" class="clip" data-start="53.4" data-duration="5.6" data-track-index="5">
+        <div class="cap"><span class="n">07</span><h2>One client. <em>Many services.</em></h2></div>
+        <div class="win">
+          <div class="wbar"><b></b><b></b><b></b><span class="t"><img src="assets/claude-mark.svg" alt="" />Claude</span><span class="tag">Recreated · sample data</span></div>
+          <div class="wvp"><div class="chat">
+            <div class="u" id="c5-u">Gloss Lab said yes to the website. What else can I sell them?</div>
+            <div class="tool" id="c5-tool"><img src="assets/wisefunnel-mark.png" alt="" />Wisefunnel · wisefunnel_get_business</div>
+            <div class="wcard" id="c5-card">
               <div class="wh"><img src="assets/wisefunnel-mark.png" alt="" /><b>WiseFunnel</b> · Pipeline <span class="done">Done</span></div>
               <div class="wt">Won · Website $1,500 + $99/mo</div>
-              <div class="it s7-i"><span class="ic">G</span><span class="tx">Google Ads management<small>No ads while rivals buy "roofer near me"</small></span><span class="pr">$500/mo</span></div>
-              <div class="it s7-i"><span class="ic">★</span><span class="tx">Google review growth<small>14 reviews, the top 3 have 150+</small></span><span class="pr">$199/mo</span></div>
-              <div class="it s7-i"><span class="ic">⌕</span><span class="tx">Local SEO<small>Google can't read their service area</small></span><span class="pr">$300/mo</span></div>
-              <div class="sum" id="s7-sum">If they say yes to all <span>$1,098/mo</span></div>
+              <div class="it c5-i"><span class="ic">G</span><span class="tx">Google Ads management<small>No ads while rivals buy "car detailing near me"</small></span><span class="pr">$500/mo</span></div>
+              <div class="it c5-i"><span class="ic">★</span><span class="tx">Google review growth<small>87 reviews, the top shop in town has 300+</small></span><span class="pr">$199/mo</span></div>
+              <div class="it c5-i"><span class="ic">⌕</span><span class="tx">Local SEO<small>Not on page one for "ceramic coating Waterloo"</small></span><span class="pr">$300/mo</span></div>
+              <div class="sum" id="c5-sum">If they say yes to all <span>$1,098/mo</span></div>
             </div>
           </div></div>
-          <div class="vp vpr">
-            <img class="shot" id="s7-img" src="assets/app/pipeline.png" style="width:1568px" alt="" />
-          </div>
         </div>
       </section>
 
       <!-- 8 · open source -->
-      <section id="s8" class="clip" data-start="55.5" data-duration="5" data-track-index="4">
-        <div id="s8-in" style="position:absolute;inset:0">
-          <div class="cap"><span class="n">08</span><h2>Prefer your own setup? <em>Free and open source.</em></h2></div>
-          <span class="note" style="left:560px">Claude Code · sample data</span>
-          <span class="note" style="left:1600px">wf dashboard · sample data</span>
-          <div class="vp vpl"><div class="term">
-            <div class="ln s8-l"><span class="c">npm i -g github:lecfmpp/wisefunnel-agent</span></div>
-            <div class="ln s8-l"><span class="c">wf find --niche roofer --city Kitchener</span></div>
-            <div class="ln s8-l"><span class="ok">✓</span> 18 businesses added</div>
-            <div class="ln s8-l"><span class="c">wf enroll all --min-fit 60</span></div>
-            <div class="ln s8-l"><span class="c">wf run</span></div>
-            <div class="ln s8-l"><span class="ok">✓</span> 6 emails  <span class="ok">✓</span> 3 AI calls  <span class="ok">✓</span> 2 texts</div>
-            <div class="ln s8-l"><span class="c">wf dashboard</span></div>
-            <div class="ln s8-l"><span class="dim">Your keys · your files · MIT</span></div>
+      <section id="os" class="clip" data-start="58.4" data-duration="6.0" data-track-index="4">
+        <div class="cap"><span class="n">08</span><h2>Prefer your own setup? <em>Free and open source.</em></h2></div>
+        <div class="win" id="os-t">
+          <div class="wbar"><b></b><b></b><b></b><span class="t">Claude Code · terminal</span><span class="tag">Sample data</span></div>
+          <div class="wvp"><div class="term">
+            <div class="ln os-l"><span class="c">npm i -g github:lecfmpp/wisefunnel-agent</span></div>
+            <div class="ln os-l"><span class="c">wf find --niche "car detailing" --city Waterloo</span></div>
+            <div class="ln os-l"><span class="ok">✓</span> 18 businesses added</div>
+            <div class="ln os-l"><span class="c">wf enroll all --min-fit 60 &amp;&amp; wf run</span></div>
+            <div class="ln os-l"><span class="ok">✓</span> 6 emails  <span class="ok">✓</span> 3 AI calls  <span class="ok">✓</span> 2 texts</div>
+            <div class="ln os-l"><span class="dim">Your keys · your files · MIT</span></div>
           </div></div>
-          <div class="vp vpr">
-            <img class="shot" id="s8-img" src="assets/app/dashboard-local.png" style="width:1920px" alt="" />
-          </div>
+        </div>
+        <div class="win" id="os-d">
+          <div class="wbar"><b></b><b></b><b></b><span class="t"><img src="assets/wisefunnel-mark.png" alt="" />wf dashboard · on your computer</span><span class="tag">Sample data</span></div>
+          <div class="wvp"><img class="shot" id="os-img" src="assets/app/dashboard-local.png" style="width:1920px" alt="" /></div>
         </div>
       </section>
 
       <!-- 9 · cta -->
-      <section id="s9" class="clip" data-start="60.5" data-duration="5.5" data-track-index="1">
-        <div class="center" id="s9-in">
+      <section id="s9" class="clip" data-start="63.9" data-duration="5.6" data-track-index="1">
+        <div class="center">
           <div class="logos" id="s9-logo"><img src="assets/claude-mark.svg" style="width:84px" alt="Claude" /><span class="plus">+</span><img src="assets/wisefunnel-mark.png" style="width:84px" alt="" /></div>
-          <h1 class="title-big" id="s9-t" style="font-size:96px;margin-top:26px">Your marketing agency,<br /><em>on autopilot.</em></h1>
+          <h1 class="title-big" id="s9-t">Your marketing agency,<br /><em>on autopilot.</em></h1>
           <div class="repo" id="s9-repo">github.com/lecfmpp/wisefunnel-agent <span class="star">★ Star</span></div>
           <p class="fine" id="s9-f"><b>Claude connector</b> at wisefunnel.io · <b>Open source</b> for Claude Code, Codex, Cursor</p>
         </div>
       </section>
 
-      <audio id="a-music" src="assets/audio/music-b.mp3" data-start="3.6" data-duration="62.4" data-track-index="10" data-volume="0.85"></audio>
-      <audio id="a-w1" src="assets/audio/whoosh.mp3" data-start="3.7" data-duration="1.4" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="a-music" src="assets/audio/music-b.mp3" data-start="3.6" data-duration="65.9" data-track-index="10" data-volume="0.85"></audio>
       <audio id="a-typing" src="assets/audio/typing.mp3" data-start="0.3" data-duration="3.3" data-track-index="13" data-volume="0.75"></audio>
-      <audio id="a-w2" src="assets/audio/whoosh.mp3" data-start="15.6" data-duration="1.4" data-track-index="11" data-volume="0.22"></audio>
-      <audio id="a-w3" src="assets/audio/whoosh.mp3" data-start="26.8" data-duration="1.4" data-track-index="11" data-volume="0.22"></audio>
-      <audio id="a-w4" src="assets/audio/whoosh.mp3" data-start="32.8" data-duration="1.4" data-track-index="11" data-volume="0.22"></audio>
-      <audio id="a-w5" src="assets/audio/whoosh.mp3" data-start="60.3" data-duration="1.4" data-track-index="11" data-volume="0.22"></audio>
-      <audio id="a-c1" src="assets/audio/click.mp3" data-start="9.4" data-duration="0.3" data-track-index="12" data-volume="0.5"></audio>
-      <audio id="a-c2" src="assets/audio/click.mp3" data-start="15.4" data-duration="0.3" data-track-index="12" data-volume="0.5"></audio>
-      <audio id="a-c3" src="assets/audio/click.mp3" data-start="33.3" data-duration="0.3" data-track-index="12" data-volume="0.5"></audio>
-      <audio id="a-c4" src="assets/audio/click.mp3" data-start="41.3" data-duration="0.3" data-track-index="12" data-volume="0.5"></audio>
-      <audio id="a-c5" src="assets/audio/click.mp3" data-start="48.3" data-duration="0.3" data-track-index="12" data-volume="0.5"></audio>
-      <audio id="a-t1" src="assets/audio/click.mp3" data-start="22.0" data-duration="0.3" data-track-index="16" data-volume="0.3"></audio>
-      <audio id="a-t2" src="assets/audio/click.mp3" data-start="23.3" data-duration="0.3" data-track-index="16" data-volume="0.3"></audio>
-      <audio id="a-t3" src="assets/audio/click.mp3" data-start="25.3" data-duration="0.3" data-track-index="16" data-volume="0.3"></audio>
-      <audio id="a-t4" src="assets/audio/click.mp3" data-start="26.2" data-duration="0.3" data-track-index="16" data-volume="0.3"></audio>
       <audio id="a-enter" src="assets/audio/click.mp3" data-start="3.55" data-duration="0.3" data-track-index="15" data-volume="0.7"></audio>
+      <audio id="a-w0" src="assets/audio/whoosh.mp3" data-start="9.4" data-duration="1.4" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="a-w1" src="assets/audio/whoosh.mp3" data-start="14.0" data-duration="1.4" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="a-w2" src="assets/audio/whoosh.mp3" data-start="17.0" data-duration="1.4" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="a-w3" src="assets/audio/whoosh.mp3" data-start="19.2" data-duration="1.4" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="a-w4" src="assets/audio/whoosh.mp3" data-start="31.0" data-duration="1.4" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="a-w5" src="assets/audio/whoosh.mp3" data-start="39.4" data-duration="1.4" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="a-w6" src="assets/audio/whoosh.mp3" data-start="42.8" data-duration="1.4" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="a-w7" src="assets/audio/whoosh.mp3" data-start="46.8" data-duration="1.4" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="a-w8" src="assets/audio/whoosh.mp3" data-start="49.8" data-duration="1.4" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="a-w9" src="assets/audio/whoosh.mp3" data-start="53.4" data-duration="1.4" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="a-w10" src="assets/audio/whoosh.mp3" data-start="58.4" data-duration="1.4" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="a-w11" src="assets/audio/whoosh.mp3" data-start="61.2" data-duration="1.4" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="a-w12" src="assets/audio/whoosh.mp3" data-start="63.9" data-duration="1.4" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="a-c0" src="assets/audio/click.mp3" data-start="8.8" data-duration="0.3" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="a-c1" src="assets/audio/click.mp3" data-start="18.9" data-duration="0.3" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="a-c2" src="assets/audio/click.mp3" data-start="27.4" data-duration="0.3" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="a-c3" src="assets/audio/click.mp3" data-start="28.4" data-duration="0.3" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="a-c4" src="assets/audio/click.mp3" data-start="29.3" data-duration="0.3" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="a-c5" src="assets/audio/click.mp3" data-start="30.2" data-duration="0.3" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="a-t0" src="assets/audio/click.mp3" data-start="32.5" data-duration="0.3" data-track-index="16" data-volume="0.28"></audio>
+      <audio id="a-t1" src="assets/audio/click.mp3" data-start="32.92" data-duration="0.3" data-track-index="17" data-volume="0.28"></audio>
+      <audio id="a-t2" src="assets/audio/click.mp3" data-start="33.34" data-duration="0.3" data-track-index="16" data-volume="0.28"></audio>
+      <audio id="a-t3" src="assets/audio/click.mp3" data-start="33.76" data-duration="0.3" data-track-index="17" data-volume="0.28"></audio>
+      <audio id="a-t4" src="assets/audio/click.mp3" data-start="34.18" data-duration="0.3" data-track-index="16" data-volume="0.28"></audio>
+      <audio id="a-t5" src="assets/audio/click.mp3" data-start="34.6" data-duration="0.3" data-track-index="17" data-volume="0.28"></audio>
+      <audio id="a-t6" src="assets/audio/click.mp3" data-start="35.02" data-duration="0.3" data-track-index="16" data-volume="0.28"></audio>
+      <audio id="a-t7" src="assets/audio/click.mp3" data-start="35.44" data-duration="0.3" data-track-index="17" data-volume="0.28"></audio>
+      <audio id="a-t8" src="assets/audio/click.mp3" data-start="35.86" data-duration="0.3" data-track-index="16" data-volume="0.28"></audio>
+      <audio id="a-t9" src="assets/audio/click.mp3" data-start="36.28" data-duration="0.3" data-track-index="17" data-volume="0.28"></audio>
     </div>
 
     <script>
@@ -354,112 +382,152 @@
       const fadeOut = (sel, at, d = 0.3) => tl.to(sel, { opacity: 0, duration: d }, at);
       const rise = (sel, at, o = {}) => tl.fromTo(sel, { opacity: 0, y: o.y ?? 24 }, { opacity: 1, y: 0, duration: o.d ?? 0.45, ease: E, stagger: o.st ?? 0 }, at);
       const pop = (sel, at) => tl.fromTo(sel, { opacity: 0, y: 12, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, at);
-      // camera on a screenshot: [x, y, scale] = region's top-left in image px, and zoom
+      // camera on a screenshot: [x, y, scale] = top-left of the region in image px, and zoom
       const cam = (sel, at, d, a, b) => tl.fromTo(sel, { x: -a[0] * a[2], y: -a[1] * a[2], scale: a[2] }, { x: -b[0] * b[2], y: -b[1] * b[2], scale: b[2], duration: d, ease: "power2.inOut" }, at);
       const set = (sel, at, a) => tl.set(sel, { x: -a[0] * a[2], y: -a[1] * a[2], scale: a[2] }, at);
-      const scene = (sel, at, dur) => { if (at > 0) fadeIn(sel, at, 0.25); fadeOut(sel, at + dur - 0.25, 0.25); };
-      const capIn = (root, at) => rise(`${root} .cap`, at + 0.05, { y: 18, d: 0.35 });
+      // push between full-screen windows: dir 1 = the next one comes from the right
+      const push = (outWin, outCap, inWin, inCap, at, dir = 1) => {
+        tl.fromTo(outWin, { x: 0 }, { x: -dir * 1920, duration: 0.6, ease: "power3.inOut" }, at);
+        tl.fromTo(inWin, { x: dir * 1920 }, { x: 0, duration: 0.6, ease: "power3.inOut" }, at);
+        if (outCap) tl.to(outCap, { opacity: 0, duration: 0.2 }, at);
+        if (inCap) rise(inCap, at + 0.35, { y: 14, d: 0.35 });
+      };
 
-      // 1 · hook
-      const PROMPT = "Use WiseFunnel to find 20 roofers in Kitchener, Ontario, check their websites and find the owners\u2019 emails. Show me the estimate first.";
+      // 0 · typing, then zoom out into the chat
+      const PROMPT = "Use WiseFunnel to find 20 roofers in Kitchener, Ontario, check their websites and find the owners’ emails. Show me the estimate first.";
       const ty = { n: 0 };
       tl.fromTo(ty, { n: 0 }, { n: PROMPT.length, duration: 3.0, ease: "none", onUpdate: () => (document.querySelector("#s1-type").textContent = PROMPT.slice(0, Math.round(ty.n))) }, 0.35);
       tl.fromTo("#s1-send", { scale: 1 }, { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 }, 3.55);
       tl.set("#s1-caret", { opacity: 0 }, 3.55);
-      // zoom out: the composer shrinks into the prompt bubble of the real chat
-      tl.fromTo("#s1-in", { scale: 1, x: 0, y: 0, opacity: 1 }, { scale: 0.36, x: -528, y: -310, opacity: 0, duration: 0.9, ease: "power3.inOut" }, 3.7);
-      tl.fromTo(["#frame-in", "#s2-in"], { scale: 2.4, transformOrigin: "432px 230px" }, { scale: 1, duration: 0.9, ease: "power3.inOut" }, 3.7);
-
+      tl.fromTo("#s1-in", { scale: 1, x: 0, y: 0, opacity: 1 }, { scale: 0.52, x: 75, y: -294, opacity: 0, duration: 0.9, ease: "power3.inOut" }, 3.7);
+      tl.fromTo("#c1 .win", { scale: 2.0, transformOrigin: "971px 106px" }, { scale: 1, duration: 0.9, ease: "power3.inOut" }, 3.7);
       fadeIn("#brand", 4.5);
 
-      // 2 · find (4–13)
-      fadeOut("#s2-in", 12.75, 0.25); capIn("#s2-in", 4.5);
-      tl.fromTo("#s2-chat", { clipPath: "inset(0 0 89% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 3.0, ease: "power1.inOut" }, 4.6);
-      tl.fromTo("#s2-chat", { y: 0 }, { y: -60, duration: 2.0, ease: "power1.inOut" }, 7.2);
-      pop("#s2-yes", 9.2);
-      set("#s2-img", 3.7, [462, 80, 1.3]);
-      cam("#s2-img", 9.6, 3.0, [462, 80, 1.3], [470, 330, 1.4]);
-      tl.to("#s2-wait", { clipPath: "inset(100% 0 0 0)", duration: 0.7, ease: "power2.inOut" }, 9.7);
-      pop("#s2-toast", 10.8);
+      // 1 · chat: the estimate card (3.7–10)
+      rise("#c1 .cap", 4.55, { y: 14, d: 0.35 });
+      tl.fromTo("#c1-img", { clipPath: "inset(0 0 89% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 2.6, ease: "power1.inOut" }, 4.6);
+      tl.fromTo("#c1-img", { y: 0 }, { y: -150, duration: 1.6, ease: "power1.inOut" }, 7.0);
+      pop("#c1-yes", 8.6);
 
-      // 3 · build: the templates card and the gallery (13–16.2)
-      scene("#s3-in", 13, 3.2); capIn("#s3-in", 13.1);
-      tl.fromTo("#s3-chat", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1.6, ease: "power1.inOut" }, 13.2);
-      cam("#s3-img2", 13.2, 1.6, [200, 0, 1.0], [453, 269, 1.6]);
-      tl.fromTo("#s3-hl", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 14.9);
+      // 1 · dashboard: the businesses, their website score, the next step (9.4–14.6)
+      push("#c1 .win", "#c1 .cap", "#d1 .win", "#d1 .cap", 9.4, 1);
+      set("#d1-img", 9.4, [0, 0, 1.143]);
+      cam("#d1-img", 10.1, 1.3, [0, 0, 1.143], [440, 360, 2.2]);
+      tl.fromTo("#d1-hl1", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 11.4); tl.to("#d1-hl1", { opacity: 0, duration: 0.2 }, 12.5);
+      pop("#d1-toast", 11.6);
+      cam("#d1-img", 12.6, 1.0, [440, 360, 2.2], [700, 145, 2.2]);
+      tl.fromTo("#d1-hl2", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 13.5);
 
-      // 3b · open the template: the card grows into the site (15.6–27)
-      tl.fromTo("#site", { x: 1145, y: 295, scale: 0.173, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.8, ease: "power3.inOut" }, 15.6);
-      tl.to("#frame-in", { opacity: 0, duration: 0.3 }, 15.9);
-      fadeIn("#s3b-c1", 16.2, 0.3);
-      tl.fromTo("#strip", { y: 0 }, { y: -6632, duration: 4.2, ease: "power1.inOut" }, 16.5);
-      tl.to("#strip", { y: 0, duration: 0.5, ease: "power2.inOut" }, 20.8);
-      fadeOut("#s3b-c1", 21.0, 0.2); rise("#s3b-c2", 21.2, { y: 14, d: 0.35 });
+      // 2 · chat: templates card (14–17.6)
+      push("#d1 .win", "#d1 .cap", "#c2 .win", "#c2 .cap", 14.0, -1);
+      tl.fromTo("#c2-img", { clipPath: "inset(0 0 89% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1.8, ease: "power1.inOut" }, 14.5);
+      tl.fromTo("#c2-img", { y: 0 }, { y: -120, duration: 1.0, ease: "power1.inOut" }, 16.0);
+
+      // 2 · dashboard: gallery → the Car Detailing card (17–19.8)
+      push("#c2 .win", "#c2 .cap", "#d2 .win", "#d2 .cap", 17.0, 1);
+      set("#d2-img", 17.0, [0, 0, 1.143]);
+      cam("#d2-img", 17.6, 1.1, [0, 0, 1.143], [387, 355, 2.4]);
+      tl.fromTo("#d2-hl", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 18.7);
+      // the card opens into the site
+      tl.fromTo("#st-win", { x: 662, y: 210, scale: 0.26, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.7, ease: "power3.inOut" }, 19.1);
+      tl.to("#d2 .cap", { opacity: 0, duration: 0.2 }, 19.2);
+      rise("#st-c1", 19.6, { y: 14, d: 0.35 });
+
+      // 2–3 · the site: real scroll (video 19.8–26.8), then swaps (26.8–31)
+      tl.set("#i-arev", { opacity: 1 }, 26.8);
+      fadeOut("#st-c1", 26.9, 0.2); rise("#st-c2", 27.1, { y: 14, d: 0.35 });
       const swap = (sel, at) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.out" }, at);
-      const ring = (at) => tl.fromTo("#ring", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.3, ease: E }, at).to("#ring", { opacity: 0, duration: 0.3 }, at + 0.8);
+      const ring = (at) => { tl.fromTo("#ring", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.3, ease: E }, at); tl.to("#ring", { opacity: 0, duration: 0.3 }, at + 0.75); };
       const url = (from, to, at) => { tl.to(from, { opacity: 0, duration: 0.2 }, at); tl.to(to, { opacity: 1, duration: 0.2 }, at); };
-      ring(21.6);
-      swap("#h-b", 22.0); swap("#hero-b", 22.0); url("#u-a", "#u-b", 22.0); pop("#ch1", 22.1); pop("#ch2", 22.3);
-      swap("#h-c", 23.3); swap("#hero-c", 23.3); url("#u-b", "#u-c", 23.3); ring(23.1);
-      tl.fromTo("#rev-c", { opacity: 0, y: 260 }, { opacity: 1, y: 0, duration: 0.6, ease: E }, 24.3);
-      swap("#h-a2", 25.3); swap("#rev-a", 25.3); url("#u-c", "#u-a2", 25.3); pop("#ch3", 25.4);
-      swap("#h-b2", 26.2); swap("#rev-b", 26.2); url("#u-a2", "#u-b2", 26.2);
-      fadeOut("#s3b-in", 26.75, 0.25);
+      ring(27.2); swap("#i-brev", 27.4); url("#u-a", "#u-b", 27.4); pop("#ch1", 27.5); pop("#ch2", 27.7);
+      ring(28.2); swap("#i-crev", 28.4); url("#u-b", "#u-c", 28.4);
+      tl.fromTo("#i-chero", { opacity: 1, y: -836 }, { y: 0, duration: 0.6, ease: "power2.inOut" }, 29.2); pop("#ch3", 29.6);
+      swap("#i-bhero", 30.2); url("#u-c", "#u-b2", 30.2); ring(30.0);
 
-      // 4 · the math of one template (27–33)
-      scene("#s6-in", 27, 6);
-      tl.to("#brand", { opacity: 0, duration: 0.25 }, 26.75);
-      const count = (sel, at, to, fmt) => { const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: to, duration: 0.8, ease: "power2.out", onUpdate: () => (document.querySelector(sel).textContent = fmt(o.v)) }, at); };
-      rise("#s6-a", 27.4); count("#s6-cost", 27.5, 0.25, (v) => "$" + v.toFixed(2));
-      rise("#s6-b", 28.3); count("#s6-n", 28.4, 10, (v) => String(Math.round(v)));
-      tl.fromTo("#s6-c", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 29.2); count("#s6-m", 29.3, 990, (v) => "$" + Math.round(v));
-      fadeIn("#s6-f", 30.4);
-      tl.to("#frame-in", { opacity: 1, duration: 0.3 }, 32.9);
-      tl.to("#brand", { opacity: 1, duration: 0.3 }, 32.9);
+      // 4 · pipeline (31–40)
+      push("#st-win", "#st-c2", "#pp .win", "#pp .cap", 31.0, 1);
+      tl.to("#v-scroll", { opacity: 0, duration: 0.01 }, 26.79);
+      const PP = { rev: 0, mo: 0, won: 0, open: 14 };
+      const ppDraw = () => {
+        document.querySelector("#pp-rev").textContent = "$" + Math.round(PP.rev).toLocaleString("en-US");
+        document.querySelector("#pp-mo").textContent = "$" + Math.round(PP.mo) + "/mo";
+        document.querySelector("#pp-won").textContent = String(Math.round(PP.won));
+        document.querySelector("#pp-wc").textContent = String(Math.round(PP.won));
+        document.querySelector("#pp-open").textContent = String(Math.round(PP.open));
+      };
+      tl.to("#pc0", { x: 1172, y: -94, duration: 0.55, ease: "power2.inOut" }, 32.00); tl.to("#pc0", { borderColor: "#1f9d55", boxShadow: "0 0 0 3px rgba(31,157,85,.25)", duration: 0.2 }, 32.50); tl.to("#pc0", { boxShadow: "0 0 0 0 rgba(31,157,85,0)", height: 44, duration: 0.3 }, 32.55); tl.to("#pc0 i, #pc0 span", { opacity: 0, duration: 0.15 }, 32.50);
+      tl.to(PP, { rev: 1500, mo: 99, won: 1, open: 13, duration: 0.3, ease: "power1.out", onUpdate: ppDraw }, 32.50);
+      tl.to("#pc1", { x: 879, y: 48, duration: 0.55, ease: "power2.inOut" }, 32.42); tl.to("#pc1", { borderColor: "#1f9d55", boxShadow: "0 0 0 3px rgba(31,157,85,.25)", duration: 0.2 }, 32.92); tl.to("#pc1", { boxShadow: "0 0 0 0 rgba(31,157,85,0)", height: 44, duration: 0.3 }, 32.97); tl.to("#pc1 i, #pc1 span", { opacity: 0, duration: 0.15 }, 32.92);
+      tl.to(PP, { rev: 3000, mo: 198, won: 2, open: 12, duration: 0.3, ease: "power1.out", onUpdate: ppDraw }, 32.92);
+      tl.to("#pc2", { x: 586, y: 96, duration: 0.55, ease: "power2.inOut" }, 32.84); tl.to("#pc2", { borderColor: "#1f9d55", boxShadow: "0 0 0 3px rgba(31,157,85,.25)", duration: 0.2 }, 33.34); tl.to("#pc2", { boxShadow: "0 0 0 0 rgba(31,157,85,0)", height: 44, duration: 0.3 }, 33.39); tl.to("#pc2 i, #pc2 span", { opacity: 0, duration: 0.15 }, 33.34);
+      tl.to(PP, { rev: 4500, mo: 297, won: 3, open: 11, duration: 0.3, ease: "power1.out", onUpdate: ppDraw }, 33.34);
+      tl.to("#pc3", { x: 293, y: 144, duration: 0.55, ease: "power2.inOut" }, 33.26); tl.to("#pc3", { borderColor: "#1f9d55", boxShadow: "0 0 0 3px rgba(31,157,85,.25)", duration: 0.2 }, 33.76); tl.to("#pc3", { boxShadow: "0 0 0 0 rgba(31,157,85,0)", height: 44, duration: 0.3 }, 33.81); tl.to("#pc3 i, #pc3 span", { opacity: 0, duration: 0.15 }, 33.76);
+      tl.to(PP, { rev: 6000, mo: 396, won: 4, open: 10, duration: 0.3, ease: "power1.out", onUpdate: ppDraw }, 33.76);
+      tl.to("#pc4", { x: 1172, y: 4, duration: 0.55, ease: "power2.inOut" }, 33.68); tl.to("#pc4", { borderColor: "#1f9d55", boxShadow: "0 0 0 3px rgba(31,157,85,.25)", duration: 0.2 }, 34.18); tl.to("#pc4", { boxShadow: "0 0 0 0 rgba(31,157,85,0)", height: 44, duration: 0.3 }, 34.23); tl.to("#pc4 i, #pc4 span", { opacity: 0, duration: 0.15 }, 34.18);
+      tl.to(PP, { rev: 7500, mo: 495, won: 5, open: 9, duration: 0.3, ease: "power1.out", onUpdate: ppDraw }, 34.18);
+      tl.to("#pc5", { x: 586, y: 146, duration: 0.55, ease: "power2.inOut" }, 34.10); tl.to("#pc5", { borderColor: "#1f9d55", boxShadow: "0 0 0 3px rgba(31,157,85,.25)", duration: 0.2 }, 34.60); tl.to("#pc5", { boxShadow: "0 0 0 0 rgba(31,157,85,0)", height: 44, duration: 0.3 }, 34.65); tl.to("#pc5 i, #pc5 span", { opacity: 0, duration: 0.15 }, 34.60);
+      tl.to(PP, { rev: 9000, mo: 594, won: 6, open: 8, duration: 0.3, ease: "power1.out", onUpdate: ppDraw }, 34.60);
+      tl.to("#pc6", { x: 293, y: 194, duration: 0.55, ease: "power2.inOut" }, 34.52); tl.to("#pc6", { borderColor: "#1f9d55", boxShadow: "0 0 0 3px rgba(31,157,85,.25)", duration: 0.2 }, 35.02); tl.to("#pc6", { boxShadow: "0 0 0 0 rgba(31,157,85,0)", height: 44, duration: 0.3 }, 35.07); tl.to("#pc6 i, #pc6 span", { opacity: 0, duration: 0.15 }, 35.02);
+      tl.to(PP, { rev: 10500, mo: 693, won: 7, open: 7, duration: 0.3, ease: "power1.out", onUpdate: ppDraw }, 35.02);
+      tl.to("#pc7", { x: 879, y: 242, duration: 0.55, ease: "power2.inOut" }, 34.94); tl.to("#pc7", { borderColor: "#1f9d55", boxShadow: "0 0 0 3px rgba(31,157,85,.25)", duration: 0.2 }, 35.44); tl.to("#pc7", { boxShadow: "0 0 0 0 rgba(31,157,85,0)", height: 44, duration: 0.3 }, 35.49); tl.to("#pc7 i, #pc7 span", { opacity: 0, duration: 0.15 }, 35.44);
+      tl.to(PP, { rev: 12000, mo: 792, won: 8, open: 6, duration: 0.3, ease: "power1.out", onUpdate: ppDraw }, 35.44);
+      tl.to("#pc8", { x: 586, y: 196, duration: 0.55, ease: "power2.inOut" }, 35.36); tl.to("#pc8", { borderColor: "#1f9d55", boxShadow: "0 0 0 3px rgba(31,157,85,.25)", duration: 0.2 }, 35.86); tl.to("#pc8", { boxShadow: "0 0 0 0 rgba(31,157,85,0)", height: 44, duration: 0.3 }, 35.91); tl.to("#pc8 i, #pc8 span", { opacity: 0, duration: 0.15 }, 35.86);
+      tl.to(PP, { rev: 13500, mo: 891, won: 9, open: 5, duration: 0.3, ease: "power1.out", onUpdate: ppDraw }, 35.86);
+      tl.to("#pc9", { x: 293, y: 244, duration: 0.55, ease: "power2.inOut" }, 35.78); tl.to("#pc9", { borderColor: "#1f9d55", boxShadow: "0 0 0 3px rgba(31,157,85,.25)", duration: 0.2 }, 36.28); tl.to("#pc9", { boxShadow: "0 0 0 0 rgba(31,157,85,0)", height: 44, duration: 0.3 }, 36.33); tl.to("#pc9 i, #pc9 span", { opacity: 0, duration: 0.15 }, 36.28);
+      tl.to(PP, { rev: 15000, mo: 990, won: 10, open: 4, duration: 0.3, ease: "power1.out", onUpdate: ppDraw }, 36.28);
+      tl.set("#pp-c1", { textContent: "2" }, 32.10);
+      tl.set("#pp-c2", { textContent: "1" }, 32.52);
+      tl.set("#pp-c3", { textContent: "2" }, 32.94);
+      tl.set("#pp-c4", { textContent: "2" }, 33.36);
+      tl.set("#pp-c1", { textContent: "1" }, 33.78);
+      tl.set("#pp-c3", { textContent: "1" }, 34.20);
+      tl.set("#pp-c4", { textContent: "1" }, 34.62);
+      tl.set("#pp-c2", { textContent: "0" }, 35.04);
+      tl.set("#pp-c3", { textContent: "0" }, 35.46);
+      tl.set("#pp-c4", { textContent: "0" }, 35.88);
+      tl.to("#pp-cam", { x: -480, y: 118, scale: 1.9, duration: 1.1, ease: "power2.inOut" }, 36.7);
+            pop("#pp-chip", 37.9);
 
-      // 5 · reach out (33–41)
-      scene("#s4-in", 33, 8); capIn("#s4-in", 33.1);
-      pop("#s4-u", 33.3);
-      fadeIn("#s4-tool", 34.0, 0.2);
-      rise("#s4-card", 34.3, { y: 16 });
-      rise(".s4-i", 34.8, { y: 10, st: 0.45, d: 0.3 });
-      cam("#s4-img", 33.2, 4.2, [380, 60, 1.25], [400, 260, 1.45]);
-      fadeIn("#s4-img2", 37.8, 0.35);
-      set("#s4-img2", 37.8, [600, 0, 1.0]);
-      tl.fromTo("#s4-hl", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 38.6);
+      // 5 · chat: sequence (39.4–43.4)
+      push("#pp .win", "#pp .cap", "#c3 .win", "#c3 .cap", 39.4, -1);
+      pop("#c3-u", 39.9); fadeIn("#c3-tool", 40.3, 0.2); rise("#c3-card", 40.5, { y: 16 }); rise(".c3-i", 40.9, { y: 10, st: 0.35, d: 0.3 });
 
-      // 6 · replies (41–48)
-      scene("#s5-in", 41, 7); capIn("#s5-in", 41.1);
-      pop("#s5-u", 41.3);
-      fadeIn("#s5-tool", 41.9, 0.2);
-      rise("#s5-card", 42.2, { y: 16 });
-      rise(".s5-i", 42.7, { y: 10, st: 0.6, d: 0.3 });
-      cam("#s5-img", 41.0, 3.0, [380, 150, 1.25], [390, 160, 1.4]);
-      cam("#s5-img", 44.2, 3.2, [390, 160, 1.4], [390, 330, 1.4]);
+      // 5 · dashboard: the steps, then the sequence running (42.8–47.4)
+      push("#c3 .win", "#c3 .cap", "#d3 .win", "#d3 .cap", 42.8, 1);
+      set("#d3-img", 42.8, [370, 80, 2.0]);
+      cam("#d3-img", 43.3, 1.8, [370, 80, 2.0], [370, 300, 2.0]);
+      fadeIn("#d3-img2", 45.2, 0.3);
+      set("#d3-img2", 45.2, [672, 0, 2.0]);
+      tl.fromTo("#d3-hl", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 45.7);
 
-      // 7 · grow (48–55.5)
-      scene("#s7-in", 48, 7.5); capIn("#s7-in", 48.1);
-      pop("#s7-u", 48.3);
-      fadeIn("#s7-tool", 49.0, 0.2);
-      rise("#s7-card", 49.3, { y: 16 });
-      rise(".s7-i", 49.9, { y: 10, st: 0.5, d: 0.3 });
-      rise("#s7-sum", 51.6, { y: 8, d: 0.3 });
-      cam("#s7-img", 48.0, 2.8, [180, 90, 1.25], [450, 140, 1.55]);
-      cam("#s7-img", 51.0, 3.8, [450, 140, 1.55], [935, 140, 1.55]);
+      // 6 · chat: replies (46.8–50.4)
+      push("#d3 .win", "#d3 .cap", "#c4 .win", "#c4 .cap", 46.8, -1);
+      pop("#c4-u", 47.3); fadeIn("#c4-tool", 47.6, 0.2); rise("#c4-card", 47.8, { y: 16 }); rise(".c4-i", 48.2, { y: 10, st: 0.4, d: 0.3 });
 
-      // 8 · open source (55.5–60.5)
-      scene("#s8-in", 55.5, 5); capIn("#s8-in", 55.6);
-      $$(".s8-l").forEach((l, i) => fadeIn(l, 55.7 + i * 0.42, 0.12));
-      cam("#s8-img", 55.5, 4.8, [0, 0, 0.55], [60, 40, 0.75]);
-      tl.to("#frame-in", { opacity: 0, duration: 0.25 }, 60.25);
-      tl.to("#brand", { opacity: 0, duration: 0.25 }, 60.25);
+      // 6 · dashboard: AI callers (49.8–54)
+      push("#c4 .win", "#c4 .cap", "#d4 .win", "#d4 .cap", 49.8, 1);
+      set("#d4-img", 49.8, [370, 140, 1.6]);
+      cam("#d4-img", 50.4, 3.0, [370, 140, 1.6], [370, 300, 1.6]);
 
-      // 9 · cta (60.5–66)
-      tl.fromTo("#s9-logo", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 60.6);
-      rise("#s9-t", 60.8, { y: 40 });
-      rise("#s9-repo", 61.5);
-      tl.fromTo("#s9-repo .star", { scale: 1 }, { scale: 1.12, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 62.7);
-      rise("#s9-f", 62.0);
+      // 7 · chat: more services (53.4–59)
+      push("#d4 .win", "#d4 .cap", "#c5 .win", "#c5 .cap", 53.4, -1);
+      pop("#c5-u", 53.9); fadeIn("#c5-tool", 54.3, 0.2); rise("#c5-card", 54.5, { y: 16 }); rise(".c5-i", 55.0, { y: 10, st: 0.45, d: 0.3 }); rise("#c5-sum", 56.6, { y: 8, d: 0.3 });
+
+      // 8 · open source (58.4–64.4)
+      push("#c5 .win", "#c5 .cap", "#os-t", "#os .cap", 58.4, 1);
+      $$(".os-l").forEach((l, i) => fadeIn(l, 58.9 + i * 0.36, 0.12));
+      push("#os-t", null, "#os-d", null, 61.2, 1);
+      set("#os-img", 61.2, [0, 0, 0.933]);
+      cam("#os-img", 61.8, 2.0, [0, 0, 0.933], [40, 30, 1.25]);
+      tl.to("#os", { opacity: 0, duration: 0.3 }, 63.8);
+      tl.to("#brand", { opacity: 0, duration: 0.3 }, 63.8);
+
+      // 9 · cta (63.9–69.5)
+      tl.fromTo("#s9-logo", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 64.1);
+      rise("#s9-t", 64.3, { y: 40 });
+      rise("#s9-repo", 65.0);
+      rise("#s9-f", 65.5);
+      tl.fromTo("#s9-repo .star", { scale: 1 }, { scale: 1.12, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 66.2);
 
       window.__timelines["main"] = tl;
       tl.seek(0);
