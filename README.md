@@ -155,7 +155,7 @@ version 0.2.0. Everything is open source, so every line can be checked against t
 - [What it costs](#what-it-costs)
 - [How it compares](#how-it-compares)
 - [Who it's for](#who-its-for)
-- [Under the hood](#under-the-hood)
+- [Where your data goes](#where-your-data-goes)
 - [Documentation](#documentation)
 - [FAQ](#faq)
 - [Philosophy](#philosophy)
@@ -430,31 +430,30 @@ More detail, and when another tool is the better fit: [docs/comparison.md](docs/
 
 ---
 
-## Under the hood
+## Where your data goes
+
+Your pipeline, your keys and your sites stay in `~/WiseFunnel` on your computer. `wf` talks only to the services below,
+with your own keys, and only for the job each one does. It sends nothing to WiseFunnel.
 
 ```text
-   you ── plain words ──►  your agent  ◄── skills/ (the trade, in Markdown)
-                              │
-                              │  wf … --json
-                              ▼
-   ┌──────────────────── wf · your computer · zero dependencies ────────────────────┐
-   │ pipeline.json: businesses · fit · audits · sequences · drafts · deals · costs   │
-   │ sites/<id>/index.html · outbox/ (drafts, .ics) · dashboard.html · .env (keys)   │
-   └──────┬────────────────┬───────────────────┬──────────────────┬─────────────────┘
-          │ wf find        │ wf audit          │ wf run / wf send │
-          ▼                ▼                   ▼                  ▼
-   Google Places    their website    Resend (email) · Twilio (text) · ElevenLabs (AI call)
+you ── plain words ──► your agent (reads skills/, runs wf)
+                           │
+                           ▼
+┌─ wf, on your computer ───────────────────────────────────────────────────┐
+│ pipeline.json   businesses, audits, sequences, drafts, deals, costs      │
+│ .env            your keys                                                │
+│ sites/          the demo sites                                           │
+│ outbox/         a copy of every draft, and meeting files                 │
+└──┬───────────────────────────────────────────────────────────────────────┘
+   ├─ wf find ───────────► Google Places   your search
+   ├─ wf audit ──────────► their website   a normal page visit
+   ├─ wf send, wf run ───► Resend          the emails
+   ├─ wf send, wf run ───► Twilio          the texts
+   └─ wf send, wf run ───► ElevenLabs      the AI calls
 ```
 
-| Folder | What is in it |
-|---|---|
-| [`bin/wf.mjs`](bin/wf.mjs) | The command line |
-| [`lib/`](lib) | Storage, audit, fit, sequences, autopilot, providers, money and the dashboard |
-| [`skills/`](skills) · [`commands/`](commands) | What your agent reads |
-| [`sequences/`](sequences) · [`templates/`](templates) | Outreach steps as JSON, one-file sites |
-| [`.claude-plugin/`](.claude-plugin) | Makes this a Claude Code plugin |
-| [`test/`](test) | `npm test` on Node's built-in runner, no install step |
-| [`video/`](video) | The walkthrough, as code ([HyperFrames](https://hyperframes.heygen.com)) |
+Your agent reads your pipeline to work on it, so what it reads goes to the company behind that agent, under the plan you
+have with them. If you connect the hosted WiseFunnel app, the work you do there lives in your WiseFunnel account.
 
 ---
 

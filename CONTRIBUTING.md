@@ -9,6 +9,18 @@ Thanks for helping. WiseFunnel Agent stays small on purpose: one CLI with no dep
 - **A new audit check** in `lib/audit.mjs`, with a test, and points rebalanced so the total stays 100.
 - **Support for another agent host** in `wf skills install`.
 
+## What is in each folder
+
+| Folder | What is in it |
+|---|---|
+| [`bin/wf.mjs`](bin/wf.mjs) | The command line |
+| [`lib/`](lib) | Storage, audit, fit, sequences, autopilot, providers, money and the dashboard |
+| [`skills/`](skills) · [`commands/`](commands) | What your agent reads |
+| [`sequences/`](sequences) · [`templates/`](templates) | Outreach steps as JSON, one-file sites |
+| [`.claude-plugin/`](.claude-plugin) | Makes this a Claude Code plugin |
+| [`test/`](test) | `npm test` on Node's built-in runner, no install step |
+| [`video/`](video) | The walkthrough, as code ([HyperFrames](https://hyperframes.heygen.com)) |
+
 ## Before a pull request
 
 ```sh
