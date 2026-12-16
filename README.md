@@ -90,6 +90,9 @@ Node 18 or newer is the only requirement. No Docker, no database, no account. Fu
 
 **[▶ Watch the full walkthrough on YouTube (70 s, with sound)](https://youtu.be/apYjaqb6QF4)** · [or the MP4](docs/assets/walkthrough.mp4)
 
+**Want it hosted?** [▶ Tour the WiseFunnel app in 2 minutes](https://youtu.be/FkcpOa_XVuw): Leo, the AI agent, calls the owner,<br>
+the reply lands in your inbox, the deal closes, and Claude runs it all through the connector · [vertical version](https://youtube.com/shorts/ePX27kfyCDM)
+
 </div>
 
 > **Early release.** WiseFunnel Agent is young and changes from release to release. Keep autopilot off until you have
@@ -175,6 +178,8 @@ version 0.2.0. Everything is open source, so every line can be checked against t
 
 Both follow the same playbook: find → reach out → book → build → close → grow. Start with the free version and move to
 the connector when you want it hosted.
+
+▶ See each side in action: [the open-source walkthrough](https://youtu.be/apYjaqb6QF4) (70 s) · [the hosted app tour](https://youtu.be/FkcpOa_XVuw) (2 min)
 
 ---
 
