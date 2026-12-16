@@ -18,7 +18,7 @@ builds the website that wins them, and shows what every client is worth. Then it
 [![Dependencies](https://img.shields.io/badge/dependencies-0-2F6FEB)](package.json)
 [![License](https://img.shields.io/badge/license-MIT-3DA639)](#license)
 
-[At a glance](#at-a-glance) · [Quick start](#quick-start) · [Walkthrough](#watch-the-walkthrough) · [The money](#costs-you-about-1-sells-for-1500) · [Connector](#the-claude-connector-step-by-step) · [Skills](#the-skills) · [Compare](#how-it-compares) · [FAQ](#faq) · [Docs](#documentation)
+[At a glance](#at-a-glance) · [Quick start](#quick-start) · [Walkthrough](https://youtu.be/apYjaqb6QF4) · [The money](#costs-you-about-1-sells-for-1500) · [Connector](#the-claude-connector-step-by-step) · [Skills](#the-skills) · [Compare](#how-it-compares) · [FAQ](#faq) · [Docs](#documentation)
 
 </div>
 
@@ -86,9 +86,9 @@ Node 18 or newer is the only requirement. No Docker, no database, no account. Fu
 
 <div align="center">
 
-[![A 70-second walkthrough: you ask Claude, the WiseFunnel dashboard follows. Find businesses, open a real template and give it to three different shops, every site sold moving to Won for $1,500, email, text and AI calls, replies and meetings, more services per client, and the open-source version](docs/assets/demo.gif)](docs/assets/walkthrough.mp4)
+[![A 70-second walkthrough: you ask Claude, the WiseFunnel dashboard follows. Find businesses, open a real template and give it to three different shops, every site sold moving to Won for $1,500, email, text and AI calls, replies and meetings, more services per client, and the open-source version](docs/assets/demo.gif)](https://youtu.be/apYjaqb6QF4)
 
-**[▶ Watch the full walkthrough (70 s, with sound)](docs/assets/walkthrough.mp4)**
+**[▶ Watch the full walkthrough on YouTube (70 s, with sound)](https://youtu.be/apYjaqb6QF4)** · [or the MP4](docs/assets/walkthrough.mp4)
 
 </div>
 
