@@ -53,7 +53,7 @@ for (const [host, folder] of Object.entries({ claude: '.claude', codex: '.agents
   });
 }
 
-test('skills install: --dir, unknown hosts and copies left by 0.2.0', () => {
+test('skills install: --dir, unknown hosts and copies left by early builds', () => {
   const dir = newHome();
   assert.ok(existsSync(join(inHome(dir, 'skills', 'install', '--dir', join(dir, 'mine')).target, 'wf-quick-start', 'SKILL.md')));
   assert.throws(() => inHome(dir, 'skills', 'install', '--host', 'nope'));

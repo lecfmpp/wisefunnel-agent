@@ -34,7 +34,7 @@ const VERSION = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).ver
 // one copy there serves every agent below except Claude Code.
 const SHARED_SKILLS = ['.agents', 'skills'];
 const SKILL_HOSTS = { claude: ['.claude', 'skills'], codex: SHARED_SKILLS, cursor: SHARED_SKILLS, antigravity: SHARED_SKILLS, gemini: SHARED_SKILLS };
-// Folders version 0.2.0 wrote to. The agents may still read them, so a leftover copy can show every skill twice.
+// Folders that builds from before the launch wrote to. The agents may still read them, so a leftover copy can show every skill twice.
 const OLD_SKILL_DIRS = { codex: ['.codex', 'skills'], cursor: ['.cursor', 'skills'], gemini: ['.gemini', 'skills'] };
 const SKILLS_USAGE = `wf skills install [--host ${Object.keys(SKILL_HOSTS).join('|')}] [--dir path]`;
 
