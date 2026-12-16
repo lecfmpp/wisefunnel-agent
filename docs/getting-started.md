@@ -8,7 +8,7 @@ Ten minutes from nothing to your first sequence ready to go out.
 
 ```text
 Install WiseFunnel Agent by running: npm install -g github:lecfmpp/wisefunnel-agent
-Then run "wf skills install" (add "--host codex" if you are Codex),
+Then run "wf skills install" (add "--host codex", "--host cursor" or "--host antigravity" if that is you),
 then start the wf-quick-start skill and set up my agency.
 Ask me one question at a time.
 ```
@@ -26,7 +26,7 @@ The plugin gives Claude the skills and the `/wf-start` and `/wf-today` commands.
 
 ```sh
 npm install -g github:lecfmpp/wisefunnel-agent
-wf skills install --host claude   # or codex, cursor, gemini, or --dir <folder>
+wf skills install --host claude   # or codex, cursor, antigravity, gemini, or --dir <folder>
 wf init --agency "Northlight Marketing" --name "Sam" --email "sam@example.com"
 wf status
 ```
@@ -73,7 +73,8 @@ Ask **"what should I do today?"** (`/wf-today`). It runs what is due (`wf run`),
 
 ```sh
 npm uninstall -g wisefunnel-agent
-rm -rf ~/.claude/skills/wf-*      # or ~/.codex/skills/wf-*
+rm -rf ~/.claude/skills/wf-*      # Claude Code
+rm -rf ~/.agents/skills/wf-*      # Codex, Cursor, Antigravity CLI, Gemini CLI
 ```
 
 Your `~/WiseFunnel` folder is never touched by uninstalling.

@@ -42,7 +42,7 @@ Every command accepts `--json` for machine-readable output. Errors exit with cod
 | `wf showcase` | Your portfolio links and sites made with WiseFunnel. |
 | `wf dnc <email\|phone>` | Adds to the do-not-contact list and cancels pending drafts to it. Permanent. |
 | `wf report` | Pipeline by stage, messages sent, open pipeline, weighted forecast, recurring revenue, setup fees won, spent. |
-| `wf skills install [--host claude\|codex\|cursor\|gemini] [--dir path]` | Copies the skills where your agent reads them. |
+| `wf skills install [--host claude\|codex\|cursor\|antigravity\|gemini] [--dir path]` | Copies the skills where your agent reads them. |
 
 ## The audit checks
 

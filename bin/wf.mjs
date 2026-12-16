@@ -30,6 +30,14 @@ const WISEFUNNEL_GALLERY = [
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const VERSION = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version;
 
+// Where each agent reads personal skills. ~/.agents/skills is the shared Agent Skills folder:
+// one copy there serves every agent below except Claude Code.
+const SHARED_SKILLS = ['.agents', 'skills'];
+const SKILL_HOSTS = { claude: ['.claude', 'skills'], codex: SHARED_SKILLS, cursor: SHARED_SKILLS, antigravity: SHARED_SKILLS, gemini: SHARED_SKILLS };
+// Folders version 0.2.0 wrote to. The agents may still read them, so a leftover copy can show every skill twice.
+const OLD_SKILL_DIRS = { codex: ['.codex', 'skills'], cursor: ['.cursor', 'skills'], gemini: ['.gemini', 'skills'] };
+const SKILLS_USAGE = `wf skills install [--host ${Object.keys(SKILL_HOSTS).join('|')}] [--dir path]`;
+
 // ---------- output ----------
 const useColor = process.stdout.isTTY && !process.env.NO_COLOR;
 const paint = (code) => (s) => (useColor ? `\x1b[${code}m${s}\x1b[0m` : String(s));
@@ -104,7 +112,7 @@ ${c.bold('4 · Money and pipeline')}
   wf showcase    wf update <id> --site-url https://… --owner "First Last" …
 
 ${c.bold('Agents')}
-  wf skills install [--host claude|codex|cursor|gemini] [--dir path]
+  ${SKILLS_USAGE}
 
 Add --json to any command for machine-readable output.
 Workspace: ${store.home()}  ${c.dim('(set WF_HOME to move it)')}`);
@@ -137,7 +145,7 @@ Workspace: ${store.home()}  ${c.dim('(set WF_HOME to move it)')}`);
     const cfg = store.config();
     checks.push({ name: 'Your agency name and email', ok: Boolean(cfg.agency && cfg.yourEmail), fix: 'wf init --agency "…" --name "…" --email "…"' });
     checks.push({ name: 'Site templates', ok: listTemplates().length > 0, fix: 'Reinstall: templates/ is missing' });
-    const skillsAt = [join(homedir(), '.claude', 'skills', 'wf-quick-start'), join(homedir(), '.codex', 'skills', 'wf-quick-start')];
+    const skillsAt = [...Object.values(SKILL_HOSTS), ...Object.values(OLD_SKILL_DIRS)].map((d) => join(homedir(), ...d, 'wf-quick-start'));
     const plugin = Boolean(process.env.CLAUDE_PLUGIN_ROOT);
     checks.push({ name: 'Skills where your agent reads them', ok: plugin || skillsAt.some(existsSync), fix: 'wf skills install', optional: true });
     const ready = checks.filter((x) => !x.optional).every((x) => x.ok);
@@ -758,16 +766,17 @@ Workspace: ${store.home()}  ${c.dim('(set WF_HOME to move it)')}`);
   },
 
   skills() {
-    if (args._[1] !== 'install') throw new Error('wf skills install [--host claude|codex|cursor|gemini] [--dir path]');
+    if (args._[1] !== 'install') throw new Error(SKILLS_USAGE);
     const host = String(args.host || 'claude');
-    const dirs = { claude: ['.claude', 'skills'], codex: ['.codex', 'skills'], cursor: ['.cursor', 'skills'], gemini: ['.gemini', 'skills'] };
-    if (!args.dir && !dirs[host]) throw new Error(`Unknown host "${host}". Use --dir for any other agent.`);
-    const target = args.dir ? resolve(args.dir) : join(homedir(), ...dirs[host]);
+    if (!args.dir && !Object.hasOwn(SKILL_HOSTS, host)) throw new Error(`Unknown host "${host}". Use --dir for any other agent.`);
+    const target = args.dir ? resolve(args.dir) : join(homedir(), ...SKILL_HOSTS[host]);
     mkdirSync(target, { recursive: true });
     const names = readdirSync(join(ROOT, 'skills'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
     for (const n of names) cpSync(join(ROOT, 'skills', n), join(target, n), { recursive: true });
-    emit({ target, skills: names }, () => {
+    const oldCopies = args.dir ? [] : Object.values(OLD_SKILL_DIRS).map((d) => join(homedir(), ...d)).filter((d) => names.some((n) => existsSync(join(d, n))));
+    emit({ target, skills: names, oldCopies }, () => {
       out(`${c.green('✓')} ${names.length} skills copied to ${target}`);
+      for (const d of oldCopies) out(c.yellow(`  Older copies are still in ${d}. Delete the wf-* folders there so no skill shows twice.`));
       out(c.dim('  Restart your agent, then ask: "start WiseFunnel quick start"'));
     });
   },

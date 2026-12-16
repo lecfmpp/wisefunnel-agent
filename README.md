@@ -13,7 +13,7 @@ builds the website that wins them, and shows what every client is worth. Then it
 
 [![Release](https://img.shields.io/github/v/release/lecfmpp/wisefunnel-agent?cacheSeconds=86400&color=FF6A13)](https://github.com/lecfmpp/wisefunnel-agent/releases/latest)
 [![CI](https://github.com/lecfmpp/wisefunnel-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/lecfmpp/wisefunnel-agent/actions/workflows/ci.yml)
-[![Runs on](https://img.shields.io/badge/runs%20on-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Gemini-D97757)](#runs-on-the-plan-you-already-pay-for)
+[![Runs on](https://img.shields.io/badge/runs%20on-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Antigravity-D97757)](#runs-on-the-plan-you-already-pay-for)
 [![Claude connector](https://img.shields.io/badge/Claude-connector-0F1513)](#the-claude-connector-step-by-step)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-2F6FEB)](package.json)
 [![License](https://img.shields.io/badge/license-MIT-3DA639)](#license)
@@ -51,7 +51,7 @@ Agent and takes you to your first sequence.
 
 ```text
 Install WiseFunnel Agent by running: npm install -g github:lecfmpp/wisefunnel-agent
-Then run "wf skills install" (add "--host codex" if you are Codex),
+Then run "wf skills install" (add "--host codex", "--host cursor" or "--host antigravity" if that is you),
 then start the wf-quick-start skill and set up my agency.
 Ask me one question at a time.
 ```
@@ -72,7 +72,7 @@ custom connector and use `https://wisefunnel.io/api/mcp`. [What that looks like 
 
 ```sh
 npm install -g github:lecfmpp/wisefunnel-agent
-wf skills install                 # --host codex | cursor | gemini, or --dir <folder>
+wf skills install                 # --host codex | cursor | antigravity | gemini, or --dir <folder>
 wf init --agency "Northlight Marketing" --name "Sam" --email "sam@example.com" --booking "https://cal.com/sam"
 wf status
 ```
@@ -122,7 +122,7 @@ version 0.2.0. Everything is open source, so every line can be checked against t
 | Area | What is true today | Read more |
 |---|---|---|
 | **What it is** | An AI marketing agency for local businesses: find, reach out, book, build, close, grow. 12 skills in Markdown and one command line, `wf`, with nearly 40 commands. | [How it works](#how-it-works) · [Command reference](docs/cli.md) |
-| **AI / LLM** | Runs on your agent's plan. No model ships with it and no model key is needed. Skills install for Claude Code, Codex, Cursor and Gemini CLI, and any agent with a shell can run `wf`. | [Runs on your plan](#runs-on-the-plan-you-already-pay-for) |
+| **AI / LLM** | Runs on your agent's plan. No model ships with it and no model key is needed. Skills install for Claude Code, Codex, Cursor and Antigravity CLI, and any agent with a shell can run `wf`. | [Runs on your plan](#runs-on-the-plan-you-already-pay-for) |
 | **Finding businesses** | Google Places with your own key, your agent's web search, or a CSV. Every business records where it came from. It never invents one. | [`wf-find-businesses`](skills/wf-find-businesses/SKILL.md) |
 | **Fit and audit** | A 0 to 100 fit score against the clients you want, and a 10-point website check (security, speed, phones, Google title and description, tap-to-call, a form or booking link, local business data, a maintained look) that turns every gap into a service to sell. | [`wf-website-audit`](skills/wf-website-audit/SKILL.md) |
 | **Channels** | Email (Resend or your own mailbox), texts (Twilio or your own phone) and AI calls (ElevenLabs), in one sequence that stops when they reply. | [`wf-autopilot`](skills/wf-autopilot/SKILL.md) · [`wf-ai-caller`](skills/wf-ai-caller/SKILL.md) |
@@ -168,7 +168,7 @@ version 0.2.0. Everything is open source, so every line can be checked against t
 
 | | **Open source, on your computer** | **WiseFunnel connector, in Claude chat** |
 |---|---|---|
-| Where | Claude Code, Codex, Cursor, Gemini CLI or any agent with a shell | claude.ai and Claude Desktop |
+| Where | Claude Code, Codex, Cursor, Antigravity CLI or any agent with a shell | claude.ai and Claude Desktop |
 | What you install | `wf` + the skills in this repo | Nothing. Add one connector URL |
 | Finding businesses | Your Google Places key, web search, or your CSV | Google Maps search, website checks and owner emails in one step |
 | Email · text · AI calls | Your own Resend, Twilio and ElevenLabs keys, or your own mailbox and phone | Built in: mailboxes, texts, four AI callers |
@@ -193,9 +193,14 @@ to manage and no per-token bill that grows each time it writes a draft.
 | **Claude Code** | ✅ `wf skills install` or the plugin | ✅ | Your Claude plan |
 | **Codex** | ✅ `--host codex` | ✅ | Your Codex plan |
 | **Cursor** | ✅ `--host cursor` | ✅ | Your Cursor plan |
-| **Gemini CLI** | ✅ `--host gemini` | ✅ | Your Gemini plan |
+| **Antigravity CLI** | ✅ `--host antigravity` | ✅ | Your Google AI plan |
+| **Gemini CLI** | ✅ `--host gemini` | ✅ | A paid Gemini API key or a company licence* |
 | **Any other agent with a shell** | ✅ `--dir <folder>` | ✅ | That agent's plan |
-| **Claude chat** | Not needed | Through the connector | Your Claude plan + WiseFunnel credits |
+| **Claude chat** | Not needed | No: uses the [hosted connector](#two-ways-to-run-it) | Your Claude plan + WiseFunnel credits |
+
+\* Google [moved personal plans from Gemini CLI to Antigravity CLI](https://developers.googleblog.com/en/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) on 18 June 2026.
+
+Codex, Cursor, Antigravity CLI and Gemini CLI share one folder, `~/.agents/skills`, so installing for one covers them all.
 
 **Why it matters**
 
@@ -496,7 +501,7 @@ draft, and it is never put on their domain without a deal.
 Nothing is sent while it is closed. Everything is saved in `~/WiseFunnel`, and the next `wf due` or `wf run` picks up whatever came due in the meantime.
 
 **Which AI does it work with?**
-Claude Code, Codex, Cursor and Gemini CLI get the skills installed for them. Any other agent that can run a command can
+Claude Code, Codex, Cursor, Antigravity CLI and Gemini CLI get the skills installed for them. Any other agent that can run a command can
 use `wf` and read the skills from a folder.
 
 **Do I need the WiseFunnel app?**

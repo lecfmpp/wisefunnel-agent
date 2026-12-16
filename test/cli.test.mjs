@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, existsSync } from 'node:fs';
+import { mkdtempSync, existsSync, readdirSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -33,4 +33,31 @@ test('the whole loop: add, build, draft, approve, send, follow up', () => {
 test('do-not-contact blocks drafts', () => {
   wf('dnc', 'owner@acme.test');
   fails('draft', 'acme', '--channel', 'email', '--subject', 'x', '--body', 'y');
+});
+
+// A throwaway home folder, so the tests never touch the real one (HOME on Linux and macOS, USERPROFILE on Windows).
+const inHome = (dir, ...a) => JSON.parse(execFileSync(process.execPath, ['bin/wf.mjs', ...a, '--json'], { env: { ...process.env, HOME: dir, USERPROFILE: dir, WF_HOME: join(dir, 'WiseFunnel'), CLAUDE_PLUGIN_ROOT: '' }, stdio: 'pipe' }).toString());
+const skillsFound = (dir) => inHome(dir, 'status').checks.find((x) => x.name.startsWith('Skills')).ok;
+const newHome = () => mkdtempSync(join(tmpdir(), 'wf-home-'));
+
+for (const [host, folder] of Object.entries({ claude: '.claude', codex: '.agents', cursor: '.agents', antigravity: '.agents', gemini: '.agents' })) {
+  test(`skills install --host ${host}: every skill lands where it is read, and status sees it`, () => {
+    const dir = newHome();
+    assert.equal(skillsFound(dir), false);
+    const r = inHome(dir, 'skills', 'install', '--host', host);
+    assert.equal(r.target, join(dir, folder, 'skills'));
+    assert.deepEqual(r.skills, readdirSync('skills'));
+    for (const n of r.skills) assert.ok(existsSync(join(r.target, n, 'SKILL.md')), n);
+    assert.deepEqual(r.oldCopies, []);
+    assert.equal(skillsFound(dir), true);
+  });
+}
+
+test('skills install: --dir, unknown hosts and copies left by 0.2.0', () => {
+  const dir = newHome();
+  assert.ok(existsSync(join(inHome(dir, 'skills', 'install', '--dir', join(dir, 'mine')).target, 'wf-quick-start', 'SKILL.md')));
+  assert.throws(() => inHome(dir, 'skills', 'install', '--host', 'nope'));
+  mkdirSync(join(dir, '.codex', 'skills', 'wf-quick-start'), { recursive: true });
+  assert.equal(skillsFound(dir), true);
+  assert.deepEqual(inHome(dir, 'skills', 'install', '--host', 'codex').oldCopies, [join(dir, '.codex', 'skills')]);
 });
