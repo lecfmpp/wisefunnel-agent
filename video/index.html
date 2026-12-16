@@ -311,7 +311,7 @@
       </section>
 
       <!-- 8 · open source -->
-      <section id="os" class="clip" data-start="58.4" data-duration="6.0" data-track-index="4">
+      <section id="os" class="clip" data-start="58.4" data-duration="3.6" data-track-index="4">
         <div class="cap"><span class="n">08</span><h2>Prefer your own setup? <em>Free and open source.</em></h2></div>
         <div class="win" id="os-t">
           <div class="wbar"><b></b><b></b><b></b><span class="t">Claude Code · terminal</span><span class="tag">Sample data</span></div>
@@ -324,16 +324,12 @@
             <div class="ln os-l"><span class="dim">Your keys · your files · MIT</span></div>
           </div></div>
         </div>
-        <div class="win" id="os-d">
-          <div class="wbar"><b></b><b></b><b></b><span class="t"><img src="assets/wisefunnel-mark.png" alt="" />wf dashboard · on your computer</span><span class="tag">Sample data</span></div>
-          <div class="wvp"><img class="shot" id="os-img" src="assets/app/dashboard-local.png" style="width:1920px" alt="" /></div>
-        </div>
       </section>
 
       <!-- 9 · cta -->
-      <section id="s9" class="clip" data-start="63.9" data-duration="5.6" data-track-index="1">
+      <section id="s9" class="clip" data-start="61.7" data-duration="7.8" data-track-index="1">
         <div class="center">
-          <div class="logos" id="s9-logo"><img src="assets/claude-mark.svg" style="width:84px" alt="Claude" /><span class="plus">+</span><img src="assets/wisefunnel-mark.png" style="width:84px" alt="" /></div>
+          <div class="logos" id="s9-logo"><img id="s9-wf" src="assets/wisefunnel-mark.png" style="width:110px" alt="WiseFunnel" /><span class="plus" id="s9-plus">+</span><img id="s9-cl" src="assets/claude-mark.svg" style="width:104px" alt="Claude" /></div>
           <h1 class="title-big" id="s9-t">Your marketing agency,<br /><em>on autopilot.</em></h1>
           <div class="repo" id="s9-repo">github.com/lecfmpp/wisefunnel-agent <span class="star">★ Star</span></div>
           <p class="fine" id="s9-f"><b>Claude connector</b> at wisefunnel.io · <b>Open source</b> for Claude Code, Codex, Cursor</p>
@@ -354,8 +350,8 @@
       <audio id="a-w8" src="assets/audio/whoosh.mp3" data-start="49.8" data-duration="1.4" data-track-index="11" data-volume="0.16"></audio>
       <audio id="a-w9" src="assets/audio/whoosh.mp3" data-start="53.4" data-duration="1.4" data-track-index="11" data-volume="0.16"></audio>
       <audio id="a-w10" src="assets/audio/whoosh.mp3" data-start="58.4" data-duration="1.4" data-track-index="11" data-volume="0.16"></audio>
-      <audio id="a-w11" src="assets/audio/whoosh.mp3" data-start="61.2" data-duration="1.4" data-track-index="11" data-volume="0.16"></audio>
-      <audio id="a-w12" src="assets/audio/whoosh.mp3" data-start="63.9" data-duration="1.4" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="a-w11" src="assets/audio/whoosh.mp3" data-start="61.7" data-duration="1.4" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="a-w12" src="assets/audio/whoosh.mp3" data-start="63.3" data-duration="1.4" data-track-index="11" data-volume="0.16"></audio>
       <audio id="a-c0" src="assets/audio/click.mp3" data-start="8.8" data-duration="0.3" data-track-index="12" data-volume="0.4"></audio>
       <audio id="a-c1" src="assets/audio/click.mp3" data-start="18.9" data-duration="0.3" data-track-index="12" data-volume="0.4"></audio>
       <audio id="a-c2" src="assets/audio/click.mp3" data-start="27.4" data-duration="0.3" data-track-index="12" data-volume="0.4"></audio>
@@ -516,18 +512,20 @@
       // 8 · open source (58.4–64.4)
       push("#c5 .win", "#c5 .cap", "#os-t", "#os .cap", 58.4, 1);
       $$(".os-l").forEach((l, i) => fadeIn(l, 58.9 + i * 0.36, 0.12));
-      push("#os-t", null, "#os-d", null, 61.2, 1);
-      set("#os-img", 61.2, [0, 0, 0.933]);
-      cam("#os-img", 61.8, 2.0, [0, 0, 0.933], [40, 30, 1.25]);
-      tl.to("#os", { opacity: 0, duration: 0.3 }, 63.8);
-      tl.to("#brand", { opacity: 0, duration: 0.3 }, 63.8);
+      tl.to("#os", { opacity: 0, duration: 0.3 }, 61.6);
+      tl.to("#brand", { opacity: 0, duration: 0.3 }, 61.6);
 
-      // 9 · cta (63.9–69.5)
-      tl.fromTo("#s9-logo", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 64.1);
-      rise("#s9-t", 64.3, { y: 40 });
-      rise("#s9-repo", 65.0);
-      rise("#s9-f", 65.5);
-      tl.fromTo("#s9-repo .star", { scale: 1 }, { scale: 1.12, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 66.2);
+      // 9 · close: WiseFunnel logo, then Claude joins, then the tagline and the links (61.7–69.5)
+      tl.set("#s9-logo", { y: 170 }, 61.7);
+      tl.fromTo("#s9-wf", { opacity: 0, scale: 0.5, x: 102 }, { opacity: 1, scale: 1.5, x: 102, duration: 0.6, ease: "back.out(1.8)" }, 61.9);
+      tl.to("#s9-wf", { scale: 1, x: 0, duration: 0.6, ease: "power3.inOut" }, 63.0);
+      tl.fromTo("#s9-plus", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 63.25);
+      tl.fromTo("#s9-cl", { opacity: 0, x: 80, rotation: -90 }, { opacity: 1, x: 0, rotation: 0, duration: 0.6, ease: "back.out(1.6)" }, 63.35);
+      tl.to("#s9-logo", { y: 0, duration: 0.6, ease: "power3.inOut" }, 64.2);
+      rise("#s9-t", 64.45, { y: 40 });
+      rise("#s9-repo", 65.2);
+      rise("#s9-f", 65.7);
+      tl.fromTo("#s9-repo .star", { scale: 1 }, { scale: 1.12, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 66.4);
 
       window.__timelines["main"] = tl;
       tl.seek(0);
