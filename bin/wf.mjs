@@ -184,7 +184,7 @@ Workspace: ${store.home()}  ${c.dim('(set WF_HOME to move it)')}`);
     db.businesses.push(b);
     store.log(db, 'added', { id: b.id, source: b.source });
     store.save(db);
-    emit(b, () => out(`${c.green('+')} ${c.bold(b.name)} ${c.dim(b.id)}  ${b.website ? b.website : c.yellow('no website')}`));
+    emit(b, () => out(`${c.green('+')} ${c.bold(b.name)} ${c.dim(b.id)}  ${b.website ? b.website : c.yellow('no website saved: look them up before you tell them they have none')}`));
   },
 
   update() {

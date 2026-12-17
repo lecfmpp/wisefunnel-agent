@@ -59,6 +59,7 @@ wf draft <id> --channel call --body "…"
 
 ## Never
 
+- Say a business has no website because the field is empty. Empty means nobody saved one. Search for it first: if they have a site, save it with `wf update <id> --website …` and audit it; if you cannot check, ask the user or open with something you did verify.
 - Claim you are a customer, a neighbour or Google.
 - Promise rankings, "guaranteed leads" or results.
 - Mention competitors by name or shame the business.

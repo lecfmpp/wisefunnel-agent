@@ -61,3 +61,12 @@ test('skills install: --dir, unknown hosts and copies left by early builds', () 
   assert.equal(skillsFound(dir), true);
   assert.deepEqual(inHome(dir, 'skills', 'install', '--host', 'codex').oldCopies, [join(dir, '.codex', 'skills')]);
 });
+
+test('adding a business without a website says to look them up first', () => {
+  const dir = newHome();
+  const run = (...a) => execFileSync(process.execPath, ['bin/wf.mjs', ...a], { env: { ...process.env, WF_HOME: dir }, stdio: 'pipe' }).toString();
+  const add = (...a) => run('add', ...a);
+  run('init', '--agency', 'Test Agency', '--name', 'Sam', '--email', 'sam@example.com');
+  assert.match(add('--name', 'No Site Plumbing'), /look them up before you tell them/);
+  assert.doesNotMatch(add('--name', 'Has Site Plumbing', '--website', 'example.com'), /look them up/);
+});

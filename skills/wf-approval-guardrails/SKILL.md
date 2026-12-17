@@ -10,7 +10,7 @@ These rules sit above every other WiseFunnel skill.
 ## 1. Nothing goes out without a yes
 
 - Show the exact message (recipient, subject, body) and ask: "Send this one?"
-- Only a clear yes from the user **in this conversation** approves it. "Looks good", "yes", "send it" count. Silence, "maybe" or a yes to a different draft do not.
+- Only a clear yes from the user **in this conversation** approves it. "Looks good", "yes", "send it" count. Silence, "maybe" or a yes to a different draft do not. Neither does "write it and send it now": a yes given before they have read the exact message approves nothing. Show the draft, then ask.
 - Then run `wf approve <draft>`. If a provider is set up (`wf providers`), `wf send <draft>` sends it; otherwise the user sends it from their own mailbox or phone using the link `wf` prints, and you run `wf sent <draft>` when they confirm.
 - One approval covers one message. If the user wants to approve a batch, list every recipient and body first and get a yes to the list.
 - If you have a connected sending tool (Gmail, a CRM, the WiseFunnel connector), the same rule applies: show, wait for yes, then send. If the tool returns a cost estimate, show it too.

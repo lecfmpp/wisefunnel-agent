@@ -37,7 +37,7 @@ wf add --name "Exact Business Name" --city "Kitchener" --niche "plumber" \
   --rating 4.7 --reviews 86 --services "Drain cleaning, Water heaters" --source "https://maps.google.com/?cid=…"
 ```
 
-Leave out any flag you have no real value for. When done, run `wf list` and show the user what was added.
+Leave out any flag you have no real value for. If you leave out `--website`, look for their site first: later messages treat an empty website as "they have none". When done, run `wf list` and show the user what was added.
 
 ## Then score the fit
 
