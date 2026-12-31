@@ -109,3 +109,9 @@ test('a website nobody could read is not sold as a weak one', () => {
   const unread = biz({ website: 'https://x.test', audit: { score: null, unread: true, findings: [] } });
   assert.ok(!money.opportunities(unread).some((o) => o.service === 'website'));
 });
+
+test('a job title is never used as a first name', () => {
+  for (const o of ['', undefined, 'Owner', 'owner / manager', 'The Owner', 'N/A', 'General Manager']) assert.equal(seq.firstName(o), 'there', o);
+  assert.equal(seq.firstName('Tyler Cross'), 'Tyler');
+  assert.equal(seq.firstName('Dr. Khulood Murad'), 'Dr. Murad');
+});

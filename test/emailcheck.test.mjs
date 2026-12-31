@@ -6,7 +6,7 @@ const mx = (answer) => async () => { if (answer instanceof Error) throw answer; 
 const dns = (code) => Object.assign(new Error(code), { code });
 
 test('made-up, unattended and scraped addresses are refused', () => {
-  for (const e of ['', 'owner', 'you@example.com', 'name@roofing.ca', 'noreply@roofing.ca', 'info@yourdomain.com', 'logo@2x.png', 'abc@sentry.io', 'info@www.roofing.ca']) assert.equal(looksReal(e), false, e);
+  for (const e of ['', 'owner', 'you@example.com', 'name@roofing.ca', 'noreply@roofing.ca', 'info@yourdomain.com', 'logo@2x.png', 'frame-c685@mhtml.blink', 'abc@sentry.io', 'info@www.roofing.ca']) assert.equal(looksReal(e), false, e);
   for (const e of ['info@roofing.ca', 'Sam.Lee@roofing-kitchener.com', 'sampleroofing@gmail.com', 'info@sentrysecurity.ca']) assert.equal(looksReal(e), true, e);
 });
 
