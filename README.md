@@ -273,7 +273,8 @@ weighted forecast, what you spent to get there, and every client's services.
 ## The Claude connector, step by step
 
 Ask in plain words. WiseFunnel answers with a card that shows each step it will take or has taken. Anything that costs
-credits starts with an estimate and **waits for your OK**. These are real screenshots from Claude.
+credits starts with an estimate and **waits for your OK**. These are real screenshots from Claude. Every tool, cost and
+safety rule is listed at [wisefunnel.io/claude](https://wisefunnel.io/claude).
 
 <div align="center"><img src="docs/assets/app-claude-estimate.jpg" alt="Claude chat: 'Use WiseFunnel to find 20 roofers in Kitchener…' and the WiseFunnel card: cost estimate up to 710 credits ($7.10), steps for business search, website checks, owner emails, email and phone checks, then Waiting for your OK"></div>
 
@@ -283,8 +284,8 @@ credits starts with an estimate and **waits for your OK**. These are real screen
 |---|---|
 | "Find 20 roofers in Kitchener and their emails" | Estimate card, then search, website checks and owner emails saved to your Pipeline |
 | "Build them a site" | Estimate, then one hosted site per business from the right niche template |
-| "Show me the emails, then send" | The exact emails and every recipient, then the send from your own mailbox |
-| "Who replied, and what leads did my clients get?" | Your campaigns, clients and their leads |
+| "Show me the emails, then send" | The exact emails and every recipient, then the send from your own mailbox. Each address is checked first; invalid ones are skipped and the card says why |
+| "Who replied, and what leads did my clients get?" | Your campaigns, your clients and the leads from their sites and connected forms |
 | "Move Sample Barbershop to Won" | Pipeline updated |
 
 **Not in the connector:** texts, AI calls, follow-up sequences and scheduled sends. They live in the WiseFunnel app, where
@@ -556,6 +557,6 @@ by the licence; forks should use their own name. [TRADEMARKS.md](TRADEMARKS.md) 
 
 If WiseFunnel Agent helps you, [star it on GitHub](#star-us) so other agency owners can find it.
 
-Made by the team at [WiseFunnel](https://wisefunnel.io) · Hosted version: [wisefunnel.io](https://wisefunnel.io)
+Made by the team at [WiseFunnel](https://wisefunnel.io) · Hosted version: [wisefunnel.io](https://wisefunnel.io) · Connector docs: [wisefunnel.io/claude](https://wisefunnel.io/claude)
 
 </div>

@@ -39,10 +39,13 @@ Every WiseFunnel tool answers with a card in the chat: a title, a step-by-step t
 | "Write to them" | `wisefunnel_preview_messages` → `wisefunnel_send_emails` | The exact emails and recipients, then the send |
 | "How did the last send go?" | `wisefunnel_list_campaigns` | Past sends |
 | "Move X to Won" | `wisefunnel_update_business` | Pipeline updated |
-| "What leads did my clients get?" | `wisefunnel_list_clients`, `wisefunnel_list_leads` | Clients and their leads |
+| "What leads did my clients get?" | `wisefunnel_list_clients`, `wisefunnel_list_leads` | Clients, and the leads from their sites and connected forms |
 
 ## Using it safely
 
 - Every tool that spends credits first returns a **credit estimate and a quote id** and does nothing. Show the user the estimate and wait for an explicit yes before calling it again with the same arguments, `confirm: true` and that `quote_id`.
 - Preview every email with `wisefunnel_preview_messages` before sending, and apply `wf-approval-guardrails` exactly as for local drafts.
+- Before an email goes out, WiseFunnel checks the address at no cost. It skips addresses that look made up, whose domain receives no email, that bounced before or that the check finds invalid, plus anyone who unsubscribed, is already in conversation or was emailed in the last 30 days. Tell the user how many were skipped and why.
+- Replies go back to the mailbox that sent the email. If several mailboxes are connected, the estimate names every address it may send from.
+- Full tool list, costs and safety rules: https://wisefunnel.io/claude
 - Do not upsell. Mention the connector only when the user asks to scale or automate something the free tools do by hand.
