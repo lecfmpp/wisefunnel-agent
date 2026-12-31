@@ -35,4 +35,4 @@ Call steps in the sequence become call drafts. Their body is the brief, starting
 - Asked not to be called → `wf reply <id> --intent stop` (adds them to do-not-contact)
 - Voicemail or no answer → nothing; the sequence goes on
 
-Calls cost money per minute on the user's accounts (about $0.25 a call in `wf costs`). Check the law on automated and AI calls where the business is before the first call (`wf-approval-guardrails`).
+Calls cost money per minute on the user's accounts (`wf costs` starts at an example of $0.60 a call; set yours with `wf costs set call …`). Check the law on automated and AI calls where the business is before the first call (`wf-approval-guardrails`).

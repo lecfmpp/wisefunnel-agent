@@ -15,13 +15,13 @@ Every command accepts `--json` for machine-readable output. Errors exit with cod
 | `wf update <id> --field value …` | Fixes or adds details (same flags as `add`, plus `--tagline`, `--owner` and `--site-url` for a hosted demo). |
 | `wf list [--stage <stage>]` | The pipeline as a table. |
 | `wf show <id>` | One business with its audit, demo site and notes. IDs can be shortened to any unique prefix. |
-| `wf audit <id \| all \| url>` | Scores a home page 0–100 on ten checks. `all` checks every business not yet audited. |
+| `wf audit <id \| all \| url>` | Scores a home page 0–100 on ten checks. `all` checks every business not yet audited, or that could not be read last time. |
 | `wf templates` | Lists site templates and the niches each one fits. |
 | `wf build <id> [--template name]` | Writes a one-file demo site to `~/WiseFunnel/sites/<id>/index.html`. |
 | `wf draft <id> --channel email\|sms\|call --body "…" [--subject "…" --to … --body-file f.txt]` | Saves a message as **pending** and lists any problems (length, opt-out, signature, placeholders, promises). `\n` in `--body` becomes a new line. |
 | `wf outbox [--all]` | Drafts waiting for approval (or every draft). |
 | `wf approve <draft> [--by name] [--send] [--dry-run]` | Marks a clean draft approved and prints a `mailto:` or `sms:` link; `--send` sends it through your provider. Refuses drafts with problems unless `--force`. |
-| `wf send <draft> [--dry-run]` | Sends an approved draft through Resend, Twilio or ElevenLabs. |
+| `wf send <draft> [--dry-run]` | Sends an approved draft through Resend, Twilio or ElevenLabs. Refuses an email address that is made up or whose domain receives no email. |
 | `wf reject <draft> [reason]` | Throws a draft away. |
 | `wf sent <draft>` | Logs that you sent it; the business moves to Contacted. |
 | `wf stage <id> <stage>` | New, Audited, Demo built, Contacted, Replied, Meeting, Proposal, Won, Lost. |
@@ -29,7 +29,7 @@ Every command accepts `--json` for machine-readable output. Errors exit with cod
 | `wf due [--days n]` | Follow-ups due now (or within n days): touches on day 3, 7 and 14, then stop. |
 | `wf sequences` | Lists sequences (built-in and yours in `~/WiseFunnel/sequences`). |
 | `wf enroll <id\|all> [--sequence default] [--min-fit 60] [--start date]` | Starts a sequence. Skips do-not-contact and businesses with no way to reach them. |
-| `wf run [--dry-run] [--any-time] [--now date]` | One tick: drafts or sends every step that is due, within hours and daily limits, and stops sequences that got a reply. |
+| `wf run [--dry-run] [--any-time] [--now date]` | One tick: drafts or sends every step that is due, within hours and daily limits, and stops sequences that got a reply. An email step to an address that cannot receive email is skipped. |
 | `wf autopilot [on --accept-responsibility \| off \| set --hours 9-17 --cap-email 40 --cap-sms 20 --cap-call 15]` | Whether `wf run` sends by itself. Off by default. |
 | `wf reply <id> --intent interested\|question\|not-now\|stop [--text …]` | Records a reply and stops the sequence. `stop` adds them to do-not-contact. |
 | `wf meeting <id> --at "YYYY-MM-DD HH:MM" [--minutes 30]` | Stage Meeting, sequence stopped, calendar file in the outbox. |
@@ -60,6 +60,8 @@ Every command accepts `--json` for machine-readable output. Errors exit with cod
 | Copyright year current or last year | 5 |
 
 No website scores 0. A site that does not load or answers with an error scores 5.
+
+A site that blocks automated visits gets no score: it is marked unread, and nothing is said about it in a message. When a page is drawn by JavaScript, the checks that cannot be made from its code (tap-to-call, form, headline, business data) show `?` and cost no points.
 
 ## Forecast odds
 

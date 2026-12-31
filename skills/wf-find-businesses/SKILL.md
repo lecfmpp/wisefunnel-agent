@@ -10,6 +10,7 @@ description: Finds real local businesses that match the user's ideal client and 
 - **Only real businesses you actually found.** Never invent a business, phone, email, rating or review count. If a field is not on a public page you saw, leave it empty.
 - Record where each one came from with `--source` (a URL, "google-maps", "csv:file.csv").
 - Skip national chains and franchises: they do not buy websites from local agencies.
+- Copy emails from the business's own site or profile. Never guess one (`info@` plus the domain): wrong addresses bounce, and bounces send the user's next emails to spam.
 - Skip anything already in `wf list`.
 
 ## Where to look, best first

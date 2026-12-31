@@ -14,6 +14,8 @@ Every message is saved as a draft and **waits for the user's yes** (see `wf-appr
 3. **A tiny ask:** "Want the link?" — not "book a call".
 4. **Sign-off** with the user's real name and agency, and an opt-out line.
 
+Plain text only: no pictures or attachments in a first email, and one link at most. Say "I built" only when the demo exists.
+
 Example (sample business):
 
 ```text

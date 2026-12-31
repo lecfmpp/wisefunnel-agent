@@ -7,7 +7,7 @@ description: Runs outreach on its own — enrolls businesses in a sequence of em
 
 ## The sequence
 
-`wf sequences` lists them. The built-in `default` is six touches over 12 days: day 0 email, day 1 AI call, day 2 text, day 5 email, day 8 AI call, day 12 last email. It stops the moment a business replies, books, or says stop. To change words or timing, copy `sequences/default.json` into `~/WiseFunnel/sequences/`, edit it, and enroll with `--sequence <name>`. Variables: `{{name}} {{greeting}} {{finding}} {{upsell}} {{siteUrl}} {{booking}} {{yourName}} {{agency}}`.
+`wf sequences` lists them. The built-in `default` is six touches over 12 days: day 0 email, day 1 AI call, day 2 text, day 5 email, day 8 AI call, day 12 last email. It stops the moment a business replies, books, or says stop. It mentions a site draft only when the business has a link to one (`wf update <id> --site-url …`), so build and host the draft first when you can. To change words or timing, copy `sequences/default.json` into `~/WiseFunnel/sequences/`, edit it, and enroll with `--sequence <name>`. Variables: `{{name}} {{greeting}} {{finding}} {{upsell}} {{siteUrl}} {{booking}} {{yourName}} {{agency}}`.
 
 ## Enroll and run
 
@@ -39,5 +39,12 @@ wf autopilot set --hours 9-17 --cap-email 40 --cap-sms 20 --cap-call 15
 wf autopilot on --accept-responsibility   # only when the user asks, see wf-approval-guardrails
 wf autopilot off
 ```
+
+## Staying out of spam
+
+- `wf` skips made-up addresses and domains that receive no email, and says so in the result. Find the right address and save it with `wf update <id> --email …`.
+- That check cannot tell whether the mailbox itself exists. If a message bounces, do not write to that address again.
+- Keep the first email plain: no pictures, no attachments, one link at most.
+- Send from a domain with SPF, DKIM and DMARC set up (Resend shows the records to add).
 
 Keep volumes human. A new sending domain should start at 20–30 emails a day and grow slowly.

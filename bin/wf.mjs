@@ -106,7 +106,7 @@ ${c.bold('3 · Book, build, close')}
 
 ${c.bold('4 · Money and pipeline')}
   wf services [set website --setup 1500 --monthly 99]        What you sell
-  wf costs [set call 0.25]                                   What each action costs you
+  wf costs [set call 0.60]                                   What each action costs you
   wf report      wf dashboard      wf list [--stage New]      wf show <id>
   wf stage <id> <stage>    wf note <id> "…"    wf due    wf dnc <email|phone>
   wf showcase    wf update <id> --site-url https://… --owner "First Last" …
@@ -237,7 +237,7 @@ Workspace: ${store.home()}  ${c.dim('(set WF_HOME to move it)')}`);
       if (!items.length) return out(c.dim('Nothing here yet. Ask your agent to find businesses, or: wf add --name …'));
       out(c.dim(pad('ID', 30) + pad('BUSINESS', 30) + pad('SCORE', 7) + pad('STAGE', 12) + 'WEBSITE'));
       for (const b of items) {
-        const s = b.audit ? pad(String(b.audit.score), 7) : pad('–', 7);
+        const s = b.audit ? pad(String(b.audit.score ?? '?'), 7) : pad('–', 7);
         out(pad(b.id, 30) + pad(b.name, 30) + (b.audit ? scoreColor(s) : c.dim(s)) + pad(b.stage, 12) + (b.website || c.yellow('none')));
       }
       out(c.dim(`\n${items.length} business${items.length === 1 ? '' : 'es'}`));
@@ -251,7 +251,7 @@ Workspace: ${store.home()}  ${c.dim('(set WF_HOME to move it)')}`);
       out(`${c.bold(b.name)}  ${c.dim(b.id)}  ${c.orange(b.stage)}`);
       for (const k of ['niche', 'city', 'address', 'website', 'phone', 'email', 'rating', 'reviews', 'services']) if (b[k]) out(`  ${pad(k, 10)}${b[k]}`);
       if (b.audit) {
-        out(`\n  Website score ${scoreColor(b.audit.score)}/100 (${grade(b.audit.score)}) — ${b.audit.summary}`);
+        out(b.audit.unread ? `\n  Website ${b.audit.summary.toLowerCase()}` : `\n  Website score ${scoreColor(b.audit.score)}/100 (${grade(b.audit.score)}) — ${b.audit.summary}`);
         for (const f of b.audit.findings.filter((x) => !x.ok)) out(`   ${c.red('✗')} ${f.text}`);
       }
       if (b.site) out(`\n  Demo site  ${b.site.path}`);
@@ -266,7 +266,7 @@ Workspace: ${store.home()}  ${c.dim('(set WF_HOME to move it)')}`);
       return emit(r, () => printAudit(ref, r));
     }
     const db = store.load();
-    const targets = ref === 'all' ? db.businesses.filter((b) => !b.audit) : [store.find(db, ref)];
+    const targets = ref === 'all' ? db.businesses.filter((b) => !b.audit || b.audit.unread) : [store.find(db, ref)];
     const results = [];
     for (const b of targets) {
       if (!json) out(c.dim(`Checking ${b.name}${b.website ? ' — ' + b.website : ''} …`));
@@ -443,7 +443,7 @@ Workspace: ${store.home()}  ${c.dim('(set WF_HOME to move it)')}`);
   report() {
     const db = store.load();
     const by = Object.fromEntries(store.STAGES.map((s) => [s, db.businesses.filter((b) => b.stage === s).length]));
-    const scored = db.businesses.filter((b) => b.audit);
+    const scored = db.businesses.filter((b) => b.audit?.score != null);
     const avg = scored.length ? Math.round(scored.reduce((a, b) => a + b.audit.score, 0) / scored.length) : null;
     const sent = db.drafts.filter((d) => d.status === 'sent').length;
     const replied = by.Replied + by.Meeting + by.Proposal + by.Won;
@@ -666,7 +666,7 @@ Workspace: ${store.home()}  ${c.dim('(set WF_HOME to move it)')}`);
       for (const [ch, s] of Object.entries(st)) out(`${s.ready ? c.green('✓') : c.dim('○')} ${pad(ch, 7)}${pad(s.provider, 22)}${s.ready ? '' : c.dim('missing ' + s.missing.join(', '))}`);
       out(`${e.GOOGLE_PLACES_API_KEY ? c.green('✓') : c.dim('○')} ${pad('find', 7)}${pad('Google Places', 22)}${e.GOOGLE_PLACES_API_KEY ? '' : c.dim('missing GOOGLE_PLACES_API_KEY')}`);
       out(c.dim(`\n  Put keys in ${join(store.paths().root, '.env')} or your environment. Without them you send from your own mailbox and phone.`));
-      out(c.dim('  Or skip keys: the WiseFunnel connector does all of this from Claude (wisefunnel.io/api/mcp).'));
+      out(c.dim('  Or skip keys: the WiseFunnel connector finds businesses, builds sites and sends email from Claude (wisefunnel.io/api/mcp).'));
     });
   },
 
@@ -815,8 +815,9 @@ function findDraft(db) {
 }
 
 function printAudit(name, r) {
+  if (r.unread) return out(`${c.bold(name)}  ${c.yellow('?')} ${r.summary}`);
   out(`${c.bold(name)}  ${scoreColor(r.score)}/100 ${c.dim('grade ' + grade(r.score))}  ${r.summary || ''}`);
-  for (const f of r.findings) out(`  ${f.ok ? c.green('✓') : c.red('✗')} ${f.text}${f.ok ? '' : c.dim(`  (−${f.of - f.points})`)}`);
+  for (const f of r.findings) out(`  ${f.unsure ? c.yellow('?') : f.ok ? c.green('✓') : c.red('✗')} ${f.text}${f.ok ? '' : c.dim(`  (−${f.of - f.points})`)}`);
   if (r.ms) out(c.dim(`  loaded in ${(r.ms / 1000).toFixed(1)}s`));
 }
 

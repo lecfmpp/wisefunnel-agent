@@ -11,7 +11,8 @@ Run `wf audit <id>` for one business, `wf audit all` for every business not yet 
 
 | Score | Grade | What to pitch |
 |---|---|---|
-| 0 | F | **No website.** The easiest pitch there is: "people who search for you cannot find you." |
+| – | – | **Could not be read:** the site blocks automated visits. Open it in a browser and look before you say anything about it. |
+| 0 | F | **No website** on record. Search for one first. If there is none, it is the easiest pitch: "people who search for you cannot find you." |
 | 5 | F | Site is down or erroring. Tell them — many owners do not know. |
 | 1–54 | D–F | A new website. Lead with the one problem they will feel most. |
 | 55–84 | B–C | A rebuild or a fix list. Lead with phones: tap-to-call and a form. |
@@ -27,6 +28,8 @@ Owners do not care about meta tags. Translate the **single biggest** finding:
 - `Not secure` → "Chrome shows 'Not secure' next to your name before the page opens."
 - `Footer year out of date` → "The footer still says 2019, which makes the business look closed."
 - `No website` → "When someone searches 'plumber Kitchener', you're not there."
+
+A finding marked `?` could not be told from the page's code. Look at the page before you mention it. Never tell an owner they have no booking or form without looking: many use a button to Squire, Booksy or Jobber.
 
 Never exaggerate, never say a site is "terrible", and never claim a score is a Google ranking. The audit checks the home page only; say so if asked.
 
