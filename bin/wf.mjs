@@ -24,7 +24,7 @@ const WISEFUNNEL_GALLERY = [
   { name: 'How a scroll-film site is made', url: 'https://wisefunnel.io/templates/scroll-film' },
   { name: 'Power washing template breakdown', url: 'https://wisefunnel.io/templates/scroll-film-power-washing' },
   { name: 'Detailing template breakdown', url: 'https://wisefunnel.io/templates/scroll-film-detailing' },
-  { name: 'All templates', url: 'https://wisefunnel.io/templates' },
+  { name: 'All templates', url: 'https://wisefunnel.io/#templates' },
 ];
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -666,7 +666,7 @@ Workspace: ${store.home()}  ${c.dim('(set WF_HOME to move it)')}`);
       for (const [ch, s] of Object.entries(st)) out(`${s.ready ? c.green('✓') : c.dim('○')} ${pad(ch, 7)}${pad(s.provider, 22)}${s.ready ? '' : c.dim('missing ' + s.missing.join(', '))}`);
       out(`${e.GOOGLE_PLACES_API_KEY ? c.green('✓') : c.dim('○')} ${pad('find', 7)}${pad('Google Places', 22)}${e.GOOGLE_PLACES_API_KEY ? '' : c.dim('missing GOOGLE_PLACES_API_KEY')}`);
       out(c.dim(`\n  Put keys in ${join(store.paths().root, '.env')} or your environment. Without them you send from your own mailbox and phone.`));
-      out(c.dim('  Or skip keys: the WiseFunnel connector finds businesses, builds sites and sends email from Claude (wisefunnel.io/api/mcp).'));
+      out(c.dim('  Or skip keys: the WiseFunnel connector finds businesses, builds sites and sends email from Claude (wisefunnel.io/claude).'));
     });
   },
 
