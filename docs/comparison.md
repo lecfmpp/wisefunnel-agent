@@ -24,7 +24,8 @@ purpose: products change often, so check any specific tool yourself before decid
 - **You send to thousands of contacts a week.** A dedicated sequencer with warm-up and mailbox rotation is the right
   tool. WiseFunnel Agent's limits are there to keep volume low and personal.
 - **You only need a list of businesses.** A lead database is faster for a one-off export.
-- **You never want to touch a terminal.** Use the WiseFunnel connector in Claude chat instead of the open-source version.
+- **You never want to touch a terminal.** Use the WiseFunnel connector in Claude chat for finding businesses, sites and
+  email, and the WiseFunnel app for texts, AI calls and sequences.
 
 ## Where WiseFunnel Agent is strongest
 

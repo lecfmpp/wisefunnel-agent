@@ -6,6 +6,8 @@ WiseFunnel Agent helps a small agency reach the right local businesses with a us
 
 - **Autopilot is off by default.** Every message waits for your explicit yes. Turning it on needs `wf autopilot on --accept-responsibility`.
 - Every draft is checked for an opt-out line, a signature, leftover placeholders and promises of results. Autopilot never sends a draft with a problem.
+- Made-up addresses and domains that receive no email are never written to.
+- The built-in messages say only what was checked: no website draft is mentioned without a link to it, and no gap is claimed on a site that could not be read.
 - Autopilot sends only within your working hours and daily limits per channel (`wf autopilot set`).
 - The do-not-contact list is permanent and checked on every draft, approval and send. `wf reply --intent stop` adds to it.
 - A sequence stops the moment the business replies, books, or says stop.
@@ -20,4 +22,4 @@ WiseFunnel Agent helps a small agency reach the right local businesses with a us
 
 None of this is legal advice.
 
-**Data.** Everything is stored in `~/WiseFunnel` on your computer. `wf audit` downloads only the public home page you ask it to check. `wf find` sends your search to Google Places. Messages and calls go to the providers whose keys you set (Resend, Twilio, ElevenLabs), and only when you approve them or turn on autopilot. Your AI agent's own data policy applies to what you discuss with it.
+**Data.** Everything is stored in `~/WiseFunnel` on your computer. `wf audit` downloads only the public home page you ask it to check. Before an email, `wf` asks DNS whether the address's domain receives email. `wf find` sends your search to Google Places. Messages and calls go to the providers whose keys you set (Resend, Twilio, ElevenLabs), and only when you approve them or turn on autopilot. Your AI agent's own data policy applies to what you discuss with it.

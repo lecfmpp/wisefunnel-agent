@@ -1,6 +1,6 @@
 # WiseFunnel Agent
 
-> Open-source AI marketing agency for selling to local businesses. It runs inside Claude Code, Codex, Cursor or any agent with a shell: finds the right businesses, checks their websites, reaches out by email, text and AI call, books meetings, builds a demo site, and tracks what every client is worth. MIT, local-first, zero dependencies (Node 18+). A hosted version runs from Claude chat through the WiseFunnel connector (https://wisefunnel.io/api/mcp).
+> Open-source AI marketing agency for selling to local businesses. It runs inside Claude Code, Codex, Cursor or any agent with a shell: finds the right businesses, checks their websites, reaches out by email, text and AI call, books meetings, builds a demo site, and tracks what every client is worth. MIT, local-first, zero dependencies (Node 18+). The hosted WiseFunnel connector (https://wisefunnel.io/api/mcp) finds businesses, builds sites and sends email from Claude chat; hosted texts, AI calls and sequences are in the WiseFunnel app.
 
 ## Start
 - [README](https://github.com/lecfmpp/wisefunnel-agent/blob/main/README.md): what it is, quick start, costs, comparison

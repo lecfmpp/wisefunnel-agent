@@ -58,7 +58,7 @@ test('autopilot off: drafts wait for a yes, nothing is sent', async () => {
   const db = { businesses: [biz()], drafts: [], dnc: [], history: [] };
   seq.enroll(db.businesses[0], seq.loadSequence('default'), new Date('2026-12-14T09:00:00'));
   let sent = 0;
-  const r = await run(db, cfg(), { now: new Date('2026-12-14T10:00:00'), send: async () => { sent++; return {}; }, providers: { email: { ready: true } } });
+  const r = await run(db, cfg(), { now: new Date('2026-12-14T10:00:00'), send: async () => { sent++; return {}; }, providers: { email: { ready: true } }, checkEmail: async () => '' });
   assert.equal(sent, 0);
   assert.equal(r.actions[0].did, 'drafted');
   assert.equal(db.drafts[0].status, 'pending');
@@ -72,16 +72,40 @@ test('autopilot on: sends, respects hours, replies and do-not-contact', async ()
   const calls = [];
   const send = async (d) => { calls.push(d.channel); return { id: 'x1', provider: 'test' }; };
 
-  const night = await run(db, cfg(), { now: new Date('2026-12-14T22:00:00'), send, providers: ready });
+  const night = await run(db, cfg(), { now: new Date('2026-12-14T22:00:00'), send, providers: ready, checkEmail: async () => '' });
   assert.equal(night.skipped, 'Outside working hours');
 
-  const r = await run(db, cfg(), { now: new Date('2026-12-14T10:00:00'), send, providers: ready });
+  const r = await run(db, cfg(), { now: new Date('2026-12-14T10:00:00'), send, providers: ready, checkEmail: async () => '' });
   assert.deepEqual(calls, ['email']);
   assert.deepEqual(r.actions.map((a) => a.did).sort(), ['sent', 'stopped', 'stopped']);
   assert.equal(db.businesses[0].stage, 'Contacted');
   assert.equal(db.businesses[0].sequence.step, 1);
 
-  await run(db, cfg(), { now: new Date('2026-12-15T10:00:00'), send, providers: ready });
+  await run(db, cfg(), { now: new Date('2026-12-15T10:00:00'), send, providers: ready, checkEmail: async () => '' });
   assert.deepEqual(calls, ['email', 'call']);
   store.setConfig({ autopilot: { on: false } });
+});
+
+test('an address that cannot receive email is skipped and the sequence goes on', async () => {
+  const db = { businesses: [biz()], drafts: [], dnc: [], history: [] };
+  seq.enroll(db.businesses[0], seq.loadSequence('default'), new Date('2026-12-14T09:00:00'));
+  const r = await run(db, cfg(), { now: new Date('2026-12-14T10:00:00'), providers: {}, checkEmail: async () => 'roof.test does not receive email' });
+  assert.equal(r.actions[0].did, 'skipped');
+  assert.equal(db.drafts.length, 0);
+  assert.equal(db.businesses[0].sequence.step, 1);
+});
+
+test('a sequence claims only what is true: no draft site without a link, no gap nobody checked', () => {
+  const s = seq.loadSequence('default');
+  const text = (b) => s.steps.map((x) => seq.fill((x.subject || '') + ' ' + x.body, seq.variables(b, cfg()))).join('\n');
+  assert.doesNotMatch(text(biz()), /I built|made a free draft|made Sample|is still up/);
+  assert.match(text(biz({ site: { url: 'https://demo.test/roof' } })), /I built you a free draft/);
+  assert.equal(seq.variables(biz({ website: 'https://x.test' }), cfg()).finding, '');
+  assert.equal(seq.variables(biz({ website: 'https://x.test', audit: { score: null, unread: true, findings: [] } }), cfg()).finding, '');
+  assert.ok(s.steps.every((x) => !/^re:/i.test(x.subject || '')));
+});
+
+test('a website nobody could read is not sold as a weak one', () => {
+  const unread = biz({ website: 'https://x.test', audit: { score: null, unread: true, findings: [] } });
+  assert.ok(!money.opportunities(unread).some((o) => o.service === 'website'));
 });

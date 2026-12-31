@@ -38,3 +38,32 @@ test('helpers', () => {
   assert.equal(grade(90), 'A');
   assert.equal(grade(10), 'F');
 });
+
+const serve = async (status, html, run) => {
+  const real = globalThis.fetch;
+  globalThis.fetch = async () => ({ ok: status < 400, status, url: 'https://acme.ca/', text: async () => html });
+  try { return await run(); } finally { globalThis.fetch = real; }
+};
+
+test('a site that blocks robots is unread, not broken', async () => {
+  for (const [status, html] of [[403, 'Forbidden'], [200, '<title>Just a moment...</title>']]) {
+    const r = await serve(status, html, () => auditUrl('acme.ca'));
+    assert.equal(r.score, null);
+    assert.equal(r.unread, true);
+    assert.deepEqual(r.findings, []);
+  }
+  assert.equal((await serve(404, 'Not found', () => auditUrl('acme.ca'))).score, 5);
+});
+
+test('a page drawn by JavaScript is never said to lack a form', () => {
+  const shell = '<html><head><title>Acme Plumbing Kitchener</title><script src="/app.js"></script></head><body><div id="root"></div></body></html>';
+  const lead = scorePage({ finalUrl: 'https://a.ca', ms: 500, html: shell, year: 2026 }).findings.find((f) => f.check === 'lead');
+  assert.equal(lead.ok, true);
+  assert.equal(lead.unsure, true);
+});
+
+test('booking platforms and buttons count as booking', () => {
+  for (const x of ['<a href="https://getsquire.com/booking/acme">Squire</a>', '<a href="/x">Book an appointment</a>', '<a href="/x">Get a free estimate</a>']) {
+    assert.equal(scorePage({ finalUrl: 'https://a.ca', ms: 500, html: x, year: 2026 }).findings.find((f) => f.check === 'lead').ok, true, x);
+  }
+});

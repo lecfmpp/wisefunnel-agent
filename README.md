@@ -18,7 +18,7 @@ builds the website that wins them, and shows what every client is worth. Then it
 [![Dependencies](https://img.shields.io/badge/dependencies-0-2F6FEB)](package.json)
 [![License](https://img.shields.io/badge/license-MIT-3DA639)](#license)
 
-[At a glance](#at-a-glance) · [Quick start](#quick-start) · [Walkthrough](https://youtu.be/apYjaqb6QF4) · [The money](#costs-you-about-1-sells-for-1500) · [Connector](#the-claude-connector-step-by-step) · [Skills](#the-skills) · [Compare](#how-it-compares) · [FAQ](#faq) · [Docs](#documentation)
+[At a glance](#at-a-glance) · [Quick start](#quick-start) · [Walkthrough](https://youtu.be/apYjaqb6QF4) · [The money](#costs-you-under-2-sells-for-1500) · [Connector](#the-claude-connector-step-by-step) · [Skills](#the-skills) · [Compare](#how-it-compares) · [FAQ](#faq) · [Docs](#documentation)
 
 </div>
 
@@ -91,7 +91,7 @@ Node 18 or newer is the only requirement. No Docker, no database, no account. Fu
 **[▶ Watch the full walkthrough on YouTube (70 s, with sound)](https://youtu.be/apYjaqb6QF4)** · [or the MP4](docs/assets/walkthrough.mp4)
 
 **Want it hosted?** [▶ Tour the WiseFunnel app in 2 minutes](https://youtu.be/FkcpOa_XVuw): Leo, the AI agent, calls the owner,<br>
-the reply lands in your inbox, the deal closes, and Claude runs it all through the connector · [vertical version](https://youtube.com/shorts/ePX27kfyCDM)
+the reply lands in your inbox and the deal closes. Claude finds, builds and emails through the connector · [vertical version](https://youtube.com/shorts/ePX27kfyCDM)
 
 </div>
 
@@ -124,15 +124,15 @@ version 0.2.0. Everything is open source, so every line can be checked against t
 | **What it is** | An AI marketing agency for local businesses: find, reach out, book, build, close, grow. 12 skills in Markdown and one command line, `wf`, with nearly 40 commands. | [How it works](#how-it-works) · [Command reference](docs/cli.md) |
 | **AI / LLM** | Runs on your agent's plan. No model ships with it and no model key is needed. Skills install for Claude Code, Codex, Cursor and Antigravity CLI, and any agent with a shell can run `wf`. | [Runs on your plan](#runs-on-the-plan-you-already-pay-for) |
 | **Finding businesses** | Google Places with your own key, your agent's web search, or a CSV. Every business records where it came from. It never invents one. | [`wf-find-businesses`](skills/wf-find-businesses/SKILL.md) |
-| **Fit and audit** | A 0 to 100 fit score against the clients you want, and a 10-point website check (security, speed, phones, Google title and description, tap-to-call, a form or booking link, local business data, a maintained look) that turns every gap into a service to sell. | [`wf-website-audit`](skills/wf-website-audit/SKILL.md) |
-| **Channels** | Email (Resend or your own mailbox), texts (Twilio or your own phone) and AI calls (ElevenLabs), in one sequence that stops when they reply. | [`wf-autopilot`](skills/wf-autopilot/SKILL.md) · [`wf-ai-caller`](skills/wf-ai-caller/SKILL.md) |
+| **Fit and audit** | A 0 to 100 fit score against the clients you want, and a 10-point website check (security, speed, phones, Google title and description, tap-to-call, a form or booking link, local business data, a maintained look) that turns every gap into a service to sell. A site it cannot read is marked unread, never weak. | [`wf-website-audit`](skills/wf-website-audit/SKILL.md) |
+| **Channels** | Email (Resend or your own mailbox), texts (Twilio or your own phone) and AI calls (ElevenLabs), in one sequence that stops when they reply. Before each email it checks that the address can receive one. | [`wf-autopilot`](skills/wf-autopilot/SKILL.md) · [`wf-ai-caller`](skills/wf-ai-caller/SKILL.md) |
 | **Sites** | One-file demo sites from niche templates (trades, beauty, food), filled with the business's real details. Host them free on Netlify Drop, GitHub Pages or Cloudflare Pages. | [Templates](docs/templates.md) |
 | **CRM and money** | Pipeline from New to Won, setup and monthly prices per service, what you spent per business, a weighted forecast and a dashboard file. | [`wf-pipeline`](skills/wf-pipeline/SKILL.md) |
 | **Human in the loop** | Autopilot is off by default: every message waits for your yes. On, it still checks each message, keeps working hours and daily limits, honours do-not-contact and stops on reply. Every AI call says it is an AI. | [Autopilot, with brakes](#autopilot-with-brakes) |
 | **Data and privacy** | Everything lives in `~/WiseFunnel` on your computer. No server, no telemetry. Keys stay in a local `.env` and are never pasted into a chat. | [Security](SECURITY.md) |
 | **Installation** | One prompt to your agent, one npm line or a Claude Code plugin. Node 18+, nothing else. | [Quick start](#quick-start) |
 | **Quality** | Tests on Node's built-in runner, CI on Linux and Windows with Node 18, 20 and 22. | [CI](.github/workflows/ci.yml) |
-| **Hosted option** | The WiseFunnel connector runs the same playbook from Claude chat, with built-in search, mailboxes, texts, four AI callers and hosted sites. | [The connector](#the-claude-connector-step-by-step) |
+| **Hosted option** | The WiseFunnel connector finds businesses, builds hosted sites and sends email from Claude chat. Texts, AI calls and sequences run in the WiseFunnel app. | [The connector](#the-claude-connector-step-by-step) |
 
 ---
 
@@ -144,7 +144,7 @@ version 0.2.0. Everything is open source, so every line can be checked against t
 - [Two ways to run it](#two-ways-to-run-it)
 - [Runs on the plan you already pay for](#runs-on-the-plan-you-already-pay-for)
 - [What you get](#what-you-get)
-- [Costs you about $1. Sells for $1,500.](#costs-you-about-1-sells-for-1500)
+- [Costs you under $2. Sells for $1,500.](#costs-you-under-2-sells-for-1500)
 - [The pipeline: what every client is worth](#the-pipeline-what-every-client-is-worth)
 - [The Claude connector, step by step](#the-claude-connector-step-by-step)
 - [How it works](#how-it-works)
@@ -171,12 +171,13 @@ version 0.2.0. Everything is open source, so every line can be checked against t
 | Where | Claude Code, Codex, Cursor, Antigravity CLI or any agent with a shell | claude.ai and Claude Desktop |
 | What you install | `wf` + the skills in this repo | Nothing. Add one connector URL |
 | Finding businesses | Your Google Places key, web search, or your CSV | Google Maps search, website checks and owner emails in one step |
-| Email · text · AI calls | Your own Resend, Twilio and ElevenLabs keys, or your own mailbox and phone | Built in: mailboxes, texts, four AI callers |
+| Email | Your own Resend key or your own mailbox | From the mailbox you connect to WiseFunnel, up to 25 businesses at a time |
+| Texts · AI calls · sequences | Your own Twilio and ElevenLabs keys, or your own phone | Not in the connector. You set them up and start them in the WiseFunnel app |
 | Sites | One-file demo sites you host anywhere | Hosted sites from niche templates |
 | Pipeline | `~/WiseFunnel/pipeline.json` + a dashboard file | The WiseFunnel app, shared with your team |
 | Price | $0. You pay your own providers per use | Plan with credits; every paid step shows an estimate first |
 
-Both follow the same playbook: find → reach out → book → build → close → grow. Start with the free version and move to
+Both follow the same playbook: find → build → reach out → book → close → grow. Start with the free version and move to
 the connector when you want it hosted.
 
 ▶ See each side in action: [the open-source walkthrough](https://youtu.be/apYjaqb6QF4) (70 s) · [the hosted app tour](https://youtu.be/FkcpOa_XVuw) (2 min)
@@ -228,7 +229,7 @@ Codex, Cursor, Antigravity CLI and Gemini CLI share one folder, `~/.agents/skill
 
 ---
 
-## Costs you about $1. Sells for $1,500.
+## Costs you under $2. Sells for $1,500.
 
 `wf costs` adds up what each step costs you. `wf services` holds what you charge. The example below uses a full
 sequence for one business.
@@ -236,8 +237,8 @@ sequence for one business.
 | What it does for one business | Cost to you |
 |---|---|
 | Website check · owner contact · demo site | $0.15 · $0.12 · $0.25 |
-| 3 emails · 1 text · 2 AI calls | $0.03 · $0.02 · $0.50 |
-| **Total** | **≈ $1.07** |
+| 3 emails · 1 text · 2 AI calls | $0.03 · $0.02 · $1.20 |
+| **Total** | **≈ $1.77** |
 
 | What you sell (example prices, set yours) | Setup | Monthly |
 |---|---:|---:|
@@ -276,16 +277,18 @@ credits starts with an estimate and **waits for your OK**. These are real screen
 
 <div align="center"><img src="docs/assets/app-claude-estimate.jpg" alt="Claude chat: 'Use WiseFunnel to find 20 roofers in Kitchener…' and the WiseFunnel card: cost estimate up to 710 credits ($7.10), steps for business search, website checks, owner emails, email and phone checks, then Waiting for your OK"></div>
 
-<div align="center"><img src="docs/assets/app-claude-templates.jpg" alt="Claude chat: 'Show me the WiseFunnel website templates' and the card listing the website templates with their cost"></div>
+<div align="center"><img src="docs/assets/app-claude-templates.jpg" alt="Claude chat: 'Show me the WiseFunnel website templates' and the card listing the website templates with their cost"><br><sub>Captured in mid-December 2026. New templates have been added since: ask for the list to see them all.</sub></div>
 
 | Ask Claude | What happens |
 |---|---|
 | "Find 20 roofers in Kitchener and their emails" | Estimate card, then search, website checks and owner emails saved to your Pipeline |
-| "Build them a site" | One hosted site per business from the right niche template |
-| "Show me the messages, then send" | The exact emails and texts, then the send |
-| "Have the AI caller ring the ones with no email" | Leo, Maya, Marcus or Claire call, qualify and log the outcome |
-| "Put them in a sequence starting Monday" | Email, text and call steps that stop on reply |
-| "Move Sample Barbershop to Won" | Pipeline updated, client created |
+| "Build them a site" | Estimate, then one hosted site per business from the right niche template |
+| "Show me the emails, then send" | The exact emails and every recipient, then the send from your own mailbox |
+| "Who replied, and what leads did my clients get?" | Your campaigns, clients and their leads |
+| "Move Sample Barbershop to Won" | Pipeline updated |
+
+**Not in the connector:** texts, AI calls, follow-up sequences and scheduled sends. They live in the WiseFunnel app, where
+you set them up and start them yourself. The open-source version has all of them, with your own keys.
 
 ---
 
@@ -324,6 +327,7 @@ Autopilot is **off** by default. `wf run` drafts every message and it waits in `
 on with `wf autopilot on --accept-responsibility`. Even then, it:
 
 - Checks every message for an opt-out line, a signature, leftover placeholders and promises.
+- Skips made-up email addresses and domains with no mail server. Bounces push your next emails to spam.
 - Sends only within working hours and daily limits per channel.
 - Never contacts anyone on the do-not-contact list.
 - Stops a sequence the moment the business replies.
@@ -359,7 +363,7 @@ No forms, no sequence builder. Brief it the way you would brief a good hire:
 | [`wf-pipeline`](skills/wf-pipeline/SKILL.md) | Runs the CRM: deals, services, revenue, upsells and the dashboard |
 | [`wf-proposal`](skills/wf-proposal/SKILL.md) | Writes a one-page proposal with your own prices |
 | [`wf-approval-guardrails`](skills/wf-approval-guardrails/SKILL.md) | Enforces your yes, the autopilot rules, do-not-contact, CASL / CAN-SPAM / TCPA basics |
-| [`wf-wisefunnel-connector`](skills/wf-wisefunnel-connector/SKILL.md) | Runs the whole playbook from Claude chat with step-by-step cards |
+| [`wf-wisefunnel-connector`](skills/wf-wisefunnel-connector/SKILL.md) | Finds businesses, builds hosted sites and sends email from Claude chat with step-by-step cards |
 
 Slash commands for Claude Code: [`/wf-start`](commands/wf-start.md) and [`/wf-today`](commands/wf-today.md).
 
@@ -388,7 +392,8 @@ New templates, skills and audit checks are the best first contributions. [Contri
 | The thinking | Your Claude Code, Codex or Cursor plan | Your Claude plan |
 | The toolkit | **$0**, MIT | WiseFunnel plan with credits |
 | Finding businesses | Google Places API, billed by Google | Credits, with an estimate first |
-| Email · text · AI call | Your Resend · Twilio · ElevenLabs bills, or your own mailbox and phone | Credits |
+| Email | Your Resend bill, or your own mailbox | Free from your own connected mailbox |
+| Text · AI call | Your Twilio · ElevenLabs bills, or your own phone | In the WiseFunnel app, with credits |
 | Sites | $0 on Netlify Drop, GitHub Pages or Cloudflare Pages | Hosted |
 | A model API key | **None** | **None** |
 | Your data | On your computer. No telemetry | In your WiseFunnel account |
@@ -447,6 +452,7 @@ you ── plain words ──► your agent (reads skills/, runs wf)
 └──┬───────────────────────────────────────────────────────────────────────┘
    ├─ wf find ───────────► Google Places   your search
    ├─ wf audit ──────────► their website   a normal page visit
+   ├─ before an email ───► DNS             does this domain receive email?
    ├─ wf send, wf run ───► Resend          the emails
    ├─ wf send, wf run ───► Twilio          the texts
    └─ wf send, wf run ───► ElevenLabs      the AI calls
@@ -505,7 +511,7 @@ use `wf` and read the skills from a folder.
 
 **Do I need the WiseFunnel app?**
 No. The open-source version works on its own with your own keys. The connector is there if you would rather have
-search, sending, AI callers and hosting done for you.
+search, email and hosting done for you, and the app adds texts, AI callers and sequences.
 
 ---
 
