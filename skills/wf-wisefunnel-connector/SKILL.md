@@ -33,11 +33,11 @@ Every WiseFunnel tool answers with a card in the chat: a title, a step-by-step t
 |---|---|---|
 | "How many credits do I have?" | `wisefunnel_get_account`, `wisefunnel_credit_usage` | Plan, credits left, where they went |
 | "Find 20 roofers in Kitchener and their emails" | `wisefunnel_find_businesses` → `wisefunnel_search_status` | Estimate, then the businesses saved to the Pipeline |
-| "Who has no website?" | `wisefunnel_list_businesses`, `wisefunnel_get_business`, `wisefunnel_list_lists` | The matching businesses |
+| "Who has no website?" | `wisefunnel_list_businesses`, `wisefunnel_get_business`, `wisefunnel_list_lists` | The matching businesses. One business also shows its history, with any email that was not sent and why |
 | "Show me the website templates" | `wisefunnel_list_site_templates` | Every template and its cost |
 | "Build them a site" | `wisefunnel_build_websites` → `wisefunnel_list_websites` | Estimate, then one hosted site per business |
 | "Write to them" | `wisefunnel_preview_messages` → `wisefunnel_send_emails` | The exact emails and recipients, then the send |
-| "How did the last send go?" | `wisefunnel_list_campaigns` | Past sends |
+| "How did the last send go?" | `wisefunnel_list_campaigns` | Past sends. Email from the user's own mailbox has no delivery or open numbers (`null`): that means not measured, not failed |
 | "Move X to Won" | `wisefunnel_update_business` | Pipeline updated |
 | "What leads did my clients get?" | `wisefunnel_list_clients`, `wisefunnel_list_leads` | Clients, and the leads from their sites and connected forms |
 

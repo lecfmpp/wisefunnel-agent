@@ -8,6 +8,7 @@
 - A website that blocks robots is marked unread instead of weak, and a page drawn by JavaScript is never said to lack a form.
 - Outreach drafts that wait for your yes.
 - Emails to made-up addresses, or to domains that receive no email, are never sent.
+- A job title saved as the owner's name ("Owner", "Manager") is never used in a greeting: the message says "Hi there".
 - Sequences of email, text and AI calls (`wf enroll`, `wf run`), six touches over 12 days by default, stopped on reply. They mention a
   site draft only when there is a link to one.
 - Autopilot, off by default (`wf autopilot on --accept-responsibility`), with message checks, working hours, daily
